@@ -13,3 +13,7 @@ Connect your real Dolphin courses, uploaded slides, Knowledge Graph, forgetting-
 ```bash
 /plugin install dolphin-exam-tutor --marketplace PaloAI-Inc/dolphin-claude-plugin
 ```
+
+## Privacy
+
+See the [Dolphin Privacy Policy](https://dolphin.study/privacy).
