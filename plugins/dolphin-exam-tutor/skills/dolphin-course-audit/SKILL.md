@@ -5,7 +5,7 @@ description: "Audit your Dolphin course slides, syllabi, speaker notes, formula 
 
 # Dolphin Course Audit
 
-Run this workflow when auditing a course before an exam sprint — combining `list_courses`, `get_course_kg`, and `search_course_materials` with any extra syllabi, notes, or mock exams the student attaches in chat.
+Run this workflow when auditing a course before an exam sprint — combining `list_courses`, `get_course_kg` (to inspect `exam_blueprint`, `reference_sheet_audit`, weighted `ranked_clusters`, `materials_index`, and `sealed_holdouts`), and `search_course_materials` (using `file_filter` + `slide_start`/`slide_end` to verify exact slides and speaker notes) with any extra syllabi, notes, or mock exams the student attaches in chat.
 
 ## Forensic scope & discrepancy check
 

@@ -1,6 +1,6 @@
 {
   "name": "dolphin-exam-tutor",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Headless Dolphin Knowledge Graph, course slides, SBD forgetting decay, KST prerequisite DAG, and learning-science arbiter for native studying inside Claude.",
   "author": {
     "name": "Dolphin (PaloAI)",
