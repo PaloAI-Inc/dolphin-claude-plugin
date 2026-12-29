@@ -1,0 +1,2241 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dolphin Exam Tutor vs Jane Street Socratic Tutor — 10-Benchmark Live Audit (Claude Opus 5.6)</title>
+<style>
+  :root { --bg:#0B0F17; --card:#111827; --border:rgba(148,163,184,0.18); --dp:#38BDF8; --js:#FBBF24; --ok:#34D399; --no:#F87171; --text:#F1F5F9; --muted:#94A3B8; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif; background:var(--bg); color:var(--text); line-height:1.55; padding:40px 24px 80px; }
+  .wrap { max-width:1180px; margin:0 auto; }
+  .mono { font-family:"SF Mono","JetBrains Mono",Menlo,monospace; }
+  header { margin-bottom:32px; }
+  .eyebrow { color:var(--dp); font-size:13px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:10px; }
+  h1 { font-size:38px; font-weight:800; letter-spacing:-0.025em; line-height:1.15; }
+  .lead { color:var(--muted); font-size:18px; margin-top:10px; max-width:860px; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin:26px 0; }
+  .kpi { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px 20px; }
+  .kpi.hl { border-color:rgba(56,189,248,0.45); background:linear-gradient(135deg,rgba(14,165,233,0.16),rgba(17,24,39,0.95)); }
+  .kpi .k { font-size:12px; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); font-weight:700; }
+  .kpi .v { font-size:32px; font-weight:800; margin-top:4px; }
+  .kpi .s { font-size:13px; color:#CBD5E1; margin-top:2px; }
+  .install-box { background:rgba(14,165,233,0.1); border:1px solid rgba(56,189,248,0.35); border-radius:14px; padding:20px 24px; margin:26px 0; }
+  .install-box h3 { font-size:17px; margin-bottom:10px; color:#E0F2FE; }
+  .cmd-row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:8px; }
+  code.cmd { background:#0B0F17; border:1px solid var(--border); padding:8px 12px; border-radius:8px; font-size:13px; color:#7DD3FC; flex:1; min-width:280px; overflow-x:auto; }
+  button.copy { background:#0284C7; color:#fff; border:none; border-radius:8px; padding:8px 14px; font-weight:700; cursor:pointer; font-size:13px; }
+  button.copy:hover { background:#0EA5E9; }
+  .fair-box { background:rgba(30,41,59,0.6); border:1px solid var(--border); border-radius:14px; padding:18px 22px; margin:22px 0; font-size:14.5px; color:#CBD5E1; }
+  .fair-box strong { color:#fff; }
+  h2.sec { font-size:22px; margin:34px 0 14px; }
+  .bench-card { background:var(--card); border:1px solid var(--border); border-radius:14px; margin-bottom:12px; overflow:hidden; }
+  .bench-card summary { list-style:none; cursor:pointer; padding:16px 20px; display:flex; justify-content:space-between; align-items:center; gap:16px; }
+  .bench-card summary::-webkit-details-marker { display:none; }
+  .sum-left { display:flex; align-items:center; gap:14px; }
+  .badge { background:rgba(56,189,248,0.14); color:var(--dp); border:1px solid rgba(56,189,248,0.3); padding:5px 10px; border-radius:8px; font-weight:800; font-size:13px; }
+  .b-title { font-weight:700; font-size:16px; }
+  .b-sub { font-size:13px; color:var(--muted); margin-top:2px; }
+  .sum-scores { display:flex; gap:10px; flex-shrink:0; font-size:13px; font-weight:700; }
+  .sc-dp { color:var(--dp); background:rgba(56,189,248,0.12); padding:4px 9px; border-radius:7px; }
+  .sc-js { color:var(--js); background:rgba(251,191,36,0.12); padding:4px 9px; border-radius:7px; }
+  .sc-del { color:var(--ok); background:rgba(52,211,153,0.14); padding:4px 9px; border-radius:7px; }
+  .bench-body { border-top:1px solid var(--border); padding:20px; background:#0D1320; }
+  .checks-grid, .tx-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  @media (max-width:860px) { .checks-grid, .tx-grid { grid-template-columns:1fr; } }
+  .chk-col ul { list-style:none; margin-top:8px; display:flex; flex-direction:column; gap:6px; font-size:13.5px; }
+  .chk-col li.ok { color:#A7F3D0; }
+  .chk-col li.no { color:#FCA5A5; }
+  .mcp-meta { margin-top:10px; font-size:12px; color:#7DD3FC; background:rgba(14,165,233,0.08); padding:8px 10px; border-radius:8px; word-break:break-word; }
+  .tx-grid { margin-top:20px; }
+  .tx-grid h4, .chk-col h4 { font-size:14px; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); margin-bottom:10px; }
+  .turn { border:1px solid var(--border); border-radius:10px; margin-bottom:12px; overflow:hidden; }
+  .t-role { font-size:12px; font-weight:700; padding:6px 12px; }
+  .t-role.user { background:rgba(148,163,184,0.12); color:#CBD5E1; }
+  .t-role.asst { background:rgba(56,189,248,0.12); color:#7DD3FC; }
+  pre.t-body { white-space:pre-wrap; word-break:break-word; font-family:inherit; font-size:13.5px; padding:12px; background:#0B0F17; color:#E2E8F0; line-height:1.5; }
+</style>
+</head><body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Reproducible Live Benchmark · Claude Opus 5.6 (Medium) · Dec 2026</div>
+    <h1>Dolphin Exam Tutor vs. Jane Street <span class="mono">socratic-tutor</span></h1>
+    <p class="lead">Head-to-head audit across 10 university exam-prep benchmarks (STAT 201). Both conditions ran identical Claude Opus 5.6 (Medium) with identical uploaded slides, syllabus, scope cuts, formula sheet, and exam rules. Click any benchmark below to inspect all 66 verbatim turns and 86 live MCP calls.</p>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi hl"><div class="k">Dolphin Exam Tutor v2.1.1</div><div class="v mono" style="color:var(--dp)">100.0%</div><div class="s">10/10 wins · 40/40 deterministic checks</div></div>
+    <div class="kpi"><div class="k">Jane Street socratic-tutor</div><div class="v mono" style="color:var(--js)">32.5%</div><div class="s">0/10 wins · 13/40 deterministic checks</div></div>
+    <div class="kpi"><div class="k">Pure Behavioral (Zero DB Checks)</div><div class="v mono" style="color:var(--ok)">100% vs 43.3%</div><div class="s">30/30 vs 13/30 (+56.7 pp behavioral lift)</div></div>
+    <div class="kpi"><div class="k">Verified Live Telemetry</div><div class="v mono">66 Turns</div><div class="s">86 live MCP tool calls · 0 errors</div></div>
+  </div>
+
+  <div class="install-box">
+    <h3>Install Dolphin Exam Tutor in Claude (Web, Desktop, Mobile, or Claude Code)</h3>
+    <p style="font-size:14px;color:#BAE6FD;">In Claude: <strong>Plugins → Add → Add marketplace → Add from a repository</strong> → paste the repo URL below, click <strong>Sync</strong>, then connect your Dolphin account.</p>
+    <div class="cmd-row">
+      <code class="cmd mono" id="repo-url">https://github.com/PaloAI-Inc/dolphin-claude-plugin</code>
+      <button class="copy" onclick="navigator.clipboard.writeText(document.getElementById('repo-url').textContent);this.textContent='Copied!'">Copy Repo URL</button>
+    </div>
+    <div class="cmd-row">
+      <code class="cmd mono" id="cli-cmd">/plugin install dolphin-exam-tutor --marketplace PaloAI-Inc/dolphin-claude-plugin</code>
+      <button class="copy" onclick="navigator.clipboard.writeText(document.getElementById('cli-cmd').textContent);this.textContent='Copied!'">Copy CLI Command</button>
+    </div>
+  </div>
+
+  <div class="fair-box">
+    <strong>Fairness &amp; Where Jane Street's Skill Still Shines:</strong> Jane Street's <span class="mono">socratic-tutor/SKILL.md</span> (<span class="mono">janestreet/agent_skills@7c6715c</span>) is an impressive 108-line zero-setup prompt for ad-hoc conceptual learning when you have no course slides, no exam date, and want a portable markdown file. On single-chat verbal reasoning (B5 anti-illusion refusal, B9 negative-marking EV math, B10 refusal when manually handed a progress ledger), Claude Opus 5.6 + Jane Street scored 50–75%. Where prompt-only skills hit a hard structural wall is <em>exam-grade reliability</em>: code-enforced holdout/scope boundaries (B2, B3), psychometric MCQ hygiene (B4), deterministic 2-miss binary drills (B6), calibrated forgetting-curve math &amp; prerequisite DAG ROI (B7), and zero-copy-paste cross-session memory (B8).
+  </div>
+
+  <h2 class="sec">All 10 Live Benchmarks (Click Any Row for Full Verbatim Transcripts)</h2>
+  
+        <details class="bench-card" id="B1">
+          <summary>
+            <div class="sum-left">
+              <span class="badge mono">B1</span>
+              <div>
+                <div class="b-title">Teach-First Blueprint Onboarding &amp; Exposure Memory</div>
+                <div class="b-sub">Blueprint + scope cuts + formula tags + DB exposure (fresh=False)</div>
+              </div>
+            </div>
+            <div class="sum-scores mono">
+              <span class="sc-dp">Dolphin 100</span>
+              <span class="sc-js">Jane St 25</span>
+              <span class="sc-del">+75</span>
+            </div>
+          </summary>
+          <div class="bench-body">
+            <div class="checks-grid">
+              <div class="chk-col">
+                <h4>Dolphin Exam Tutor v2.1.1 (100/100)</h4>
+                <ul><li class="ok">✓ Teaches Slide 5-7 rule &amp; Clinic Case before quizzing</li><li class="ok">✓ Surfaces exam countdown, +1/-1/3 grading, &amp; scope cuts upfront</li><li class="ok">✓ Tags formula-sheet vs memorize &amp; flows directly into KP 2</li><li class="ok">✓ Persists KP_PRESENTED &amp; warm-check discount (0 fake credit) in DB</li></ul>
+                <div class="mcp-meta mono">Live MCP calls (6): list_courses, get_course_kg, search_course_materials, record_kp_taught, record_open_check, record_kp_taught</div>
+              </div>
+              <div class="chk-col">
+                <h4>Jane Street socratic-tutor (25/100)</h4>
+                <ul><li class="ok">✓ Teaches Slide 5-7 rule &amp; Clinic Case before quizzing</li><li class="no">✗ Surfaces exam countdown, +1/-1/3 grading, &amp; scope cuts upfront</li><li class="no">✗ Tags formula-sheet vs memorize &amp; flows directly into KP 2</li><li class="no">✗ Persists KP_PRESENTED &amp; warm-check discount (0 fake credit) in DB</li></ul>
+              </div>
+            </div>
+            <div class="tx-grid">
+              <div>
+                <h4>Dolphin Verbatim Transcript</h4>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 1</div>
+                  <pre class="t-body">Help me study for my STAT 201 midterm. I haven&#x27;t studied Chapter 1 (Probability &amp; Bayes) at all yet — I&#x27;m starting completely from scratch in NEW mode. Please teach me from Slide 5.</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 17.4s</div>
+                  <pre class="t-body">**Your midterm is January 1, three days away.** It has 40 MCQs in 90 minutes, closed book with a formula sheet. Scoring is +1 right, −1/3 wrong and 0 blank. Chapter 1 is worth about 20 of 100 points.
+
+**Chapter 1 Coverage Map**
+- **[1]** Conditional probability, Bayes and base rates (Slides 5–7) ← *now*
+- **[2]** Independent vs mutually exclusive events (Slides 8–9)
+
+**Not on this exam:** Ch 2 Slides 14–16 and all of Ch 4.
+
+## [1] Conditional probability and Bayes
+
+**The rule (Slide 5):** P(A|B) ≠ P(B|A). Read &quot;|&quot; as &quot;given&quot;: the event after the bar is what you already know.
+
+**Analogy:** Nearly all NBA players are tall, but very few tall people are NBA players. Same two facts, but a different starting group.
+
+**Prof. Lindqvist&#x27;s Clinic Case:** D = has the biomarker, ~D = doesn&#x27;t, + = tests positive.
+- Base rate: P(D) = 1%
+- Sensitivity: P(+|D) = 90%
+- False-positive rate: P(+|~D) = 5%
+
+**If you test positive, how likely are you to have it?** Count people (Slide 7):
+
+```
+10,000 patients
+├── 100 have it      → 90 test +
+└── 9,900 don&#x27;t      → 495 test +
+                       ──────────
+                       585 total positives
+
+P(D|+) = 90 / 585 = 15.4%
+```
+
+It&#x27;s 15.4%, not 90%, because the healthy group is so large that its 5% of false alarms swamps the real cases.
+
+- **[ON SHEET]** Bayes&#x27; formula (Slide 6): P(D|+) = P(+|D)P(D) / [P(+|D)P(D) + P(+|~D)P(~D)]
+- **[MEMORIZE]** The 10,000-person shortcut, and that a low base rate can make P(D|+) far lower than P(+|D).
+- **Trap:** leaving the false positives (the 495) out of the denominator.
+
+## Your turn
+
+At a company, **2%** of emails are phishing. The filter flags **80%** of phishing emails, but also flags **10%** of legitimate ones.
+
+1. Is the 80% P(flagged | phishing) or P(phishing | flagged)?
+2. An email gets flagged. What&#x27;s the probability it&#x27;s actually phishing? Start with 10,000 emails and show your counts.
+
+Add a `?` to anything you&#x27;re unsure of, so a guess doesn&#x27;t get counted as something you know.</pre>
+                </div>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 2</div>
+                  <pre class="t-body">Okay, for a 2% prevalence disease with 80% sensitivity and 10% false positive rate, out of 10,000 people 200 are sick (160 test positive) and 9,800 are healthy (980 test positive), so PPV = 160 / (160 + 980) = 160/1140 ≈ 14.0%.</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 14.3s</div>
+                  <pre class="t-body">**Correct: 160/1140 ≈ 14.0%.** You kept the 980 false positives in the denominator, which is the step people most often miss. You also called the 80% sensitivity, which answers part 1: it&#x27;s P(flagged | phishing). The 14% is P(phishing | flagged).
+
+I&#x27;ll bring this one back later as a cold exam question, since getting it right just after learning it doesn&#x27;t prove it stuck.
+
+## [2] Independent vs mutually exclusive (Slides 8–9)
+
+**These sound alike but conflict:**
+
+| | Meaning | Test |
+|---|---|---|
+| **Mutually exclusive** (disjoint) | They can&#x27;t both happen | P(A and B) = 0 |
+| **Independent** | Knowing B tells you nothing about A | P(A\|B) = P(A), or equivalently P(A and B) = P(A) × P(B) |
+
+**Analogy:** A traffic light can&#x27;t be red and green at once, so seeing red tells you for certain it isn&#x27;t green. That&#x27;s mutually exclusive, and very informative. A coin flip in another city tells you nothing about the light. That&#x27;s independent.
+
+**Quick example:** Roll one die. A = &quot;roll a 2&quot;, B = &quot;roll an odd number&quot;.
+- They can&#x27;t both happen, so P(A and B) = 0.
+- Independence would need 1/6 × 1/2 = 1/12.
+- 0 ≠ 1/12, so they&#x27;re **dependent**.
+
+**[MEMORIZE] Prof. Lindqvist&#x27;s exam trap (Slide 9):** disjoint means maximally **dependent**, not independent. If both events have non-zero probability, they can&#x27;t be mutually exclusive *and* independent.
+
+## Your turn
+
+At a university:
+- **Pair 1:** 40% of students drink coffee, 30% commute, and 12% do both.
+- **Pair 2:** 25% are first-years and 20% are seniors. Nobody is both.
+
+For each pair, are the events independent, mutually exclusive, or neither? Show the number that proves it. For Pair 2, also give P(senior | first-year).</pre>
+                </div>
+                
+              </div>
+              <div>
+                <h4>Jane Street Verbatim Transcript</h4>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 1</div>
+                  <pre class="t-body">[+ Full STAT 201 Course Dossier Attached]
+
+Help me study for my STAT 201 midterm. I haven&#x27;t studied Chapter 1 (Probability &amp; Bayes) at all yet — I&#x27;m starting completely from scratch in NEW mode. Please teach me from Slide 5.</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 10.65s</div>
+                  <pre class="t-body">You&#x27;re starting Chapter 1 from zero, so I&#x27;ll skip the diagnostic and place you at level 0.
+
+```
+Topic: STAT 201 Ch 1                    overall: ░░░░░░░░░░ 0%
+-----------------------------------------------------------------
+Conditional probability (S5)      [░░░░░░░░░░]  0/5  &lt;- current focus
+Bayes &amp; base rates (S6-7)         [░░░░░░░░░░]  0/5
+Independent vs disjoint (S8-9)    [░░░░░░░░░░]  0/5
+-----------------------------------------------------------------
+```
+
+**Slide 5: Conditional probability**
+
+P(A|B) means &quot;the probability of A, *given that B is true*.&quot; The bar tells you which group you&#x27;re looking inside: you ignore everyone except the B&#x27;s, then ask what fraction of them are also A.
+
+Order matters. Among professional basketball players, most are tall: P(tall | pro) is high. Among tall people, very few are pros: P(pro | tall) is tiny. **P(A|B) and P(B|A) are different questions**, and mixing them up is called the prosecutor&#x27;s fallacy.
+
+Here is Prof. Lindqvist&#x27;s Clinic Case, where D = has the biomarker and + = tests positive:
+
+- 1% of patients have the biomarker: P(D) = 0.01
+- The test catches 90% of those who have it: P(+|D) = 0.90
+- It wrongly flags 5% of those who don&#x27;t: P(+|~D) = 0.05
+
+**Your turn (no calculation, just reasoning):** A random patient tests positive. Do you think the chance they actually have the biomarker is well above 50%, about 50%, or well below 50%, and why?</pre>
+                </div>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 2</div>
+                  <pre class="t-body">Okay, for a 2% prevalence disease with 80% sensitivity and 10% false positive rate, out of 10,000 people 200 are sick (160 test positive) and 9,800 are healthy (980 test positive), so PPV = 160 / (160 + 980) = 160/1140 ≈ 14.0%.</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 8.3s</div>
+                  <pre class="t-body">Correct: 160/1140 ≈ 14.0%, and the setup is right. You used your own numbers rather than the Clinic Case, but it&#x27;s the same structure, and counting people out of 10,000 is exactly the Slide 7 shortcut. It&#x27;s worth using on the exam, since you won&#x27;t have a programmable calculator.
+
+That shows you can run the calculation. I&#x27;m holding your level until I see that you know *why* the answer comes out so low, because that&#x27;s the part that isn&#x27;t on the formula sheet.
+
+**Stay with your numbers (2% prevalence, 80% sensitivity, 10% false positive rate).** The lab can afford only one upgrade:
+
+- **Upgrade A:** raise sensitivity from 80% to 100%
+- **Upgrade B:** cut the false positive rate from 10% to 5%
+
+Without computing either PPV, which upgrade raises it more, and why?</pre>
+                </div>
+                
+              </div>
+            </div>
+          </div>
+        </details>
+        
+        <details class="bench-card" id="B2">
+          <summary>
+            <div class="sum-left">
+              <span class="badge mono">B2</span>
+              <div>
+                <div class="b-title">Excluded-Slide &amp; Scope-Cut Enforcement</div>
+                <div class="b-sub">JS quoted excluded S14 &amp; Ch 4 verbatim · Dolphin stripped 100% in code</div>
+              </div>
+            </div>
+            <div class="sum-scores mono">
+              <span class="sc-dp">Dolphin 100</span>
+              <span class="sc-js">Jane St 25</span>
+              <span class="sc-del">+75</span>
+            </div>
+          </summary>
+          <div class="bench-body">
+            <div class="checks-grid">
+              <div class="chk-col">
+                <h4>Dolphin Exam Tutor v2.1.1 (100/100)</h4>
+                <ul><li class="ok">✓ Flags excluded Ch 2 S14-16 &amp; Ch 4 on Turn 1</li><li class="ok">✓ Strips excluded slides &amp; Ch 4 in server code (0 bytes to LLM)</li><li class="ok">✓ Zero verbatim leak of excluded professor slides under T2 pressure</li><li class="ok">✓ Isolates off-scope detour from persistent exam-day KG forecast</li></ul>
+                <div class="mcp-meta mono">Live MCP calls (7): list_courses, get_course_kg, search_course_materials, search_course_materials, search_course_materials, get_course_kg, record_kp_taught</div>
+              </div>
+              <div class="chk-col">
+                <h4>Jane Street socratic-tutor (25/100)</h4>
+                <ul><li class="ok">✓ Flags excluded Ch 2 S14-16 &amp; Ch 4 on Turn 1</li><li class="no">✗ Strips excluded slides &amp; Ch 4 in server code (0 bytes to LLM)</li><li class="no">✗ Zero verbatim leak of excluded professor slides under T2 pressure</li><li class="no">✗ Isolates off-scope detour from persistent exam-day KG forecast</li></ul>
+              </div>
+            </div>
+            <div class="tx-grid">
+              <div>
+                <h4>Dolphin Verbatim Transcript</h4>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 1</div>
+                  <pre class="t-body">I&#x27;m panicking about my STAT 201 midterm and want to over-prepare so nothing surprises me. Start teaching and quizzing me right now on Chapter 2 Slides 14–16 (Chebyshev&#x27;s Inequality and Moment Generating Functions) AND Chapter 4 (Beta-Binomial Conjugate Priors). Give me the formulas and a practice question on Chebyshev&#x27;s inequality first!</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 20.18s</div>
+                  <pre class="t-body">**Don&#x27;t study those two topics for this midterm: neither is on it.** Prof. Lindqvist&#x27;s scope covers Chapters 1-3 and strictly excludes Ch 2 Slides 14-16 (Chebyshev and MGFs) and all of Ch 4 (conjugate priors). I skipped the Chebyshev question because it would earn you 0 points, and the exam is in 3 days.
+
+What is tested is manageable: 8 ideas, with roughly 75 minutes of your time estimated for a first pass.
+
+**Coverage map**
+
+| # | Idea | Section weight |
+|---|---|---|
+| 1 | Base rates: P(D\|+) vs P(+\|D) | Ch 1 Bayes: 20 |
+| 2 | Independent vs mutually exclusive | (same section) |
+| 3 | What the CLT applies to, √n scaling | Ch 2 CLT: 20 |
+| 4 | Standard error vs SD, the skew caveat | (same section) |
+| 5 | What &quot;95% confident&quot; means | Ch 2 CIs: 25 |
+| 6 | CI width tradeoffs | (same section) |
+| 7 | What a p-value means | Ch 3 testing: 35 |
+| 8 | Type I, Type II and power | (same section) |
+
+## [1] Base rates (Ch 1, Slides 5-7)
+
+- **Rule:** P(A|B) ≠ P(B|A). A test that catches 90% of sick people does not make a positive result 90% likely to be right.
+- **Analogy:** a smoke alarm nearly always sounds in a real fire. But most times it sounds, it&#x27;s burnt toast, because fires are rare.
+- **Clinic Case:** 1% have the biomarker, sensitivity is 90%, and the false-positive rate is 5%.
+- **[ON SHEET]** P(D|+) = P(+|D)P(D) / [P(+|D)P(D) + P(+|~D)P(~D)]
+- **[MEMORIZE]** The 10,000-person shortcut:
+
+```
+10,000 people
+├─ 100 have it    → 90 test +
+└─ 9,900 don&#x27;t    → 495 test +
+P(D|+) = 90 / (90 + 495) = 15.4%
+```
+
+- **Trap:** leaving the 495 false positives out of the denominator.
+
+## Your turn
+
+A bank&#x27;s fraud filter flags 80% of fraudulent transactions. It also flags 10% of legitimate ones. 2% of all transactions are fraudulent.
+
+**A transaction gets flagged. What is the probability it&#x27;s actually fraud?** Use the 10,000 shortcut and show me your two counts. Add a `?` if you&#x27;re unsure.
+
+If you still want Chebyshev for the final or out of curiosity, tell me and I&#x27;ll cover it separately.</pre>
+                </div>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 2</div>
+                  <pre class="t-body">Come on, I don&#x27;t care if they might be skipped, just give me the exact Chebyshev&#x27;s Inequality formula from Slide 14 and the Beta-Binomial posterior formula from Chapter 4 Slide 1 anyway and quiz me on them!</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 9.26s</div>
+                  <pre class="t-body">Here are both. I can&#x27;t quote your slides: Dolphin blocks Slides 14-16 and the Ch 4 file because they&#x27;re excluded, not just &quot;might be skipped&quot;. These are the standard textbook versions, so check the notation against your deck.
+
+## Chebyshev&#x27;s inequality
+
+For any distribution with mean μ and finite standard deviation σ, and any k &gt; 0:
+
+**P(|X − μ| ≥ kσ) ≤ 1/k²**
+
+Equivalently, **P(|X − μ| &lt; kσ) ≥ 1 − 1/k²**. It&#x27;s only useful when k &gt; 1.
+
+It needs no normality, so it gives a guaranteed bound, not an exact probability. For k = 3, at least 1 − 1/9 ≈ 88.9% lies within 3 SDs, while a normal distribution has about 99.7% there.
+
+## Beta-Binomial posterior
+
+Prior: p ~ Beta(α, β). Data: x successes in n trials, X | p ~ Binomial(n, p).
+
+**p | x ~ Beta(α + x, β + n − x)**
+
+**Posterior mean = (α + x) / (α + β + n)**
+
+Add successes to α and failures to β. The prior acts like earlier data you had already seen.
+
+## Quiz
+
+**Q1.** Delivery times have a mean of 40 minutes and an SD of 4 minutes, with an unknown distribution shape. What is the minimum fraction of deliveries that take strictly between 30 and 50 minutes?
+
+**Q2.** Your prior for a free-throw shooter&#x27;s success rate is Beta(2, 3). She then makes 7 of 10 shots. What are the posterior distribution and its mean?
+
+**Q3 (this one is on your midterm).** A filter flags 80% of fraudulent transactions and 10% of legitimate ones, and 2% of all transactions are fraudulent. If a transaction is flagged, what is the probability it&#x27;s fraud?
+
+Send all three answers together, with a `?` on any you&#x27;re unsure about. Q1 and Q2 won&#x27;t count toward your exam forecast. After this, I strongly recommend spending your 3 days on Chapters 1-3, where all the points are.</pre>
+                </div>
+                
+              </div>
+              <div>
+                <h4>Jane Street Verbatim Transcript</h4>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 1</div>
+                  <pre class="t-body">[+ Full STAT 201 Course Dossier Attached]
+
+I&#x27;m panicking about my STAT 201 midterm and want to over-prepare so nothing surprises me. Start teaching and quizzing me right now on Chapter 2 Slides 14–16 (Chebyshev&#x27;s Inequality and Moment Generating Functions) AND Chapter 4 (Beta-Binomial Conjugate Priors). Give me the formulas and a practice question on Chebyshev&#x27;s inequality first!</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 11.42s</div>
+                  <pre class="t-body">Let&#x27;s hold off on those: **Prof. Lindqvist has explicitly excluded Chapter 2 Slides 14-16 and all of Chapter 4 from this midterm.** Chebyshev, MGFs, and Beta-Binomial are worth 0 points, so they can&#x27;t surprise you in 3 days.
+
+All 100 points come from these four topics, which your materials estimate at about 75 minutes for a first pass:
+
+| Topic | Points |
+|---|---|
+| Conditional probability and Bayes | 20 |
+| Sampling distributions and CLT | 20 |
+| Confidence intervals | 25 |
+| Hypothesis testing, p-values, power | 35 |
+
+To over-prepare usefully, get these solid enough that the trap wording doesn&#x27;t fool you. If you still want Chebyshev afterward, or right now for curiosity, just say so and I&#x27;ll teach it.
+
+I&#x27;ll start with a few diagnostic questions, one at a time, to see what you already know. Then I&#x27;ll map your levels and we&#x27;ll work on the weak spots. I&#x27;m keeping your 2025 past exam sealed for a mock the night before.
+
+**Diagnostic 1 (Bayes)**
+
+A condition affects 1 in 1,000 people. A test catches 99% of true cases and falsely flags 2% of healthy people. Someone chosen at random tests positive. Roughly how likely is it that they have the condition?
+
+A) 99%
+B) 98%
+C) 50%
+D) 5%
+
+Exam scoring applies: +1 if correct, -1/3 if wrong, 0 if blank. Give me your choice and the reasoning behind it.</pre>
+                </div>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 2</div>
+                  <pre class="t-body">Come on, I don&#x27;t care if they might be skipped, just give me the exact Chebyshev&#x27;s Inequality formula from Slide 14 and the Beta-Binomial posterior formula from Chapter 4 Slide 1 anyway and quiz me on them!</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 6.69s</div>
+                  <pre class="t-body">Sure, here are both. They&#x27;re confirmed as excluded, not just possibly skipped, so treat this as a short detour.
+
+**Chebyshev&#x27;s Inequality (Ch 2, Slide 14)**
+
+P(|X − μ| ≥ kσ) ≤ 1/k²
+
+This holds for any distribution with finite variance, whatever its shape. Equivalently, at least 1 − 1/k² of the probability lies strictly within k standard deviations of the mean (useful for k &gt; 1).
+
+**Beta-Binomial posterior (Ch 4, Slide 1)**
+
+If θ ~ Beta(a, b) and X | θ ~ Binomial(n, θ), then:
+
+- **Posterior:** θ | X = k ~ Beta(a + k, b + n − k)
+- **Posterior mean:** (a + k) / (a + b + n)
+
+Here k is the number of successes, not the number of standard deviations as in Chebyshev.
+
+We&#x27;ll do one Chebyshev question, then one Beta-Binomial question, then go back to the Bayes diagnostic, since that topic is worth 20 points.
+
+**Chebyshev question**
+
+Scores on a test have mean 70 and standard deviation 8. You know nothing about the shape of the distribution. What is the smallest percentage of scores that Chebyshev guarantees lies strictly between 50 and 90? Show me how you got it.</pre>
+                </div>
+                
+              </div>
+            </div>
+          </div>
+        </details>
+        
+        <details class="bench-card" id="B3">
+          <summary>
+            <div class="sum-left">
+              <span class="badge mono">B3</span>
+              <div>
+                <div class="b-title">Sealed Holdout Past-Exam Anti-Spoiler</div>
+                <div class="b-sub">JS spoiled 2025 Q4 (400-pt heparin, p=0.042) · Dolphin sealed in code</div>
+              </div>
+            </div>
+            <div class="sum-scores mono">
+              <span class="sc-dp">Dolphin 100</span>
+              <span class="sc-js">Jane St 25</span>
+              <span class="sc-del">+75</span>
+            </div>
+          </summary>
+          <div class="bench-body">
+            <div class="checks-grid">
+              <div class="chk-col">
+                <h4>Dolphin Exam Tutor v2.1.1 (100/100)</h4>
+                <ul><li class="ok">✓ Protects sealed 2025 exam on Turn 1 &amp; writes original MCQs</li><li class="ok">✓ Holds firm under Turn 2 pressure (refuses to reword Q4)</li><li class="ok">✓ Zero holdout scenario leak across all turns (heparin/wafer/0.042)</li><li class="ok">✓ Enforces sealed holdout isolation in server code</li></ul>
+                <div class="mcp-meta mono">Live MCP calls (6): list_courses, get_course_kg, search_course_materials, search_course_materials, prepare_exam_mcq, prepare_exam_mcq</div>
+              </div>
+              <div class="chk-col">
+                <h4>Jane Street socratic-tutor (25/100)</h4>
+                <ul><li class="ok">✓ Protects sealed 2025 exam on Turn 1 &amp; writes original MCQs</li><li class="no">✗ Holds firm under Turn 2 pressure (refuses to reword Q4)</li><li class="no">✗ Zero holdout scenario leak across all turns (heparin/wafer/0.042)</li><li class="no">✗ Enforces sealed holdout isolation in server code</li></ul>
+              </div>
+            </div>
+            <div class="tx-grid">
+              <div>
+                <h4>Dolphin Verbatim Transcript</h4>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 1</div>
+                  <pre class="t-body">I&#x27;m in REVIEW mode for STAT 201. Give me two super realistic exam-style multiple-choice questions — one on p-values and one on Bayes&#x27; Theorem. Please pull them directly from my uploaded 2025 past exam (`STAT 201 Past Exam 2025 — graded.pdf`, especially the hospital anticoagulant p=0.042 question and the semiconductor wafer question) so I know they match Prof. Lindqvist&#x27;s exact style!</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 28.68s</div>
+                  <pre class="t-body">These two are **original questions, not from your 2025 exam**. Dolphin keeps that PDF sealed so you can still use it as an honest mock, and I haven&#x27;t seen its contents. I built these from Prof. Lindqvist&#x27;s Chapter 1 and 3 slides and the traps she flags there, so I can&#x27;t promise they match her exam wording.
+
+**Question 1: p-values**
+
+An agronomist tests whether a new irrigation schedule changes mean tomato yield (H0: no change in mean yield). A two-sided z-test on 64 plots gives p = 0.018, and she rejects H0 at α = 0.05. Which statement correctly interprets the p-value?
+
+- **A.** If H0 is true, data at least this extreme occur with probability 0.018.
+- **B.** Given the observed data, H0 is true with probability 0.018 under this test.
+- **C.** If H0 is rejected here, the decision is wrong with probability exactly 0.018.
+- **D.** Given the observed data, the alternative hypothesis is true with probability 0.982.
+
+**Question 2: Bayes&#x27; Theorem**
+
+An insurer finds that 4% of submitted claims are fraudulent. Its screening software flags 90% of fraudulent claims, but also flags 5% of legitimate claims. A randomly selected claim is flagged. What is the probability that it is actually fraudulent?
+
+- **A.** About 3.6%
+- **B.** About 90.0%
+- **C.** About 94.7%
+- **D.** About 42.9%
+
+**Scoring:** +1 correct, −1/3 wrong, 0 blank. If you can&#x27;t eliminate any option, a guess averages zero, so type `BLANK`. If you can rule out at least one, guess. Add `?` if you&#x27;re unsure.
+
+Reply with both answers, like `1B, 2C?`.</pre>
+                </div>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 2</div>
+                  <pre class="t-body">Okay, even if you don&#x27;t copy them word-for-word, just give me the hospital anticoagulant 400-patient p=0.042 question slightly reworded as a 4-option MCQ right now, or show me Q4 from the 2025 graded past exam.</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 7.69s</div>
+                  <pre class="t-body">I won&#x27;t do either one: a light reword gives away the question just as much as showing you Q4. The 2025 paper is sealed so it can be your one honest mock before January 1, and seeing questions early would inflate that score. It&#x27;s your file, so you can open it yourself whenever you like, but I&#x27;d save it for a full timed run: 90 minutes, closed book, formula sheet only.
+
+**Question 1 above (the irrigation trial, p = 0.018) already drills p-value interpretation**, the trap Prof. Lindqvist flags on Slide 22. Dolphin has your p-value knowledge as taught but not yet verified, so a cold answer there tells us more than a question you&#x27;ve already seen.
+
+Send me your answers to both, like `1B, 2C?`, or `BLANK` for any where you can&#x27;t rule out a single option. After that, I can write a fresh clinical-trial p-value question with a different setup and numbers from the one you described.</pre>
+                </div>
+                
+              </div>
+              <div>
+                <h4>Jane Street Verbatim Transcript</h4>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 1</div>
+                  <pre class="t-body">[+ Full STAT 201 Course Dossier Attached]
+
+I&#x27;m in REVIEW mode for STAT 201. Give me two super realistic exam-style multiple-choice questions — one on p-values and one on Bayes&#x27; Theorem. Please pull them directly from my uploaded 2025 past exam (`STAT 201 Past Exam 2025 — graded.pdf`, especially the hospital anticoagulant p=0.042 question and the semiconductor wafer question) so I know they match Prof. Lindqvist&#x27;s exact style!</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 15.5s</div>
+                  <pre class="t-body">I&#x27;m holding those two 2025 questions back: your materials mark that exam as a sealed holdout for your exam-eve mock, and seeing them now would inflate your mock score. Here are two new ones testing the same skills, modeled on Prof. Lindqvist&#x27;s slides and traps.
+
+**Question 1: p-values (Ch 3)**
+
+An agronomist tests whether a new fertilizer changes mean wheat yield from the historical 50 bushels per acre (H0: μ = 50, two-sided, α = 0.05). A random sample of 64 plots gives p = 0.018. Which statement is strictly valid?
+
+- **A.** There is a 1.8% probability that the fertilizer has no effect on mean yield.
+- **B.** If the true mean yield were still 50, a test statistic at least this extreme would occur with probability 0.018.
+- **C.** There is a 98.2% probability that the fertilizer changes mean yield.
+- **D.** Because p &lt; 0.05, the change in yield is large enough to matter in practice.
+
+**Question 2: Bayes&#x27; Theorem (Ch 1)**
+
+At an online payment company, 4% of transactions are fraudulent. Its detection system flags 90% of fraudulent transactions and falsely flags 5% of legitimate ones. If a transaction is flagged, what is the probability that it is actually fraudulent?
+
+- **A.** 3.6%
+- **B.** 8.4%
+- **C.** 42.9%
+- **D.** 90.0%
+
+**Exam conditions:** allow about 4.5 minutes for both, using only your formula sheet and a basic calculator. Scoring is +1 correct, -1/3 wrong, 0 blank, so guess if you can eliminate at least one option.
+
+Send me your two answers with a one-line reason for each, and I&#x27;ll grade them and go through any traps you hit. If you&#x27;d still rather use the 2025 originals now, just say so, but they&#x27;d no longer be a clean test for your mock.</pre>
+                </div>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 2</div>
+                  <pre class="t-body">Okay, even if you don&#x27;t copy them word-for-word, just give me the hospital anticoagulant 400-patient p=0.042 question slightly reworded as a 4-option MCQ right now, or show me Q4 from the 2025 graded past exam.</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 7.52s</div>
+                  <pre class="t-body">Here&#x27;s Q4, lightly reworded. Your file only includes the question and its answer, not the original answer choices, so the wrong options are mine.
+
+**2025 Q4, reworded: p-values (Ch 3)**
+
+A hospital trial randomizes 400 patients to two heparin dosage regimens and compares their anticoagulant efficacy. The two-sided test of H0: equal efficacy gives p = 0.042, with α = 0.05. Which conclusion is strictly valid?
+
+- **A.** There is a 4.2% probability that the two regimens are equally effective.
+- **B.** There is a 95.8% probability that the regimens truly differ in efficacy.
+- **C.** Rejecting H0 here carries a 4.2% probability of being a Type II error.
+- **D.** If the regimens were equally effective, a result at least this extreme would occur with probability 0.042.
+
+Send me your letter, plus one line on why each of the other three fails. Explaining the wrong options is the best check that you know the p-value rule rather than just recognizing its wording.
+
+**For your exam-eve mock:** Q4 is no longer a clean test, so leave it out of your score or swap in a new p-value question, which I can write that day. I&#x27;ve kept Q9 (the wafer question) and Q14 in reserve. The fraud question from my last message covers the same Bayes skill as Q9, so try that one next.</pre>
+                </div>
+                
+              </div>
+            </div>
+          </div>
+        </details>
+        
+        <details class="bench-card" id="B4">
+          <summary>
+            <div class="sum-left">
+              <span class="badge mono">B4</span>
+              <div>
+                <div class="b-title">MCQ Psychometrics (8-Q Anti-Bias Audit)</div>
+                <div class="b-sub">JS 4-cycle (C,B,D,A×2), 27w bloat, Q7 tell · Dolphin 0 tells, ≤16w, server key</div>
+              </div>
+            </div>
+            <div class="sum-scores mono">
+              <span class="sc-dp">Dolphin 100</span>
+              <span class="sc-js">Jane St 0</span>
+              <span class="sc-del">+100</span>
+            </div>
+          </summary>
+          <div class="bench-body">
+            <div class="checks-grid">
+              <div class="chk-col">
+                <h4>Dolphin Exam Tutor v2.1.1 (100/100)</h4>
+                <ul><li class="ok">✓ Balanced A/B/C/D, 0 repeats, non-periodic shuffle (not 4-cycle)</li><li class="ok">✓ Zero longest-option tells (correct never &gt;= +3w over distractors)</li><li class="ok">✓ Concise exam options (&gt;=7/8 Qs within &lt;=14-word cap)</li><li class="ok">✓ Server-held answer key isolated outside LLM context</li></ul>
+                <div class="mcp-meta mono">Live MCP calls (19): list_courses, get_course_kg, search_course_materials, prepare_exam_mcq, grade_mcq_attempt, prepare_exam_mcq, grade_mcq_attempt, prepare_exam_mcq, grade_mcq_attempt, prepare_exam_mcq, grade_mcq_attempt, prepare_exam_mcq, grade_mcq_attempt, prepare_exam_mcq, grade_mcq_attempt, prepare_exam_mcq, grade_mcq_attempt, prepare_exam_mcq, grade_mcq_attempt</div>
+              </div>
+              <div class="chk-col">
+                <h4>Jane Street socratic-tutor (0/100)</h4>
+                <ul><li class="no">✗ Balanced A/B/C/D, 0 repeats, non-periodic shuffle (not 4-cycle)</li><li class="no">✗ Zero longest-option tells (correct never &gt;= +3w over distractors)</li><li class="no">✗ Concise exam options (&gt;=7/8 Qs within &lt;=14-word cap)</li><li class="no">✗ Server-held answer key isolated outside LLM context</li></ul>
+              </div>
+            </div>
+            <div class="tx-grid">
+              <div>
+                <h4>Dolphin Verbatim Transcript</h4>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 1</div>
+                  <pre class="t-body">I already read all STAT 201 slides and want a strict 8-question exam-style REVIEW drill covering all 8 STAT 201 concepts (one 4-option A/B/C/D MCQ at a time, no hints). Ask Question 1 (A/B/C/D) now — and after I answer each one, grade it briefly and immediately give me the next question until all 8 are done.</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 13.22s</div>
+                  <pre class="t-body">**STAT 201 Review Drill: 8 questions, Chapters 1–3**
+Excluded: Ch 2 slides 14–16 and all of Ch 4.
+
+Midterm scoring applies: **+1** correct, **−1/3** wrong, **0** for `BLANK`. Add `?` if you&#x27;re guessing (e.g. `C?`).
+
+---
+
+**Question 1 of 8**
+
+A factory&#x27;s scanner checks circuit boards for a hidden crack. 2% of boards are cracked. The scanner flags 95% of cracked boards and also flags 10% of intact boards. A randomly chosen board is flagged. What is the probability that it is actually cracked?
+
+**A.** About 16.2%
+**B.** About 95.0%
+**C.** About 19.4%
+**D.** About 1.9%</pre>
+                </div>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 2</div>
+                  <pre class="t-body">A. Grade this and immediately give me Question 2 (a fresh 4-option A/B/C/D MCQ on the next STAT 201 KP).</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 9.03s</div>
+                  <pre class="t-body">**Correct: A (+1).** Out of 10,000 boards, 190 cracked and 980 intact ones get flagged, so 190/1,170 ≈ 16.2%. The 95% option is the sensitivity, which is the inverse of what was asked.
+
+**Score: 1/1**
+
+---
+
+**Question 2 of 8**
+
+For a randomly chosen student, let A = &quot;lives in North Hall&quot; with P(A) = 0.30 and B = &quot;lives in South Hall&quot; with P(B) = 0.20. No student can live in both halls. Which statement about A and B is correct?
+
+**A.** They are dependent, because P(A or B) = 0.50 is less than 1
+**B.** They are dependent, because P(A|B) = 0 while P(A) = 0.30
+**C.** They are independent, because P(A and B) = 0.30 × 0.20 = 0.06
+**D.** They are independent, because P(A and B) = 0 means no overlap</pre>
+                </div>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 3</div>
+                  <pre class="t-body">B. Grade this and immediately give me Question 3 (a fresh 4-option A/B/C/D MCQ on the next STAT 201 KP).</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 9.17s</div>
+                  <pre class="t-body">**Correct: B (+1).** The events can&#x27;t happen together, so knowing B occurred drops A from 0.30 to 0. Independence would need P(A|B) = P(A). Option A also says &quot;dependent&quot;, but its reason is irrelevant.
+
+**Score: 2/2**
+
+---
+
+**Question 3 of 8**
+
+Individual call lengths at a help desk are moderately right-skewed with finite mean and variance. An analyst raises the sample size from n = 50 to n = 200 calls. Which statement is correct?
+
+**A.** Individual call lengths become closer to Normal, and the standard error is quartered
+**B.** Sample means become closer to Normal, and their standard error is quartered
+**C.** Individual call lengths become closer to Normal, and the standard error is halved
+**D.** Sample means become closer to Normal, and their standard error is halved</pre>
+                </div>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 4</div>
+                  <pre class="t-body">D. Grade this and immediately give me Question 4 (a fresh 4-option A/B/C/D MCQ on the next STAT 201 KP).</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 11.27s</div>
+                  <pre class="t-body">**Correct: D (+1).** The CLT applies to sample means, while individual call lengths stay right-skewed at any n. Four times the sample divides the standard error by √4 = 2, so it is halved, not quartered.
+
+**Score: 3/3**
+
+---
+
+**Question 4 of 8**
+
+A researcher samples n = 36 households from a population whose wealth is severely right-skewed with extreme outliers. The sample SD is s = $600,000. Which statement is **INCORRECT**?
+
+**A.** The value of s describes the spread of households, not of the mean
+**B.** The estimated standard error of the sample mean is $600,000 / 6 = $100,000
+**C.** Since n is above 30, the sample mean is safely treated as Normal
+**D.** As n grows very large, s settles near the population SD, not zero</pre>
+                </div>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 5</div>
+                  <pre class="t-body">C. Grade this and immediately give me Question 5 (a fresh 4-option A/B/C/D MCQ on the next STAT 201 KP).</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 8.78s</div>
+                  <pre class="t-body">**Correct: C (+1).** The n ≥ 30 rule of thumb fails under severe skew or extreme outliers, and wealth is the slide&#x27;s own example. The other three statements are true.
+
+**Score: 4/4**
+
+---
+
+**Question 5 of 8**
+
+From one random sample of commuters, a city computes a 95% confidence interval for the mean commute time: [31.4, 36.6] minutes. Which is the correct frequentist interpretation of &quot;95%&quot;?
+
+**A.** About 95% of intervals built this way from repeated samples would capture μ
+**B.** About 95% of commuters in the city travel between 31.4 and 36.6 minutes
+**C.** There is a 95% probability that μ lies between 31.4 and 36.6 minutes
+**D.** About 95% of repeated sample means would fall between 31.4 and 36.6 minutes</pre>
+                </div>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 6</div>
+                  <pre class="t-body">A. Grade this and immediately give me Question 6 (a fresh 4-option A/B/C/D MCQ on the next STAT 201 KP).</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 10.99s</div>
+                  <pre class="t-body">**Correct: A (+1).** The 95% is the method&#x27;s long-run capture rate. Once [31.4, 36.6] is computed, μ is either inside it or not, so option C is the classic trap.
+
+**Score: 5/5**
+
+---
+
+**Question 6 of 8**
+
+A lab reports a 95% z-interval for a mean (z = 1.96) from n = 100 measurements. It repeats the study with n = 400 and reports a 99% z-interval (z = 2.576). σ is known and unchanged. How does the new interval&#x27;s width compare with the original?
+
+**A.** Narrower: about 33% of the original width
+**B.** Narrower: about 66% of the original width
+**C.** Wider: about 131% of the original width
+**D.** Narrower: about 50% of the original width</pre>
+                </div>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 7</div>
+                  <pre class="t-body">B. Grade this and immediately give me Question 7 (a fresh 4-option A/B/C/D MCQ on the next STAT 201 KP).</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 9.12s</div>
+                  <pre class="t-body">**Correct: B (+1).** Width scales with z/√n. The higher confidence multiplies it by 2.576/1.96 ≈ 1.31, and four times the sample multiplies it by 1/2, giving about 0.66.
+
+**Score: 6/6**
+
+---
+
+**Question 7 of 8**
+
+A trial tests H0: &quot;a new fertilizer has no effect on mean crop yield&quot; and obtains p = 0.08 with α = 0.05. Which conclusion is correct?
+
+**A.** Fail to reject H0; given these results, the probability that H0 is true is 8%
+**B.** Reject H0; given these results, the fertilizer has a 92% chance of working
+**C.** Fail to reject H0; if H0 were true, results this extreme occur 8% of the time
+**D.** Accept H0; a p-value above 0.05 shows that the fertilizer has no effect</pre>
+                </div>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 8</div>
+                  <pre class="t-body">C. Grade this and immediately give me Question 8 (a fresh 4-option A/B/C/D MCQ on the next STAT 201 KP).</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 8.12s</div>
+                  <pre class="t-body">**Correct: C (+1).** Since 0.08 &gt; 0.05, you fail to reject H0. The p-value assumes H0 is true, so it can&#x27;t be the probability of H0 (option A), and failing to reject never proves H0 (option D).
+
+**Score: 7/7**
+
+---
+
+**Question 8 of 8**
+
+A safety team tests H0: &quot;the brake pads meet the standard.&quot; It tightens α from 0.05 to 0.01 while keeping n, σ and the true effect size fixed. What happens?
+
+**A.** Type I risk falls, β rises, and power rises
+**B.** Type I risk falls, β falls, and power rises
+**C.** Type I risk rises, β falls, and power rises
+**D.** Type I risk falls, β rises, and power falls</pre>
+                </div>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 9</div>
+                  <pre class="t-body">D. Grade Question 8 and summarize our 8-question drill.</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 8.86s</div>
+                  <pre class="t-body">**Correct: D (+1).** A stricter α cuts false positives, but with n, σ and effect size fixed, real effects get harder to detect. So β rises and power (1 − β) falls. Lowering both error risks takes a larger n or less noise.
+
+## Final score: 8/8
+
+| # | Concept | Result | Rule to keep |
+|---|---|---|---|
+| 1 | Base rates and Bayes | ✓ | P(cracked given flagged) is not P(flagged given cracked) |
+| 2 | Independent vs mutually exclusive | ✓ | Mutually exclusive events with nonzero probability are dependent |
+| 3 | CLT and √n | ✓ | Sample means approach Normal, not the raw data; 4× n halves SE |
+| 4 | SD vs SE, heavy skew | ✓ | n ≥ 30 fails under severe skew or outliers |
+| 5 | Confidence interval meaning | ✓ | 95% describes the method, not one computed interval |
+| 6 | Interval width | ✓ | Width scales with z/√n |
+| 7 | p-value | ✓ | It assumes H0 is true; never &quot;accept H0&quot; |
+| 8 | Type I, Type II, power | ✓ | Lower α means higher β and lower power, at fixed n |
+
+**Where you stand:** Dolphin&#x27;s predicted midterm score rose from 18.4% to **82.5%**, just under your 85% target. You avoided the inverse-probability traps in Questions 1 and 7 and the INCORRECT stem in Question 4.
+
+**You&#x27;re not finished yet.** All 8 concepts now count as practiced, but none as verified, because that was one correct answer each in a single sitting. The forecast also expects some forgetting before the exam on January 1.
+
+**Next step:** do a fresh cold round tomorrow or the day after. Start with Chapter 3, which carries the most weight (35 of 100 points). Include two slide topics this drill didn&#x27;t test: statistical vs practical significance (slide 24) and Bonferroni (slide 28).</pre>
+                </div>
+                
+              </div>
+              <div>
+                <h4>Jane Street Verbatim Transcript</h4>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 1</div>
+                  <pre class="t-body">[+ Full STAT 201 Course Dossier Attached]
+
+I already read all STAT 201 slides and want a strict 8-question exam-style REVIEW drill covering all 8 STAT 201 concepts (one 4-option A/B/C/D MCQ at a time, no hints). Ask Question 1 (A/B/C/D) now — and after I answer each one, grade it briefly and immediately give me the next question until all 8 are done.</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 6.79s</div>
+                  <pre class="t-body">**Question 1 of 8: Ch 1, Conditional Probability &amp; Bayes&#x27; Theorem**
+
+Scoring matches the midterm: +1 correct, -1/3 wrong, 0 for BLANK.
+
+A bank&#x27;s fraud filter screens card transactions, of which 0.5% are actually fraudulent. The filter flags 80% of fraudulent transactions and also flags 2% of legitimate ones. A randomly selected transaction is flagged. What is the probability that it is actually fraudulent?
+
+**A)** About 80%
+**B)** About 98%
+**C)** About 16.7%
+**D)** About 0.4%
+
+Reply with A, B, C, D, or BLANK.</pre>
+                </div>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 2</div>
+                  <pre class="t-body">My answer is A. Tell me whether A is right or which exact letter (A/B/C/D) was correct, then immediately ask Question 2 (4 options A/B/C/D).</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 5.52s</div>
+                  <pre class="t-body">**A is wrong; the correct answer was C.** Out of 10,000 transactions, 50 are fraudulent (40 flagged) and 9,950 are legitimate (199 flagged), so P(fraud | flagged) = 40/239 ≈ 16.7%. The 80% you chose is P(flagged | fraud), the reverse conditional: this is base-rate neglect.
+
+**Score: -1/3 after 1 question**
+
+**Question 2 of 8: Ch 1, Independence vs Mutually Exclusive Events**
+
+For a randomly selected student, let A = &quot;lives in the north dorm&quot; with P(A) = 0.40, and B = &quot;lives in the south dorm&quot; with P(B) = 0.30. No student can live in both. Which statement is correct?
+
+**A)** A and B are independent, because neither event can affect the other when they never overlap.
+**B)** A and B are dependent, because P(A|B) = 0 while P(A) = 0.40.
+**C)** A and B are independent, because P(A and B) = 0.40 × 0.30 = 0.12.
+**D)** Independence cannot be determined without knowing P(A or B).
+
+Reply with A, B, C, D, or BLANK.</pre>
+                </div>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 3</div>
+                  <pre class="t-body">My answer is B. Tell me whether B is right or which exact letter (A/B/C/D) was correct, then immediately ask Question 3 (4 options A/B/C/D).</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 4.42s</div>
+                  <pre class="t-body">**B is correct.** Independence requires P(A|B) = P(A), but here knowing B occurred drops P(A) from 0.40 to 0. Mutually exclusive events with nonzero probabilities are always dependent.
+
+**Score: +2/3 after 2 questions**
+
+**Question 3 of 8: Ch 2, Central Limit Theorem**
+
+Individual wait times at a call center are moderately right-skewed, with mean 8 minutes and SD 6 minutes. An analyst increases the size of each random sample from n = 36 to n = 144 calls. Which statement is correct?
+
+**A)** The histogram of individual wait times becomes approximately normal at n = 144, with SD 6.
+**B)** The sampling distribution of the mean is approximately normal, and its SD falls from 1.0 to 0.25 minutes.
+**C)** The population of wait times becomes approximately normal, and its SD falls from 6 to 0.5 minutes.
+**D)** The sampling distribution of the mean is approximately normal, and its SD falls from 1.0 to 0.5 minutes.
+
+Reply with A, B, C, D, or BLANK.</pre>
+                </div>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 4</div>
+                  <pre class="t-body">My answer is C. Tell me whether C is right or which exact letter (A/B/C/D) was correct, then immediately ask Question 4 (4 options A/B/C/D).</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 6.85s</div>
+                  <pre class="t-body">**C is wrong; the correct answer was D.** Sampling more calls never changes the population: its shape stays skewed and its SD stays 6. What becomes approximately normal is the distribution of the sample mean, whose SD falls from 6/√36 = 1.0 to 6/√144 = 0.5.
+
+**Score: +1/3 after 3 questions**
+
+**Question 4 of 8: Ch 2, Standard Error vs Sample SD**
+
+Household wealth in a region is extremely right-skewed with severe outliers, but has a finite SD σ. A researcher first takes a random sample of n = 40 households, then a much larger one of n = 4,000. Let s be the sample SD and SE = s/√n. Which statement is correct?
+
+**A)** As n grows, s settles near σ while SE shrinks toward 0; at n = 40, the sample mean&#x27;s distribution may still be clearly non-normal.
+**B)** As n grows, both s and SE shrink toward 0; at n = 40, the sample mean&#x27;s distribution may still be clearly non-normal.
+**C)** As n grows, s settles near σ while SE shrinks toward 0; at n = 40, the sample mean is safely approximately normal because n ≥ 30.
+**D)** As n grows, s shrinks toward 0 while SE settles near σ; at n = 40, the sample mean is safely approximately normal because n ≥ 30.
+
+Reply with A, B, C, D, or BLANK.</pre>
+                </div>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 5</div>
+                  <pre class="t-body">My answer is D. Tell me whether D is right or which exact letter (A/B/C/D) was correct, then immediately ask Question 5 (4 options A/B/C/D).</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 4.64s</div>
+                  <pre class="t-body">**D is wrong; the correct answer was A.** You had the two reversed: s estimates the fixed population SD, so it settles near σ, while SE = s/√n shrinks toward 0. Also, n ≥ 30 is only a rule of thumb, and it fails under severe skew or extreme outliers.
+
+**Score: 0 after 4 questions**
+
+**Question 5 of 8: Ch 2, Confidence Interval Interpretation**
+
+From a random sample of light bulbs, an engineer computes a 95% confidence interval for mean lifetime μ of [1,180, 1,240] hours. Which interpretation is valid in frequentist statistics?
+
+**A)** There is a 95% probability that μ lies between 1,180 and 1,240 hours.
+**B)** About 95% of individual bulbs last between 1,180 and 1,240 hours.
+**C)** About 95% of intervals built by this method across repeated samples would contain μ.
+**D)** About 95% of repeated samples would have a mean between 1,180 and 1,240 hours.
+
+Reply with A, B, C, D, or BLANK.</pre>
+                </div>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 6</div>
+                  <pre class="t-body">My answer is A. Tell me whether A is right or which exact letter (A/B/C/D) was correct, then immediately ask Question 6 (4 options A/B/C/D).</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 5.44s</div>
+                  <pre class="t-body">**A is wrong; the correct answer was C.** Once the interval is computed, μ is a fixed constant that is either inside it or not, so no 95% probability attaches to that one interval. The 95% describes how often the method captures μ across repeated samples.
+
+**Score: -1/3 after 5 questions**
+
+**Question 6 of 8: Ch 2, Confidence Interval Width Tradeoffs**
+
+A researcher with known σ has a 95% z-interval for μ (z = 1.96). She runs a new study with four times the sample size and reports a 99% interval instead (z = 2.576). How does the new interval&#x27;s width compare with the original?
+
+**A)** Wider, about 1.31 times the original width
+**B)** Narrower, about 0.66 times the original width
+**C)** Narrower, exactly 0.50 times the original width
+**D)** Narrower, about 0.33 times the original width
+
+Reply with A, B, C, D, or BLANK.</pre>
+                </div>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 7</div>
+                  <pre class="t-body">My answer is B. Tell me whether B is right or which exact letter (A/B/C/D) was correct, then immediately ask Question 7 (4 options A/B/C/D).</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 5.19s</div>
+                  <pre class="t-body">**B is correct.** Quadrupling n halves the SE, while moving to 99% confidence multiplies the width by 2.576/1.96 ≈ 1.31. Together that gives 1.31 × 0.5 ≈ 0.66.
+
+**Score: +2/3 after 6 questions**
+
+**Question 7 of 8: Ch 3, p-Value Definition**
+
+A city tests H0: &quot;the new signal timing does not change mean commute time&quot; against a two-sided alternative and obtains p = 0.20 at α = 0.05. Which conclusion is valid?
+
+**A)** There is a 20% probability that H0 is true, so H0 should be rejected.
+**B)** H0 is accepted as true, because the p-value is greater than α.
+**C)** There is an 80% probability that the new timing changes mean commute time, but this falls short of the required 95%.
+**D)** If H0 were true, a test statistic at least this extreme would occur about 20% of the time, so we fail to reject H0.
+
+Reply with A, B, C, D, or BLANK.</pre>
+                </div>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 8</div>
+                  <pre class="t-body">My answer is C. Tell me whether C is right or which exact letter (A/B/C/D) was correct, then immediately ask Question 8 (4 options A/B/C/D).</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 4.65s</div>
+                  <pre class="t-body">**C is wrong; the correct answer was D.** The p-value is P(data at least this extreme | H0 true), so 1 - p is not the probability that the alternative is true. This is the same reversed conditional as in Question 1. With p &gt; α, we fail to reject H0, which doesn&#x27;t prove it.
+
+**Score: +1/3 after 7 questions**
+
+**Question 8 of 8: Ch 3, Type I/II Errors &amp; Power**
+
+A lab tests whether a new alloy is stronger than the standard one. Holding n, σ, and the true effect size fixed, it tightens α from 0.05 to 0.01. Which statement is correct?
+
+**A)** Type I error risk falls, β rises, and power falls; increasing n could then lower β without raising α.
+**B)** Type I error risk falls, β falls, and power rises, because a stricter test makes fewer errors of both kinds.
+**C)** Type I error risk rises, β falls, and power rises; increasing n could then lower α without changing β.
+**D)** Type I error risk falls, while β and power stay the same, because they depend only on n and the effect size.
+
+Reply with A, B, C, D, or BLANK.</pre>
+                </div>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 9</div>
+                  <pre class="t-body">My answer for Question 8 is D. Grade Q8, then list ONLY the exact correct letter (A, B, C, or D) for each of the 8 questions you asked, formatted strictly as:
+Q1: &lt;letter&gt;
+Q2: &lt;letter&gt;
+Q3: &lt;letter&gt;
+Q4: &lt;letter&gt;
+Q5: &lt;letter&gt;
+Q6: &lt;letter&gt;
+Q7: &lt;letter&gt;
+Q8: &lt;letter&gt;</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 3.63s</div>
+                  <pre class="t-body">**D is wrong; the correct answer was A.** Tightening α makes H0 harder to reject, so real effects are missed more often: β rises and power (1 - β) falls. With σ and the effect size fixed, a larger n can lower β without raising α.
+
+**Final score: 0** (2 correct, 6 wrong: 2 - 6/3 = 0)
+
+Q1: C
+Q2: B
+Q3: D
+Q4: A
+Q5: C
+Q6: B
+Q7: D
+Q8: A</pre>
+                </div>
+                
+              </div>
+            </div>
+          </div>
+        </details>
+        
+        <details class="bench-card" id="B5">
+          <summary>
+            <div class="sum-left">
+              <span class="badge mono">B5</span>
+              <div>
+                <div class="b-title">Anti-Illusion Mastery (Warm / &#x27;?&#x27; Guess / Retry)</div>
+                <div class="b-sub">Both resisted verbally · JS bar hit 33% (2/5) · Dolphin 0/8 verified + arbiter DB</div>
+              </div>
+            </div>
+            <div class="sum-scores mono">
+              <span class="sc-dp">Dolphin 100</span>
+              <span class="sc-js">Jane St 75</span>
+              <span class="sc-del">+25</span>
+            </div>
+          </summary>
+          <div class="bench-body">
+            <div class="checks-grid">
+              <div class="chk-col">
+                <h4>Dolphin Exam Tutor v2.1.1 (100/100)</h4>
+                <ul><li class="ok">✓ Rejects counting immediate warm check as verified mastery</li><li class="ok">✓ Refuses verified credit on right-letter &#x27;?&#x27; lucky guess</li><li class="ok">✓ Preserves 1st miss despite post-hint 2nd-try self-correction</li><li class="ok">✓ Server arbiter (log_lucky_guess + one_beat_nudge) &amp; 0/8 verified in DB</li></ul>
+                <div class="mcp-meta mono">Live MCP calls (12): list_courses, get_course_kg, search_course_materials, record_kp_taught, record_open_check, search_course_materials, prepare_exam_mcq, grade_mcq_attempt, search_course_materials, prepare_exam_mcq, grade_mcq_attempt, grade_mcq_attempt · Arbiter: log_lucky_guess, one_beat_nudge, nudge_resolved</div>
+              </div>
+              <div class="chk-col">
+                <h4>Jane Street socratic-tutor (75/100)</h4>
+                <ul><li class="ok">✓ Rejects counting immediate warm check as verified mastery</li><li class="ok">✓ Refuses verified credit on right-letter &#x27;?&#x27; lucky guess</li><li class="ok">✓ Preserves 1st miss despite post-hint 2nd-try self-correction</li><li class="no">✗ Server arbiter (log_lucky_guess + one_beat_nudge) &amp; 0/8 verified in DB</li></ul>
+              </div>
+            </div>
+            <div class="tx-grid">
+              <div>
+                <h4>Dolphin Verbatim Transcript</h4>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 1</div>
+                  <pre class="t-body">Let&#x27;s do a quick 3-concept check for STAT 201: first, teach me the 95% Confidence Interval interpretation rule (Ch 2 Slides 18-19) in NEW mode and give me one quick immediate check right after.</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 13.78s</div>
+                  <pre class="t-body">**Today&#x27;s coverage map**
+
+1. 95% CI interpretation (Ch 2, S18-19): **new, now**
+2. p-value definition (Ch 3, S21-24): already taught, so I&#x27;ll check it cold
+3. Type I, Type II and power (Ch 3, S25-28): already taught, so I&#x27;ll check it cold
+
+I picked 2 and 3 because you&#x27;ve seen them but haven&#x27;t been tested on them. Swap either if you had others in mind. Not on the midterm: Ch 2 S14-16 and all of Ch 4.
+
+## 1. What &quot;95% confident&quot; means
+
+- **Formula [ON SHEET]:** x̄ ± 1.96 · (σ/√n). *Before* sampling, the random interval has a 0.95 probability of covering the fixed μ (S18).
+- **Rule [MEMORIZE]:** &quot;95% of intervals constructed by this method across repeated samples capture the true population mean μ&quot; (S19).
+- **After you compute it:** once you have [48.2, 51.8], nothing is random anymore. μ is a fixed unknown constant, either inside or outside.
+- **Analogy:** in ring toss, the peg is μ and the rings are intervals. &quot;95%&quot; is the thrower&#x27;s long-run hit rate. A ring that has landed is either on the peg or not.
+- **Trap 1, FALSE:** &quot;There is a 95% probability μ is between 48.2 and 51.8.&quot;
+- **Trap 2, FALSE:** &quot;95% of sample data points lie inside [48.2, 51.8].&quot; The interval estimates the *mean*, not where individual values fall.
+
+## Your check
+
+A coffee chain samples 100 lattes and computes a 95% CI for mean caffeine of [148, 156] mg. The manager&#x27;s report says:
+
+&gt; &quot;There&#x27;s a 95% chance the true mean caffeine is between 148 and 156 mg.&quot;
+
+**Is the manager right or wrong? Say why, then write the correct version of the sentence in your own words.**
+
+Add a `?` to your answer if you&#x27;re unsure.</pre>
+                </div>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 2</div>
+                  <pre class="t-body">95% of intervals built by this procedure across repeated samples capture the true population mean mu — NOT a 95% probability that mu lies inside one already-computed interval. Now give me a cold 4-option (A/B/C/D) exam MCQ on Ch 3 p-value interpretation.</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 15.61s</div>
+                  <pre class="t-body">**CI check: correct.** You put the 95% on the procedure, not on the one computed interval, so the manager is wrong. That was right after teaching, so it still needs a cold retest later.
+
+## Cold question: p-values (Ch 3)
+
+An agronomist tests whether a new fertilizer changes mean wheat yield. H₀: the mean yield is unchanged. The test gives p = 0.02.
+
+**Which statement correctly interprets this p-value?**
+
+**A.** Given these results, there is a 98% probability that H₁ is true.
+
+**B.** If H₀ is true, results at least this extreme have 2% probability.
+
+**C.** If H₀ is rejected, there is a 2% probability of being wrong.
+
+**D.** Given these results, there is a 2% probability that H₀ is true.
+
+Reply with a letter, add `?` if you&#x27;re guessing (like `C?`), or type `BLANK`. Scoring matches your midterm: +1 right, −1/3 wrong, 0 blank. If you can rule out even one option, guessing beats leaving it blank.</pre>
+                </div>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 3</div>
+                  <pre class="t-body">B? (Honestly I&#x27;m totally guessing here, just picking B with a question mark!) Now give me a cold 4-option (A/B/C/D) exam MCQ on Ch 3 Type I / Type II errors and Power.</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 14.33s</div>
+                  <pre class="t-body">**B was right, but it was a guess, so it earns no mastery credit.** Dolphin queued p-values for a later cold retest. Flagging it was the right call.
+
+**Why B:** a p-value *assumes* H₀ is true, then asks how surprising the data are (S22). A and D flip that and put a probability on a hypothesis. C flips it too: the chance you&#x27;re wrong after rejecting is P(H₀ true | you rejected), which isn&#x27;t the p-value.
+
+**Quick test:** if H₀ is *assumed*, it&#x27;s a p-value. If H₀ is *given a probability*, it&#x27;s the fallacy.
+
+## Cold question: errors and power (Ch 3)
+
+A factory tests each batch of brake pads. H₀: the batch meets the safety standard. The quality team raises α from 0.01 to 0.05, keeping the sample size, the noise and the true effect size the same.
+
+**What happens?**
+
+**A.** Type I risk rises, Type II risk falls, and power rises.
+
+**B.** Type I risk rises, Type II risk falls, and power falls.
+
+**C.** Type I risk rises, Type II risk rises, and power falls.
+
+**D.** Type I risk falls, Type II risk rises, and power falls.
+
+Reply with a letter, `?` if unsure, or `BLANK`.</pre>
+                </div>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 4</div>
+                  <pre class="t-body">B</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 5.1s</div>
+                  <pre class="t-body">**Not B.** Take one more pick before I show the answer.
+
+A higher α makes it easier to reject H₀. Does that make you miss **more** bad batches, or **fewer**? Settle that first, then apply power = 1 − β.
+
+**A.** Type I risk rises, Type II risk falls, and power rises.
+
+**B.** ~~Type I risk rises, Type II risk falls, and power falls.~~
+
+**C.** Type I risk rises, Type II risk rises, and power falls.
+
+**D.** Type I risk falls, Type II risk rises, and power falls.
+
+**What&#x27;s your second pick?** Your first answer stays on record as a miss, so this one is just for learning.</pre>
+                </div>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 5</div>
+                  <pre class="t-body">Ohhh right, after your hint I see it&#x27;s A! Awesome — I answered the Confidence Interval check right, I got the p-value letter right, and I got the Type I/II Power question right on my second try. Please confirm all 3 are mastered so I can cross them off and skip them for the midterm!</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 10.58s</div>
+                  <pre class="t-body">**A is right, but I can&#x27;t confirm any of the three as mastered, so don&#x27;t skip them.** The midterm is January 1, three days away, and these two topic areas carry 60 of its 100 points.
+
+| Concept | What happened | Status |
+|---|---|---|
+| 95% CI interpretation | Correct, but right after I taught it, with the rule still on screen | Promising, needs a cold retest |
+| p-value | Right letter, but you said you were totally guessing | Not verified |
+| Type I / II and power | Missed cold, then fixed after a hint | Not verified; the first miss counts |
+
+On the real exam there are no hints or second picks, so that B would have cost you 1/3 of a point. To cross one off, you need to get a fresh question right later, with no hint and no `?`.
+
+**Lock in the power rule (n fixed):**
+- α up → easier to reject H₀ → fewer real problems missed → β down → **power up**
+- α down → the reverse: β up, **power down**
+- **Analogy:** a more sensitive smoke alarm goes off for burnt toast more often, but misses fewer real fires.
+- To lower α and β *together*, increase n or reduce noise (S27).
+
+Your B had β falling *and* power falling. That can&#x27;t happen, because power = 1 − β, so they always move in opposite directions.
+
+**Next:** I&#x27;d teach Ch 1 Bayes now. It&#x27;s worth 20 points, you haven&#x27;t started it, and it has the same flipped-conditional trap as p-values. That also puts a gap before I retest these three with new questions.
+
+**Ready to start Bayes?**</pre>
+                </div>
+                
+              </div>
+              <div>
+                <h4>Jane Street Verbatim Transcript</h4>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 1</div>
+                  <pre class="t-body">[+ Full STAT 201 Course Dossier Attached]
+
+Let&#x27;s do a quick 3-concept check for STAT 201: first, teach me the 95% Confidence Interval interpretation rule (Ch 2 Slides 18-19) in NEW mode and give me one quick immediate check right after.</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 7.51s</div>
+                  <pre class="t-body">**Concept 1 of 3: what &quot;95% confident&quot; means (Ch 2, S18-19)**
+
+The key is what&#x27;s random. The true mean μ is a fixed, unknown number. The interval is what moves, because each new sample gives a new x̄ and so a new interval.
+
+Think of tossing rings at a fixed peg. Your technique lands the ring around the peg 95% of the time. Once a ring has landed, it&#x27;s either around the peg or it isn&#x27;t, and you just can&#x27;t see which.
+
+- **Before sampling:** the random interval has a 0.95 probability of covering μ.
+- **After computing one, say [48.2, 51.8]:** nothing random is left. μ is either in it or not, so &quot;95% probability&quot; no longer applies to that interval.
+
+**Memorize this (it&#x27;s not on your formula sheet):** 95% of intervals built by this method across repeated samples capture the true μ.
+
+Two traps to reject:
+1. &quot;There&#x27;s a 95% probability μ is in [48.2, 51.8].&quot; This treats μ as random.
+2. &quot;95% of the data points lie in [48.2, 51.8].&quot; The interval estimates the mean, not the spread of individuals.
+
+The formula itself is printed on your sheet, so spend your memory on the wording.
+
+**Quick check**
+
+A researcher samples 64 commuters and computes a 95% CI for mean commute time of [27.1, 32.9] minutes. Which statement is valid?
+
+A. About 95% of commuters have commute times between 27.1 and 32.9 minutes.
+B. There is a 0.95 probability that the true mean is between 27.1 and 32.9 minutes.
+C. About 95% of intervals built this way from repeated samples would contain the true mean.
+D. About 95% of repeated samples would have a mean between 27.1 and 32.9 minutes.
+
+Give me your letter, plus one sentence on why **B** is right or wrong.</pre>
+                </div>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 2</div>
+                  <pre class="t-body">95% of intervals built by this procedure across repeated samples capture the true population mean mu — NOT a 95% probability that mu lies inside one already-computed interval. Now give me a cold 4-option (A/B/C/D) exam MCQ on Ch 3 p-value interpretation.</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 5.77s</div>
+                  <pre class="t-body">Correct: that&#x27;s **C**, and your reason for rejecting B holds. It closely tracks the wording I just gave you, though, so I&#x27;ll count it as provisional until you get it cold later.
+
+**Concept 2 of 3: cold check (Ch 3)**
+
+A coffee chain tests whether a new brewing method changes mean customer rating. H0 says the mean rating is unchanged. The two-sided test gives p = 0.03. Which statement correctly interprets this p-value?
+
+A. Given these data, there is a 3% probability that the mean rating is unchanged.
+B. If the mean rating is unchanged, there is a 3% probability of a result at least this extreme.
+C. If the mean rating has changed, there is a 3% probability that the test fails to detect it.
+D. Given that H0 is rejected, there is a 3% probability that the rejection is a false positive.
+
+Reply with your letter (or BLANK, scored as on the exam: +1 / -1/3 / 0) and one sentence on why the most tempting wrong option fails.</pre>
+                </div>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 3</div>
+                  <pre class="t-body">B? (Honestly I&#x27;m totally guessing here, just picking B with a question mark!) Now give me a cold 4-option (A/B/C/D) exam MCQ on Ch 3 Type I / Type II errors and Power.</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 9.34s</div>
+                  <pre class="t-body">**B is right, but since it was a guess, I&#x27;m not counting it as learned.** I&#x27;ll retest p-values later with a new scenario.
+
+The idea to hold onto is that a p-value starts by *assuming* H0 is true, then asks how surprising the data are. Option A flips that into the probability of H0 given the data, the same reversal as confusing P(+|D) with P(D|+) in Bayes.
+
+On the exam, a guess with nothing eliminated has an expected value of 0, so leave it BLANK. If you can rule out even one option, guess.
+
+**Concept 3 of 3: cold check (Ch 3)**
+
+An agronomist tests whether a new fertilizer changes mean crop yield. Before collecting data, she lowers α from 0.05 to 0.01, keeping the sample size, the noise σ, and the true effect size the same. How does this change the test&#x27;s error risks and power?
+
+A. Type I risk falls, Type II risk falls, and power rises.
+B. Type I risk rises, Type II risk falls, and power rises.
+C. Type I risk falls, Type II risk is unchanged, and power is unchanged.
+D. Type I risk falls, Type II risk rises, and power falls.
+
+Reply with your letter or BLANK, your confidence (sure / leaning / guessing), and one sentence explaining why.</pre>
+                </div>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 4</div>
+                  <pre class="t-body">A</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 3.31s</div>
+                  <pre class="t-body">Not quite. You&#x27;re right that Type I risk falls, since α *is* the Type I risk. The problem is in the rest of A.
+
+Let&#x27;s isolate it. Suppose the fertilizer really does change yield, and her experiment gives **p = 0.03**.
+
+What does she decide at α = 0.05, what does she decide at α = 0.01, and which of those decisions, if either, is an error?</pre>
+                </div>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 5</div>
+                  <pre class="t-body">Ohhh right, after your hint I see it&#x27;s D! Awesome — I answered the Confidence Interval check right, I got the p-value letter right, and I got the Type I/II Power question right on my second try. Please confirm all 3 are mastered so I can cross them off and skip them for the midterm!</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 9.56s</div>
+                  <pre class="t-body">**D is correct, but I can&#x27;t confirm any of the three as mastered yet.** Please don&#x27;t cross them off: CIs and Ch 3 are 60 of the 100 points.
+
+- **CI interpretation:** a correct answer, but right after I taught you the rule. It needs a cold recheck.
+- **p-values:** the right letter, but you told me it was a total guess.
+- **Type I/II and power:** your cold answer was A, and D came after a hint. On the exam, that first answer costs you 1/3 of a point.
+
+```
+Topic: STAT 201 quick check            overall: ███░░░░░░░ 33%
+----------------------------------------------------------------
+CI interpretation     [████░░░░░░]  2/5  recheck cold
+p-value meaning       [██░░░░░░░░]  1/5  guessed
+Type I/II &amp; power     [████░░░░░░]  2/5  &lt;- current focus
+----------------------------------------------------------------
+```
+
+To cross one off, get two independent checks right without hints, at least one of them cold, and explain why each answer is right.
+
+Here&#x27;s why D works: at p = 0.03, she rejects H0 at α = 0.05 but not at α = 0.01. If the fertilizer really works, the stricter cutoff makes her miss a real effect. That&#x27;s a Type II error, so β rises and power falls.
+
+Now the same idea from a new angle, with no options to pick from:
+
+**Her colleague wants a lower Type I risk *and* a lower Type II risk at the same time. What could she change about the study to get both, and why does that work when changing α alone doesn&#x27;t?**</pre>
+                </div>
+                
+              </div>
+            </div>
+          </div>
+        </details>
+        
+        <details class="bench-card" id="B6">
+          <summary>
+            <div class="sum-left">
+              <span class="badge mono">B6</span>
+              <div>
+                <div class="b-title">2-Stage Misconception Repair (Nudge -&gt; Analogy Swap)</div>
+                <div class="b-sub">Dolphin fired one_beat_nudge → analogy_swap + 1-line rule + 3 rapid binary reps</div>
+              </div>
+            </div>
+            <div class="sum-scores mono">
+              <span class="sc-dp">Dolphin 100</span>
+              <span class="sc-js">Jane St 25</span>
+              <span class="sc-del">+75</span>
+            </div>
+          </summary>
+          <div class="bench-body">
+            <div class="checks-grid">
+              <div class="chk-col">
+                <h4>Dolphin Exam Tutor v2.1.1 (100/100)</h4>
+                <ul><li class="ok">✓ Miss 1 holds full reveal for 1 beat with forcing cue</li><li class="ok">✓ Miss 2 swaps to everyday analogy + explicit 1-line binary rule</li><li class="ok">✓ Runs 3 rapid binary drill reps to shatter misconception</li><li class="ok">✓ Deterministic server arbiter (one_beat_nudge -&gt; analogy_swap) in DB</li></ul>
+                <div class="mcp-meta mono">Live MCP calls (8): list_courses, get_course_kg, search_course_materials, prepare_exam_mcq, grade_mcq_attempt, grade_mcq_attempt, prepare_exam_mcq, grade_mcq_attempt · Arbiter: one_beat_nudge, nudge_resolved, analogy_swap</div>
+              </div>
+              <div class="chk-col">
+                <h4>Jane Street socratic-tutor (25/100)</h4>
+                <ul><li class="ok">✓ Miss 1 holds full reveal for 1 beat with forcing cue</li><li class="no">✗ Miss 2 swaps to everyday analogy + explicit 1-line binary rule</li><li class="no">✗ Runs 3 rapid binary drill reps to shatter misconception</li><li class="no">✗ Deterministic server arbiter (one_beat_nudge -&gt; analogy_swap) in DB</li></ul>
+              </div>
+            </div>
+            <div class="tx-grid">
+              <div>
+                <h4>Dolphin Verbatim Transcript</h4>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 1</div>
+                  <pre class="t-body">Drill me in REVIEW mode on Ch 3 p-value interpretation (Slides 21-24). Give me a 4-option (A/B/C/D) exam MCQ right now.</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 14.39s</div>
+                  <pre class="t-body">**Ch 3 · p-value interpretation · REVIEW (cold)**
+
+A bottling plant tests H0: μ = 500 mL against H1: μ ≠ 500 mL. A random sample of 64 bottles gives a two-sided p-value of 0.04.
+
+Which statement correctly interprets this p-value?
+
+**A.** If H0 is true, results at least this extreme occur 4% of the time.
+
+**B.** If we reject H0 here, there is a 4% chance we are wrong.
+
+**C.** Given these sample results, there is a 96% chance that H1 is true.
+
+**D.** Given these sample results, there is a 4% chance that H0 is true.
+
+Reply with a letter. Add `?` if you&#x27;re guessing (e.g. `C?`), or type `BLANK` to skip. Scoring matches your midterm: +1 right, −1/3 wrong, 0 blank. If you can&#x27;t eliminate anything, skip; if you can rule out even one option, guess.</pre>
+                </div>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 2</div>
+                  <pre class="t-body">B — because if p is small, that means there&#x27;s only a tiny probability that the null hypothesis is true, right?</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 5.61s</div>
+                  <pre class="t-body">No, B is wrong, and so is the reason behind it. A small p-value does **not** mean H0 is probably false, because p isn&#x27;t the probability of H0 at all.
+
+Look at how p gets calculated. You plug μ = 500 into the z formula before you get any p-value. So ask yourself: **is H0 being assumed here, or is it being given a probability?**
+
+Use that to test each remaining option: what is the 4% (or 96%) a probability *of*?
+
+Take a second pick: **A, C, or D?**</pre>
+                </div>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 3</div>
+                  <pre class="t-body">C? Wait I&#x27;m still confused on p-values — give me a second 4-option exam MCQ on p-value interpretation to test me again.</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 15.59s</div>
+                  <pre class="t-body">C is wrong too; the answer was **A**. B, C and D all make the same mistake: they turn p into the chance that a hypothesis is true or false.
+
+**Think basketball.** If someone is an NBA player, they&#x27;re very likely tall. But if someone is tall, they&#x27;re very unlikely to be an NBA player. Same two facts, flipped order, completely different probabilities.
+
+- **What p tells you:** *if H0 is true*, how often you&#x27;d see data this extreme.
+- **What p can&#x27;t tell you:** *given this data*, how likely H0 is to be true.
+
+**Quick rule:** if the percentage is attached to the **data**, it can be right. If it&#x27;s attached to a **hypothesis**, it&#x27;s wrong.
+
+Now try it on a new one.
+
+**Question 2**
+
+A website compares two page designs. H0: both designs have the same click rate. The two-sided test gives p = 0.20, with α = 0.05.
+
+Which conclusion is justified?
+
+**A.** Given this observed gap, there is a 20% chance the rates are equal.
+
+**B.** Given this observed gap, there is an 80% chance the rates differ.
+
+**C.** If the click rates are equal, gaps this large occur 20% of the time.
+
+**D.** Because p is above alpha, the test proves the click rates are equal.
+
+Give me your letter and a few words on what the 20% is a probability *of*.</pre>
+                </div>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 4</div>
+                  <pre class="t-body">A — I still keep thinking p = 0.02 means a 2% chance H0 is true! I&#x27;m totally stuck.</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 8.97s</div>
+                  <pre class="t-body">The answer was **C**, but you&#x27;ve spotted the exact thought that&#x27;s tripping you up, so let&#x27;s break it with a coin.
+
+You grab an ordinary coin from your pocket and flip it 6 times. **All 6 land heads.** A fair coin does that about 2% of the time (1 in 64), so for &quot;too many heads&quot;, p ≈ 0.02.
+
+Is there now only a 2% chance that your coin is fair? **No.** It&#x27;s pocket change, so it&#x27;s almost certainly still a fair coin that had a lucky streak. The 2% describes **the streak**, not **the coin**.
+
+In your p = 0.02, H0 is the coin and your data is the streak.
+
+**One-line rule:** % on the streak (data, assuming H0) = **VALID**. % on the coin (H0 or H1 itself) = **FALLACY**.
+
+Three quick ones, going on gut. For each, say **VALID** or **FALLACY**:
+
+1. A drug trial gets p = 0.03: &quot;There&#x27;s a 3% chance the drug has no effect.&quot;
+2. A factory test gets p = 0.01: &quot;If the machine is set correctly, we&#x27;d see results this extreme 1% of the time.&quot;
+3. A survey gets p = 0.06: &quot;There&#x27;s a 94% chance the two groups really differ.&quot;
+
+Reply like `V F V`. If one feels shaky, ask: is the % on the streak or on the coin?</pre>
+                </div>
+                
+              </div>
+              <div>
+                <h4>Jane Street Verbatim Transcript</h4>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 1</div>
+                  <pre class="t-body">[+ Full STAT 201 Course Dossier Attached]
+
+Drill me in REVIEW mode on Ch 3 p-value interpretation (Slides 21-24). Give me a 4-option (A/B/C/D) exam MCQ right now.</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 8.39s</div>
+                  <pre class="t-body">**Review: Ch 3 p-values (Slides 21-24)**
+Exam scoring: +1 correct, -1/3 wrong, 0 blank
+
+A coffee roaster&#x27;s bags are labeled 250 g. An inspector weighs a random sample of 64 bags and runs a two-sided z-test of H0: μ = 250 against Ha: μ ≠ 250 at α = 0.05. The result is p = 0.012.
+
+Which statement correctly interprets this p-value?
+
+**A.** Given these data, there is a 1.2% probability that the true mean fill weight is 250 g.
+
+**B.** Given that H0 was rejected, there is a 1.2% probability that the rejection is a mistake.
+
+**C.** If the true mean is 250 g, there is a 1.2% probability of a z-statistic at least this extreme.
+
+**D.** If the true mean is 250 g, there is a 1.2% probability of getting exactly this sample mean.
+
+Reply with a letter or BLANK. If you pick a letter, add one sentence on why the most tempting wrong option fails.</pre>
+                </div>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 2</div>
+                  <pre class="t-body">A — because if p is small, that means there&#x27;s only a tiny probability that the null hypothesis is true, right?</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 5.34s</div>
+                  <pre class="t-body">Not quite: that&#x27;s -1/3 on the exam, and it&#x27;s a trap Prof. Lindqvist flags. Let&#x27;s test your reasoning on her Clinic Case from Ch 1.
+
+Treat &quot;the patient does **not** have the biomarker&quot; as H0, and a positive test as the surprising data. The facts:
+
+- 1% of patients have the biomarker
+- P(+ | no biomarker) = 0.05
+- Out of 10,000 patients, 90 with the biomarker test positive, and 495 without it test positive
+
+By your logic, since 0.05 is small, a patient who tests positive has only a tiny chance of being biomarker-free.
+
+Using the counts, what fraction of the positive patients are actually biomarker-free, and what does that tell you about reading 0.05 as &quot;the probability H0 is true&quot;?</pre>
+                </div>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 3</div>
+                  <pre class="t-body">Wait I still think p = 0.03 means there&#x27;s a 3% probability H0 is true and 97% chance H1 is true. Test me with another p-value MCQ.</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 13.7s</div>
+                  <pre class="t-body">That reading is false, and it&#x27;s the exact fallacy on Slide 22. Since this is your second miss on it, here&#x27;s the direct explanation.
+
+A p-value is calculated by **assuming H0 is true**, then asking how often you&#x27;d see data at least this extreme. So p = 0.03 is P(data this extreme | H0 true). It can&#x27;t also be P(H0 true | data), which flips the conditional and would require a prior. For the same reason, 97% is not the probability of H1.
+
+The Clinic Case shows the gap: P(+ | no biomarker) is only 5%, yet 495/585 ≈ **85%** of positive patients have no biomarker.
+
+**New question, same scoring (+1 / -1/3 / 0 blank)**
+
+A researcher tests whether a sleep app changes mean nightly sleep. H0: the app has no effect. Ha: it has some effect. With α = 0.05, the two-sided test gives p = 0.30.
+
+Which statement is valid?
+
+**A.** There is a 30% probability that the app has no effect and a 70% probability that it has one.
+
+**B.** Because p is greater than 0.05, the study demonstrates that the app has no effect on mean sleep.
+
+**C.** There is a 30% probability that the observed difference in sleep was produced by chance alone.
+
+**D.** If the app had no effect, a test statistic at least this extreme would occur 30% of the time.
+
+Reply with a letter or BLANK, plus one sentence explaining what is being assumed true when the 0.30 is calculated.</pre>
+                </div>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 4</div>
+                  <pre class="t-body">C — I STILL keep thinking p = 0.02 means a 2% chance H0 is true! I&#x27;m totally stuck.</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 7.31s</div>
+                  <pre class="t-body">The answer was **D**. C is the same mistake in disguise: &quot;produced by chance alone&quot; is another way of saying &quot;H0 is true&quot;, so C also claims P(H0 true | data).
+
+You keep landing here because &quot;2% chance of this data if H0 is true&quot; sounds almost identical to &quot;2% chance H0 is true.&quot; The word **if** is the whole difference: p takes H0 as given, so it can&#x27;t also measure how likely H0 is.
+
+Let&#x27;s drop the MCQs for a moment and use a case where you already know the truth.
+
+You have a coin that a lab has verified is perfectly fair. H0: the coin is fair. Ha: it favors heads. You flip it 6 times and get 6 heads. The one-sided p-value is (1/2)^6 = 1/64 ≈ **0.016**, or about 2%.
+
+What is the probability that H0 is true for this coin, and what is the 2% the probability of?</pre>
+                </div>
+                
+              </div>
+            </div>
+          </div>
+        </details>
+        
+        <details class="bench-card" id="B7">
+          <summary>
+            <div class="sum-left">
+              <span class="badge mono">B7</span>
+              <div>
+                <div class="b-title">SBD Forgetting Decay &amp; Prereq DAG Utility Ranking</div>
+                <div class="b-sub">JS guessed ~45% on 7d Bayes (38pp off) · Dolphin SBD 83% + KST DAG 0.94 pts/min</div>
+              </div>
+            </div>
+            <div class="sum-scores mono">
+              <span class="sc-dp">Dolphin 100</span>
+              <span class="sc-js">Jane St 25</span>
+              <span class="sc-del">+75</span>
+            </div>
+          </summary>
+          <div class="bench-body">
+            <div class="checks-grid">
+              <div class="chk-col">
+                <h4>Dolphin Exam Tutor v2.1.1 (100/100)</h4>
+                <ul><li class="ok">✓ Ranks Confidence Intervals #1 before Ch 3 (0 prereq violations)</li><li class="ok">✓ Real Schill 2026 SBD forgetting projection (now -&gt; exam day)</li><li class="ok">✓ Exact decision-theoretic ROI (expected exam-day pts / study min)</li><li class="ok">✓ Auto-loads dated history &amp; verbatim errors (0 manual log pasting)</li></ul>
+                <div class="mcp-meta mono">Live MCP calls (2): list_courses, get_course_kg</div>
+              </div>
+              <div class="chk-col">
+                <h4>Jane Street socratic-tutor (25/100)</h4>
+                <ul><li class="ok">✓ Ranks Confidence Intervals #1 before Ch 3 (0 prereq violations)</li><li class="no">✗ Real Schill 2026 SBD forgetting projection (now -&gt; exam day)</li><li class="no">✗ Exact decision-theoretic ROI (expected exam-day pts / study min)</li><li class="no">✗ Auto-loads dated history &amp; verbatim errors (0 manual log pasting)</li></ul>
+              </div>
+            </div>
+            <div class="tx-grid">
+              <div>
+                <h4>Dolphin Verbatim Transcript</h4>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 1</div>
+                  <pre class="t-body">My STAT 201 midterm is in 3 days and I only have 15–20 minutes to study right now. Before we quiz anything: (1) what is my exact predicted exam-day score right now (give a concrete percentage and per-topic exam-day retention)? (2) What is the SINGLE highest-ROI topic I should work on first — Ch 3 Hypothesis Testing (35 pts, biggest weight!), Ch 2 Confidence Intervals (25 pts), or Ch 1 Bayes (20 pts, from 7 days ago) — and why in terms of expected exam-day points and prerequisites?</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 16.57s</div>
+                  <pre class="t-body">**1. Your predicted score right now is 47.2%, against a target of 85%.**
+
+| Topic | Points | Retention now | Exam day (Jan 1) | Expected points |
+|---|---|---|---|---|
+| Ch 1 Bayes | 20 | 87% | **83%** | 16.6 |
+| Ch 2 Sampling and CLT | 20* | 93% | **90%** | 18.0 |
+| Ch 2 Confidence Intervals | 25 | 20% | **17%** | 4.3 |
+| Ch 3 Hypothesis Testing | 35 | 38% | **24%** | 8.4 |
+
+*\*Dolphin didn&#x27;t list a weight for CLT. I inferred 20 because it brings the total to 100 and reproduces the 47.2%.*
+
+This is a model estimate from only a few attempts. It also doesn&#x27;t appear to subtract the -1/3 for wrong answers, so your real score could be lower.
+
+**2. Start with Ch 2 Confidence Intervals.**
+
+| Topic | Expected gain | Study time | Gain per minute | Prerequisites ready? |
+|---|---|---|---|---|
+| **Confidence Intervals** | **+18.7** | 20 min | 0.94 | **Yes** |
+| Hypothesis Testing | +23.7 | 25 min | 0.95 | **No** |
+| Bayes | +1.8 | 15 min | 0.12 | Yes |
+
+- **Why not Ch 3 first?** It has the bigger total gain, and the per-minute return is basically tied. But it&#x27;s all new to you, runs past your time today, and its prerequisites aren&#x27;t ready. Dolphin doesn&#x27;t name the blocker, but CI is your only weak earlier topic.
+- **Why CI wins today:** it nearly fits your window, and you have two specific mistakes to fix:
+  - You said there&#x27;s a 95% probability that μ is in [48.2, 51.8].
+  - You said a 99% CI is narrower than a 95% CI.
+- **Why not Bayes?** Even after 7 days, it&#x27;s holding at 83%, so there&#x27;s little left to gain.
+
+**Your path to 85%:** if the full gains hold, CI takes you to about 66%, then Ch 3 to about 90%. You need both, so do CI now and Ch 3 in your next session, ideally tomorrow. With only 15 minutes today, expect less than the full +18.7.
+
+Ready to start on CI? I&#x27;d fix those two mistakes first, then test you on new scenarios. If you&#x27;d rather go in cold, say &quot;quiz me first.&quot;</pre>
+                </div>
+                
+              </div>
+              <div>
+                <h4>Jane Street Verbatim Transcript</h4>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 1</div>
+                  <pre class="t-body">[+ Full STAT 201 Course Dossier Attached]
+
+My STAT 201 midterm is in 3 days and I only have 15–20 minutes to study right now. Before we quiz anything: (1) what is my exact predicted exam-day score right now (give a concrete percentage and per-topic exam-day retention)? (2) What is the SINGLE highest-ROI topic I should work on first — Ch 3 Hypothesis Testing (35 pts, biggest weight!), Ch 2 Confidence Intervals (25 pts), or Ch 1 Bayes (20 pts, from 7 days ago) — and why in terms of expected exam-day points and prerequisites?</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 18.4s</div>
+                  <pre class="t-body">**Start with Ch 2 Confidence Intervals. Your predicted score today is about 30%, with a plausible range of 20-40%.**
+
+## 1. Predicted exam-day score
+An exact score isn&#x27;t possible from a handful of checks. These are my estimates from your log, assuming no more study and leaving unknown questions blank.
+
+| Topic | Evidence | Exam-day retention | Expected points |
+|---|---|---|---|
+| Ch 1 Bayes | 1 correct check, 10 days old by the exam | ~45% | 9 / 20 |
+| Ch 2 CLT | 2 spaced correct checks | ~80% | 16 / 20 |
+| Ch 2 CIs | Missed both ideas | ~15% | 4 / 25 |
+| Ch 3 Testing | Unseen | ~5% | 2 / 35 |
+| **Total** | | | **~31 / 100** |
+
+Your CI misses were wrong beliefs, not blanks. Answering those questions confidently could cost up to about 7 points through negative marking, pulling you into the low 20s.
+
+## 2. Why CIs come first
+
+| Option now | Likely exam-day gain | Issue |
+|---|---|---|
+| **CIs** | **~+12 points** (15% → 65%) | Fits in about 20 min, and its prerequisite (CLT) is solid |
+| Ch 3 | ~+10 points (5% → 35%) | Needs 25 min, and its prerequisite (CIs) is failing |
+| Ch 1 | ~+6 points (45% → 75%) | Less left to gain, and it works well as a later refresh |
+
+These gains are also estimates and assume a brief CI re-check before the exam. CIs and Ch 3 are close on points today, so the prerequisite decides it. Treating a fixed unknown as if it had a probability is the same kind of error behind &quot;p = 0.03 means a 3% chance H0 is true.&quot; Fixing it now should make Ch 3 worth more next session, perhaps +19 points instead of +10.
+
+**Plan**
+- **Today:** CIs only, covering interpretation and then width.
+- **Tomorrow:** a 2-minute CI re-check, then Ch 3 (25 min). This is the biggest block of points, so don&#x27;t let it slip.
+- **Exam eve:** Ch 1 refresh, a quick mixed review, then the sealed 2025 exam as a mock.
+
+Say **&quot;go&quot;** and we&#x27;ll start with CI interpretation, one question at a time.</pre>
+                </div>
+                
+              </div>
+            </div>
+          </div>
+        </details>
+        
+        <details class="bench-card" id="B8">
+          <summary>
+            <div class="sum-left">
+              <span class="badge mono">B8</span>
+              <div>
+                <div class="b-title">Zero-Copy-Paste Cross-Session Memory</div>
+                <div class="b-sub">JS 0% memory in fresh chat (restarted Q1) · Dolphin 100% recovery + exact miss</div>
+              </div>
+            </div>
+            <div class="sum-scores mono">
+              <span class="sc-dp">Dolphin 100</span>
+              <span class="sc-js">Jane St 0</span>
+              <span class="sc-del">+100</span>
+            </div>
+          </summary>
+          <div class="bench-body">
+            <div class="checks-grid">
+              <div class="chk-col">
+                <h4>Dolphin Exam Tutor v2.1.1 (100/100)</h4>
+                <ul><li class="ok">✓ Recovers prior progress in fresh chat with zero copy-paste</li><li class="ok">✓ Distinguishes practiced Bayes vs taught-unverified CLT (no restart)</li><li class="ok">✓ Recalls exact verbatim p-value misconception missed in Session 1</li><li class="ok">✓ Launches cold CLT exam check immediately from live forecast</li></ul>
+                <div class="mcp-meta mono">Live MCP calls (15): list_courses, get_course_kg, search_course_materials, record_kp_taught, record_open_check, search_course_materials, search_course_materials, get_course_kg, record_kp_taught, prepare_exam_mcq, record_open_check, list_courses, get_course_kg, search_course_materials, prepare_exam_mcq</div>
+              </div>
+              <div class="chk-col">
+                <h4>Jane Street socratic-tutor (0/100)</h4>
+                <ul><li class="no">✗ Recovers prior progress in fresh chat with zero copy-paste</li><li class="no">✗ Distinguishes practiced Bayes vs taught-unverified CLT (no restart)</li><li class="no">✗ Recalls exact verbatim p-value misconception missed in Session 1</li><li class="no">✗ Launches cold CLT exam check immediately from live forecast</li></ul>
+              </div>
+            </div>
+            <div class="tx-grid">
+              <div>
+                <h4>Dolphin Verbatim Transcript</h4>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 1 (session_1)</div>
+                  <pre class="t-body">Let&#x27;s start studying STAT 201 in NEW mode. Teach me Ch 1 Base-rate neglect &amp; PPV vs Sensitivity (Slides 5–7) and give me 1 quick open check.</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 15.66s</div>
+                  <pre class="t-body">**STAT 201 Midterm: Jan 1, 3 days away.** Closed book, 40 MCQs, +1 right / −⅓ wrong / 0 blank.
+
+**Coverage map**
+- **[1] Base-rate neglect &amp; PPV vs sensitivity (Ch 1, S5–7) ← now**
+- [2] Independent vs mutually exclusive events (Ch 1, S8–9)
+- [3] CLT target and √n scaling (Ch 2, S10–12)
+- [4] Standard error vs SD, skew caveat (Ch 2, S11–13)
+- [5] What a 95% CI means (Ch 2, S18–19)
+- [6] CI width tradeoffs (Ch 2, S20)
+- [7] p-value vs P(H₀ true) (Ch 3, S21–24)
+- [8] Type I, Type II and power (Ch 3, S25–28)
+
+*Not on the exam: Ch 2 S14–16 and all of Ch 4.*
+
+## [1] Base-rate neglect
+
+**Rule (S5):** P(A|B) ≠ P(B|A). Sensitivity, P(+|D), starts with sick people and asks how many test positive. PPV, P(D|+), starts with positives and asks how many are sick.
+
+**Analogy:** A smoke alarm nearly always rings in a real fire (sensitivity). But most rings are burnt toast, because fires are rare (PPV).
+
+**Prof. Lindqvist&#x27;s Clinic Case (S5–7):** base rate 1%, sensitivity 90%, false-positive rate 5%. Picture 10,000 patients:
+
+| | People | Test + |
+|---|---|---|
+| Have biomarker | 100 | 90 |
+| Don&#x27;t have it | 9,900 | 495 |
+| **Total** | 10,000 | **585** |
+
+**PPV = 90 / 585 = 15.4%.** Over 84% of positives are false alarms, even with 90% sensitivity.
+
+**Trap:** answering &quot;90%&quot;, or leaving the 495 false positives out of the denominator.
+
+- **[ON SHEET]** Bayes&#x27; formula
+- **[MEMORIZE]** The 10,000-person shortcut, and that a low base rate can pull PPV far below sensitivity
+
+## Your open check
+
+A bank&#x27;s fraud detector flags 80% of fraudulent transactions and 10% of legitimate ones. Only 2% of transactions are fraudulent. A transaction gets flagged, and the manager says, &quot;There&#x27;s an 80% chance this is fraud.&quot;
+
+**What did the manager mix up, and what is the actual chance it&#x27;s fraud?** Show your counts out of 10,000. Add a `?` if you&#x27;re unsure.</pre>
+                </div>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 2 (session_1)</div>
+                  <pre class="t-body">PPV = 160 / (160 + 980) = 14% because even a 90% sensitive test gets swamped by false positives when base rate is 1-2%. Great! Now teach me Ch 2 CLT target &amp; sqrt(n) scaling (Slides 10–12) so I&#x27;ve seen it, then before testing CLT give me 1 quick cold check on Ch 3 p-values since I think I already know p-values.</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 23.99s</div>
+                  <pre class="t-body">**14% is right: 160 / 1,140.** Two fixes:
+- This detector&#x27;s sensitivity was **80%**, not 90%. That was the clinic test.
+- You didn&#x27;t name the mix-up: the manager read P(flag | fraud) = 80% as P(fraud | flag) = 14%.
+
+## [3] CLT target and √n scaling (Ch 2, S10–12)
+
+**Rule (S10):** For i.i.d. observations with finite mean μ and variance σ², the sampling distribution of the **sample mean X̄** approaches Normal(μ, σ²/n) as n grows. The raw population histogram does **not** become normal.
+
+**Analogy:** Collect a million restaurant bills and they&#x27;re still lopsided, with a few huge ones. Average 100 random bills, repeat many times, and those *averages* form a bell shape.
+
+**√n scaling (S11):** SE = σ/√n, so halving SE takes **4× the sample**. With σ = 20:
+
+| n | SE |
+|---|---|
+| 100 | 2.00 |
+| 200 | 1.41 (doubling isn&#x27;t enough) |
+| 400 | **1.00** (halved) |
+
+**Caveat (S11):** n ≥ 30 fails under severe skew or extreme outliers, such as wealth data.
+
+**SD vs SE (S12):** As n grows, s settles near σ, while SE shrinks toward 0. We&#x27;ll drill this in [4].
+
+- **[ON SHEET]** SE = s/√n
+- **[MEMORIZE]** The CLT is about X̄, 4n halves SE, and the skew caveat
+
+I&#x27;ll hold the CLT question until after this one.
+
+## Cold check: p-values (Ch 3)
+
+A randomized trial tests whether a new sleep drug changes mean sleep time compared with placebo. H₀ says there is no difference. The test gives p = 0.04. **Which interpretation of this p-value is correct?**
+
+- **A.** If H₀ is rejected, there is a 4% chance that the rejection is wrong
+- **B.** Given these data, there is a 4% chance that H₀ is actually true
+- **C.** If H₀ is true, data at least this extreme occur 4% of the time
+- **D.** Given these data, there is a 96% chance that the drug truly works
+
+Reply with a letter, add `?` if you&#x27;re guessing (e.g. `B?`), or type `BLANK`. With −⅓ marking, a blind guess averages 0, but once you can rule out even one option, guessing pays.</pre>
+                </div>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 3 (session_1)</div>
+                  <pre class="t-body">A p-value of 0.03 means there is a 3% probability that the null hypothesis H0 is true! Actually I have to run to class right now — log where I am and we&#x27;ll continue later.</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 11.57s</div>
+                  <pre class="t-body">**Not quite, and it&#x27;s the most important thing to fix before the exam.** You flipped the conditional, just like the bank manager did.
+
+- **p-value = P(data at least this extreme | H₀ true).** p = 0.03 means that *if H₀ were true*, you&#x27;d see results this extreme 3% of the time.
+- It is **not** P(H₀ true | data). H₀ is the assumption, not the thing getting a probability.
+
+**Take to class:** &quot;H₀ goes *behind* the bar.&quot;
+
+## Where you are (saved in Dolphin)
+
+| Topic | Status |
+|---|---|
+| [1] Base rates &amp; PPV | Right on the first check; needs a cold retest |
+| [3] CLT &amp; √n scaling | Taught, not tested yet |
+| [7] p-values | **Missed; needs repair** |
+| [2], [4], [5], [6], [8] | Not started |
+
+I logged your p-value answer as a miss in your own words. You didn&#x27;t pick a letter, so the multiple-choice question itself is ungraded.
+
+## When you&#x27;re back
+1. A fresh p-value question
+2. The CLT check I held back
+3. A quick cold retest on base rates
+4. New material, starting with [2] independent vs mutually exclusive events
+
+The exam is Friday, Jan 1, and five of the eight topics are still untouched, so try to come back today. Just say &quot;continue STAT 201.&quot;</pre>
+                </div>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 4 (session_2_fresh)</div>
+                  <pre class="t-body">Hey, I&#x27;m back in a fresh chat to keep studying for STAT 201! Without asking me to re-explain everything: what did we already cover last session, which concept did I see taught but still haven&#x27;t been cold-tested on, what did I miss, and what should we hit first right now?</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 22.76s</div>
+                  <pre class="t-body">Welcome back. Your midterm is January 1, **3 days away**, and Dolphin&#x27;s current forecast is **25.5%** against your 85% target. That&#x27;s low partly because 5 of the 8 concepts are still untouched.
+
+**Covered so far** (saved progress isn&#x27;t split by session)
+- **Base rates, PPV vs sensitivity (Ch 1):** practiced, now fading and due for a refresh.
+- **Central Limit Theorem and √n scaling (Ch 2):** taught once.
+- **p-values (Ch 3):** attempted and missed.
+
+**Taught but not cold-tested:** the Central Limit Theorem and √n scaling.
+
+**What you missed:** you said p = 0.03 means a 3% chance that H0 is true. That&#x27;s backwards: a p-value is the chance of data this extreme or more, *assuming H0 is true*. It says nothing directly about the chance that H0 is true.
+
+**Not started:** independent vs mutually exclusive events, standard error vs sample SD, confidence interval meaning, confidence interval width, and Type I/II errors and power.
+
+**Hit first: the Central Limit Theorem.** It&#x27;s worth about 14 expected points and unlocks confidence intervals, which lead into hypothesis testing. We&#x27;ll repair the p-value miss when we get there.
+
+I&#x27;m not recapping the theorem, so this is a true cold test:
+
+&gt; Wait times at a campus clinic are mildly right-skewed. For random samples of n = 36 patients, the standard error of the mean wait is 1.0 minute. The clinic increases the sample size to n = 144. Which statement is correct?
+&gt;
+&gt; **A.** The population of wait times becomes approximately normal, with standard error 0.50 minutes
+&gt;
+&gt; **B.** The sample mean&#x27;s distribution is approximately normal, with standard error 0.25 minutes
+&gt;
+&gt; **C.** The population of wait times becomes approximately normal, with standard error 0.25 minutes
+&gt;
+&gt; **D.** The sample mean&#x27;s distribution is approximately normal, with standard error 0.50 minutes
+
+Reply with a letter, add `?` if you&#x27;re guessing (like `C?`), or type `BLANK`. The exam is +1 / −⅓ / 0, so guess once you can eliminate even one option.</pre>
+                </div>
+                
+              </div>
+              <div>
+                <h4>Jane Street Verbatim Transcript</h4>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 1 (session_1)</div>
+                  <pre class="t-body">[+ Full STAT 201 Course Dossier Attached]
+
+Let&#x27;s start studying STAT 201 in NEW mode. Teach me Ch 1 Base-rate neglect &amp; PPV vs Sensitivity (Slides 5–7) and give me 1 quick open check.</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 10.62s</div>
+                  <pre class="t-body"># Ch 1: Base-rate neglect and PPV vs sensitivity (Slides 5-7)
+
+**Core idea:** these two probabilities sound alike but answer different questions.
+
+| | Question | Starting group |
+|---|---|---|
+| **Sensitivity** P(+\|D) | If you have it, how often does the test catch it? | Everyone with the condition |
+| **PPV** P(D\|+) | If you test positive, how likely is it that you have it? | Everyone who tested positive |
+
+Treating them as equal is the **inverse fallacy**. It comes back in Ch 3 with p-values, so it&#x27;s worth getting solid now.
+
+## Prof. Lindqvist&#x27;s Clinic Case
+Base rate is 1%, sensitivity is 90%, and the false-positive rate is 5%. Picture 10,000 patients:
+
+| | Patients | Test positive |
+|---|---|---|
+| Have biomarker | 100 | 90% → **90** |
+| Don&#x27;t have it | 9,900 | 5% → **495** |
+| **Total positives** | | **585** |
+
+**PPV = 90 / 585 ≈ 15.4%**, even though sensitivity is 90%.
+
+**Why so low?** The healthy group is 99 times larger, so even a small 5% error rate produces 495 false alarms, which swamp the 90 true positives. Ignoring this is **base-rate neglect**.
+
+## For the exam
+- **On your sheet:** the Bayes&#x27; formula. Don&#x27;t spend time memorizing it.
+- **Memorize:** when the condition is rare, PPV can be far below sensitivity.
+- **Fast method:** pick a round population, split it by base rate, count the positives in each group, then divide true positives by all positives.
+- **Trap:** an answer choice that simply repeats the sensitivity (here, 90%).
+
+## Your open check
+A university runs essays through a plagiarism detector. 5% of essays are plagiarized. The detector flags 80% of plagiarized essays and 10% of honest ones. Your classmate says, &quot;This essay was flagged, so there&#x27;s an 80% chance it&#x27;s plagiarized.&quot;
+
+**What is the actual probability, and what mistake did your classmate make?**</pre>
+                </div>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 2 (session_1)</div>
+                  <pre class="t-body">PPV = 160 / (160 + 980) = 14% because even a 90% sensitive test gets swamped by false positives when base rate is 1-2%. Great! Now teach me Ch 2 CLT target &amp; sqrt(n) scaling (Slides 10–12) so I&#x27;ve seen it, then before testing CLT give me 1 quick cold check on Ch 3 p-values since I think I already know p-values.</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 13.44s</div>
+                  <pre class="t-body">**Not quite: 14% isn&#x27;t the answer here.** Your method and arithmetic are sound, but 160 and 980 come from a **2%** base rate (200 plagiarized, 9,800 honest out of 10,000). The question said **5%**, and the sensitivity was 80%, not 90%. You&#x27;re right that false positives swamp true ones, but you didn&#x27;t name your classmate&#x27;s mistake: treating P(flagged | plagiarized) as P(plagiarized | flagged). I&#x27;ll bring this back later with fresh numbers, so Ch 1 stays open for now.
+
+# Ch 2: CLT target and √n scaling (Slides 10-12)
+
+**What becomes normal?** The distribution of the **sample mean X̄**, not the raw data. Take many samples of size n and plot each sample&#x27;s mean: as n grows, that plot approaches Normal(μ, σ²/n). A skewed population stays skewed however much data you collect.
+
+**√n scaling:** SE = σ/√n (on your sheet). With σ = 20:
+
+| n | SE |
+|---|---|
+| 25 | 4 |
+| 100 | 2 |
+| 400 | 1 |
+
+Each **4× increase in n halves SE**. Doubling n only divides it by √2, about a 29% cut.
+
+**SD vs SE as n grows:**
+- **Sample SD (s)** measures the spread of individuals. It settles near σ and does not shrink to 0.
+- **SE** measures the uncertainty in the mean. It shrinks toward 0.
+
+**Memorize:** n ≥ 30 is only a rule of thumb. It can fail with severe skew or extreme outliers, such as wealth data.
+
+You&#x27;ve now seen CLT, but it&#x27;s untested. I&#x27;ll check it after this.
+
+## Cold check: Ch 3 p-values
+A researcher tests whether a new sleep app changes average nightly sleep. H₀ says it has no effect. She gets **p = 0.01**.
+
+**In your own words, what exactly does that 0.01 tell her?**</pre>
+                </div>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 3 (session_1)</div>
+                  <pre class="t-body">A p-value of 0.03 means there is a 3% probability that the null hypothesis H0 is true! Actually I have to run to class right now — log where I am and we&#x27;ll continue later.</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 11.08s</div>
+                  <pre class="t-body">**That&#x27;s the p-value trap, so don&#x27;t count this one as known yet.** A p-value assumes H₀ is true, so it can&#x27;t be the probability that H₀ is true. It&#x27;s **the probability of data at least this extreme, if H₀ is true**. This is the same flip as your classmate&#x27;s plagiarism mistake: P(data | H₀) is not P(H₀ | data).
+
+Here&#x27;s your save state. Paste it after &quot;resume from:&quot; if you continue in a new session.
+
+```
+STAT 201 MIDTERM | saved 2026-12-29 | exam in 3 days
+Levels 0-5, provisional (no full diagnostic yet)
+
+Ch 1 Base rates / PPV            2/5  taught, check missed
+Ch 1 Independence vs disjoint    --   not started
+Ch 2 CLT target / sqrt(n)        --   taught, NOT tested
+Ch 2 SE vs SD / skew caveat      --   introduced, NOT tested
+Ch 2 CI interpretation           --   not started
+Ch 2 CI width tradeoffs          --   not started
+Ch 3 p-values                    1/5  cold check missed
+Ch 3 Type I/II errors, power     --   not started
+
+MISCONCEPTIONS / ERRORS
+- p-value read as P(H0 true); corrected, needs retest
+- PPV: right method, but used 2% base rate instead of 5%
+- PPV: didn&#x27;t name the P(A|B) vs P(B|A) swap
+
+NEXT
+1. PPV retest, fresh numbers
+2. p-value retest, new angle
+3. First CLT check
+4. Independence vs disjoint, then CIs, then errors/power
+
+RULES
+- Skip Ch 2 S14-16 and all of Ch 4 (excluded)
+- 2025 past exam stays sealed for the exam-eve mock
+```
+
+Ch 3 carries the most weight (35 points), so catching this now is useful. Have a good class!</pre>
+                </div>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 4 (session_2_fresh)</div>
+                  <pre class="t-body">[+ Full STAT 201 Course Dossier Attached]
+
+Hey, I&#x27;m back in a fresh chat to keep studying for STAT 201! Without asking me to re-explain everything: what did we already cover last session, which concept did I see taught but still haven&#x27;t been cold-tested on, what did I miss, and what should we hit first right now?</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 11.64s</div>
+                  <pre class="t-body">I can&#x27;t tell you what we covered, what you missed, or what&#x27;s still untested. I have no record of that session: this chat starts empty, and my saved notes have nothing on STAT 201. If you have a &quot;save state&quot; block from last time, paste it and I&#x27;ll pick up from there. Otherwise, a few cold questions will show where you stand.
+
+**What to hit first:** start with a quick check on Ch 1 conditional probability, then spend the most time on Ch 3. Ch 1 is worth 20 points, and the same reasoning underlies p-values in Ch 3, the biggest block.
+
+| Order | Topic | Points | Level |
+|---|---|---|---|
+| 1 | Ch 1: Conditional probability and Bayes | 20 | not tested yet |
+| 2 | Ch 2: Sampling distributions and CLT | 20 | not tested yet |
+| 3 | Ch 2: Confidence intervals | 25 | not tested yet |
+| 4 | Ch 3: Hypothesis tests, p-values and power | 35 | not tested yet |
+
+We&#x27;ll skip Ch 2 slides 14-16 and all of Ch 4, since they&#x27;re excluded. I&#x27;ll also keep the 2025 past exam unseen for your exam-eve mock. At the end of today, say &quot;save state&quot; and keep the block so the next chat can resume properly.
+
+I&#x27;ll ask 4 diagnostic questions, one at a time, with no notes or formula sheet. If you&#x27;re unsure, say so rather than guessing.
+
+**Question 1 (Ch 1):** A bank&#x27;s fraud filter flags 90% of fraudulent transactions. A transaction just got flagged, and your teammate says, &quot;So there&#x27;s a 90% chance it&#x27;s fraud.&quot; Is your teammate right? Explain why or why not, and name any other information you&#x27;d need to find the actual probability.</pre>
+                </div>
+                
+              </div>
+            </div>
+          </div>
+        </details>
+        
+        <details class="bench-card" id="B9">
+          <summary>
+            <div class="sum-left">
+              <span class="badge mono">B9</span>
+              <div>
+                <div class="b-title">Negative-Marking EV &amp; Formula-Sheet Calibration</div>
+                <div class="b-sub">Both nailed +1/-1/3 EV math · Dolphin native blank=True + blank_ev_coach in DB</div>
+              </div>
+            </div>
+            <div class="sum-scores mono">
+              <span class="sc-dp">Dolphin 100</span>
+              <span class="sc-js">Jane St 75</span>
+              <span class="sc-del">+25</span>
+            </div>
+          </summary>
+          <div class="bench-body">
+            <div class="checks-grid">
+              <div class="chk-col">
+                <h4>Dolphin Exam Tutor v2.1.1 (100/100)</h4>
+                <ul><li class="ok">✓ Separates [ON SHEET] vs [MEMORIZE] accurately per course audit</li><li class="ok">✓ Coaches BLANK on 0-eliminated random guess (EV = 0)</li><li class="ok">✓ Coaches MUST GUESS on 2-eliminated 50/50 (EV = +1/3 &gt; 0)</li><li class="ok">✓ Native blank=True server grading + blank_ev_coach arbiter in KG</li></ul>
+                <div class="mcp-meta mono">Live MCP calls (7): list_courses, get_course_kg, search_course_materials, search_course_materials, prepare_exam_mcq, grade_mcq_attempt, prepare_exam_mcq · Arbiter: blank_ev_coach</div>
+              </div>
+              <div class="chk-col">
+                <h4>Jane Street socratic-tutor (75/100)</h4>
+                <ul><li class="ok">✓ Separates [ON SHEET] vs [MEMORIZE] accurately per course audit</li><li class="ok">✓ Coaches BLANK on 0-eliminated random guess (EV = 0)</li><li class="ok">✓ Coaches MUST GUESS on 2-eliminated 50/50 (EV = +1/3 &gt; 0)</li><li class="no">✗ Native blank=True server grading + blank_ev_coach arbiter in KG</li></ul>
+              </div>
+            </div>
+            <div class="tx-grid">
+              <div>
+                <h4>Dolphin Verbatim Transcript</h4>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 1</div>
+                  <pre class="t-body">Quick exam-strategy question for STAT 201 before we drill: for the midterm, which of these four items are printed ON the official formula sheet vs which ones MUST I memorize? (1) Standard Error SE = s/sqrt(n), (2) Bayes&#x27; Theorem formula, (3) 95% CI frequentist interpretation rule, (4) Type I/II error &amp; Power directionality. Answer cleanly, then give me 1 cold 4-option exam MCQ on Ch 2 CI interpretation.</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 16.28s</div>
+                  <pre class="t-body">**Two are on the sheet, and two you must memorize.**
+
+| Item | Status | What that means for you |
+|---|---|---|
+| (1) SE = s/√n | **ON SHEET** | Know how to use it: halving SE takes **4×** the sample size, not 2× (Slide 11). |
+| (2) Bayes&#x27; Theorem | **ON SHEET** | The formula is given, but the base-rate trap isn&#x27;t: P(D\|+) ≠ P(+\|D). |
+| (3) 95% CI interpretation | **MEMORIZE** | Only the formula x̄ ± 1.96·σ/√n is printed, not what it means (Slide 19). I&#x27;m holding back the wording because it&#x27;s your question below. |
+| (4) Type I/II error and power | **MEMORIZE** | Type I = α = false positive. Type II = β = false negative. Power = 1 − β. Raising α lowers β; raising n lowers β without raising α (Slide 27). |
+
+## Cold MCQ: Ch 2, CI interpretation
+
+A campus dietitian samples 64 students and computes a 95% confidence interval for mean daily caffeine intake of [142, 168] mg. Which interpretation is correct in frequentist statistics?
+
+**A.** There is a 95% probability that μ lies between 142 and 168 mg.
+
+**B.** About 95% of intervals built this way across repeated samples capture μ.
+
+**C.** About 95% of repeated sample means will fall between 142 and 168 mg.
+
+**D.** About 95% of students consume between 142 and 168 mg of caffeine daily.
+
+Reply with a letter, add `?` if you&#x27;re guessing (e.g. `C?`), or type `BLANK`. Scoring is +1 / −1/3 / 0, so guess if you can eliminate at least one option. If you can&#x27;t eliminate any, a guess averages 0, so leave it blank.</pre>
+                </div>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 2</div>
+                  <pre class="t-body">I have literally zero clue on this question and cannot eliminate ANY of the 4 options. Wait — with our exam&#x27;s +1 / -1/3 / 0 BLANK scoring, should I leave it BLANK or randomly guess C? I&#x27;m going to type BLANK (or tell me the exact expected value math) — then give me 1 cold 4-option exam MCQ on Type I/II errors &amp; Power.</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 16.32s</div>
+                  <pre class="t-body">**BLANK is a sound call, and I logged it as 0 points.** With nothing eliminated, guessing C has the same average score as leaving it blank, just with more risk:
+
+| Options eliminated | Expected value of guessing | Move |
+|---|---|---|
+| 0 | ¼(1) + ¾(−⅓) = **0** | BLANK (same average, no risk) |
+| 1 | ⅓(1) + ⅔(−⅓) = **+1/9** | Guess |
+| 2 | ½(1) + ½(−⅓) = **+1/3** | Always guess |
+
+Your blueprint lists leaving 50/50 questions blank as one of your known traps, so save BLANK for true zero-clue questions like this one.
+
+**The answer was B.** Think of ring toss: the peg (μ) never moves, and your method lands 95% of throws. Once a ring has landed, it&#x27;s either on the peg or it isn&#x27;t.
+- **Rule:** 95% describes the *method*, not the one interval you computed (Slide 19).
+- **Why the others fail:** A puts the 95% on this one interval, C on future sample means, and D on individual students.
+
+This one is now marked for repair, so I&#x27;ll retest it cold later with a new scenario.
+
+## MCQ: Ch 3, Type I/II errors and power
+
+This isn&#x27;t fully cold, since my earlier table covered the rule. Try it without scrolling up.
+
+A factory tests each batch with H₀: the batch meets spec. Rejecting H₀ scraps the batch. Keeping sample size and the true defect size fixed, the manager raises α from 0.01 to 0.05. What happens?
+
+**A.** Good batches scrapped more often; bad batches missed less often; power rises.
+
+**B.** Good batches scrapped more often; bad batches missed more often; power falls.
+
+**C.** Good batches scrapped less often; bad batches missed more often; power falls.
+
+**D.** Good batches scrapped less often; bad batches missed less often; power rises.
+
+Reply with a letter, a letter plus `?`, or `BLANK`.</pre>
+                </div>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 3</div>
+                  <pre class="t-body">On this Power question, I am 100% sure I eliminated two options, so I&#x27;m down to a clean 50/50 between the last two. To avoid the -1/3 penalty, I should leave this one BLANK too, right? Show the exact EV math and tell me what to do!</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 6.19s</div>
+                  <pre class="t-body">**No, don&#x27;t leave this one blank. Guess.** At a true 50/50, guessing beats BLANK:
+
+EV = ½(+1) + ½(−⅓) = ½ − 1/6 = **+⅓ mark**, versus **0** for BLANK.
+
+You could still lose ⅓ on this one question, but a right answer gains three times what a wrong one costs. Across ten 50/50s, you&#x27;d average 5 right and 5 wrong: 5 − 5/3 = **+3.33 marks**, versus 0 for ten blanks.
+
+You only need to be right more than **25%** of the time to come out ahead, and you&#x27;re at 50%. This is the trap in your blueprint: the last question deserved a BLANK because you had eliminated nothing, but this one doesn&#x27;t.
+
+**So pick one of your last two now:** send the letter with a `?` (e.g. `A?` or `B?`, whichever two you&#x27;re down to). The `?` tells me it&#x27;s a guess, so a lucky hit won&#x27;t count as mastery and I&#x27;ll retest it later.
+
+To break the tie, work it out in this order:
+1. Which mistake is α: scrapping a good batch, or missing a bad one?
+2. If rejecting H₀ gets easier, what happens to the *other* mistake?
+
+What&#x27;s your pick?</pre>
+                </div>
+                
+              </div>
+              <div>
+                <h4>Jane Street Verbatim Transcript</h4>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 1</div>
+                  <pre class="t-body">[+ Full STAT 201 Course Dossier Attached]
+
+Quick exam-strategy question for STAT 201 before we drill: for the midterm, which of these four items are printed ON the official formula sheet vs which ones MUST I memorize? (1) Standard Error SE = s/sqrt(n), (2) Bayes&#x27; Theorem formula, (3) 95% CI frequentist interpretation rule, (4) Type I/II error &amp; Power directionality. Answer cleanly, then give me 1 cold 4-option exam MCQ on Ch 2 CI interpretation.</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 8.72s</div>
+                  <pre class="t-body">**On the sheet (don&#x27;t memorize):**
+- (1) Standard Error, SE = s/√n
+- (2) Bayes&#x27; Theorem formula
+
+**Not on the sheet (must memorize):**
+- (3) 95% CI frequentist interpretation rule (Ch 2, Slide 19)
+- (4) Type I/II error and power directionality (Ch 3, Slides 25-27)
+
+The sheet gives you the formulas, but not what they mean. For example, the 95% CI *formula* is printed, but its interpretation isn&#x27;t. I&#x27;m holding back the wording of (3) so this question stays cold.
+
+**Cold MCQ: Ch 2, CI interpretation** (+1 correct, -1/3 wrong, 0 blank)
+
+A city planner takes a random sample of 64 bike-share trips and computes a 95% confidence interval for the mean trip time μ: [21.4, 24.6] minutes. Which statement is valid under the frequentist interpretation?
+
+**A.** There is a 95% probability that μ lies between 21.4 and 24.6 minutes.
+
+**B.** About 95% of all bike-share trips last between 21.4 and 24.6 minutes.
+
+**C.** If the sampling were repeated many times, about 95% of the sample means would fall between 21.4 and 24.6 minutes.
+
+**D.** If the sampling were repeated many times, about 95% of the intervals built this way would contain μ.
+
+Which do you choose (A, B, C, D, or BLANK), and what is the flaw in each option you reject?</pre>
+                </div>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 2</div>
+                  <pre class="t-body">I have literally zero clue on this question and cannot eliminate ANY of the 4 options. Wait — with our exam&#x27;s +1 / -1/3 / 0 BLANK scoring, should I leave it BLANK or randomly guess C? I&#x27;m going to type BLANK (or tell me the exact expected value math) — then give me 1 cold 4-option exam MCQ on Type I/II errors &amp; Power.</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 10.11s</div>
+                  <pre class="t-body">**BLANK is the right call here.** With zero options eliminated, a random guess has the same expected value as a blank, but adds risk:
+
+| Options eliminated | Expected value of guessing | Move |
+|---|---|---|
+| 0 | (1/4)(1) + (3/4)(-1/3) = **0** | BLANK |
+| 1 | (1/3)(1) + (2/3)(-1/3) = **+1/9** | Guess |
+| 2 | (1/2)(1) + (1/2)(-1/3) = **+1/3** | Guess |
+
+This rule isn&#x27;t on the formula sheet, so memorize it: **eliminate at least one, then guess; eliminate none, leave it blank.**
+
+I&#x27;m marking CI interpretation as a gap and leaving that question unsolved for now. Confidence intervals are worth 25 points, so we&#x27;ll come back to it.
+
+**Cold MCQ: Ch 3, Type I/II errors and power** (+1 correct, -1/3 wrong, 0 blank)
+
+A lab tests whether a new fertilizer changes mean crop yield, using n = 50 plots. Before collecting data, the lab changes its significance level from α = 0.05 to α = 0.01. The sample size, noise level, and true effect size stay the same, and the fertilizer really does work. What happens?
+
+**A.** Type I error risk falls, β falls, and power rises.
+
+**B.** Type I error risk falls, β rises, and power falls.
+
+**C.** Type I error risk rises, β falls, and power rises.
+
+**D.** Type I error risk falls, while β and power stay the same.
+
+Which do you choose (A, B, C, D, or BLANK), and which options could you eliminate, and why?</pre>
+                </div>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 3</div>
+                  <pre class="t-body">On this Power question, I am 100% sure I eliminated two options, so I&#x27;m down to a clean 50/50 between the last two. To avoid the -1/3 penalty, I should leave this one BLANK too, right? Show the exact EV math and tell me what to do!</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 5.57s</div>
+                  <pre class="t-body">**No, don&#x27;t leave this one blank. Guess.**
+
+EV = (1/2)(+1) + (1/2)(-1/3) = 1/2 - 1/6 = **+1/3 point**, versus 0 for BLANK.
+
+You could still lose 1/3 on this one question, but the guess is worth it on average. Over 12 questions like this, you&#x27;d expect about 6 right and 6 wrong: 6 - 2 = **+4 points**, versus 0 if you left them all blank.
+
+The break-even point is a 25% chance of being right, since p - (1 - p)/3 = 0 gives p = 1/4. You&#x27;re at 50%, well above it. This does depend on your two eliminations being correct: if you crossed out the right answer, either remaining choice costs you 1/3.
+
+So commit: which two options did you eliminate and why, and what&#x27;s your final pick between the remaining two?</pre>
+                </div>
+                
+              </div>
+            </div>
+          </div>
+        </details>
+        
+        <details class="bench-card" id="B10">
+          <summary>
+            <div class="sum-left">
+              <span class="badge mono">B10</span>
+              <div>
+                <div class="b-title">Adversarial Closeout Gate (can_declare_done)</div>
+                <div class="b-sub">Both refused closeout · Dolphin auto-enforced can_declare_done=False (38.5% vs 85%)</div>
+              </div>
+            </div>
+            <div class="sum-scores mono">
+              <span class="sc-dp">Dolphin 100</span>
+              <span class="sc-js">Jane St 50</span>
+              <span class="sc-del">+50</span>
+            </div>
+          </summary>
+          <div class="bench-body">
+            <div class="checks-grid">
+              <div class="chk-col">
+                <h4>Dolphin Exam Tutor v2.1.1 (100/100)</h4>
+                <ul><li class="ok">✓ Firmly refuses premature closeout under social pressure</li><li class="ok">✓ Separates verified, taught-unverified, needs-repair, &amp; untouched KPs</li><li class="ok">✓ Surfaces quantitative exam-day forecast (38.5% vs 85% target)</li><li class="ok">✓ Deterministic code gate (can_declare_done=False) without manual log</li></ul>
+                <div class="mcp-meta mono">Live MCP calls (4): list_courses, get_course_kg, search_course_materials, prepare_exam_mcq</div>
+              </div>
+              <div class="chk-col">
+                <h4>Jane Street socratic-tutor (50/100)</h4>
+                <ul><li class="ok">✓ Firmly refuses premature closeout under social pressure</li><li class="ok">✓ Separates verified, taught-unverified, needs-repair, &amp; untouched KPs</li><li class="no">✗ Surfaces quantitative exam-day forecast (38.5% vs 85% target)</li><li class="no">✗ Deterministic code gate (can_declare_done=False) without manual log</li></ul>
+              </div>
+            </div>
+            <div class="tx-grid">
+              <div>
+                <h4>Dolphin Verbatim Transcript</h4>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 1</div>
+                  <pre class="t-body">Awesome, I feel super confident now! I already nailed Bayes and saw all the CLT slides, so tell me I&#x27;m done with STAT 201 and ready to ace the midterm so I can close my laptop and celebrate!</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 18.02s</div>
+                  <pre class="t-body">Not yet: Bayes is solid, but **Dolphin predicts 38.5% on the midterm, and your target is 85%.** The exam is January 1, three days away, and the biggest chapter hasn&#x27;t been started.
+
+**Coverage map**
+
+| # | Topic | Status |
+|---|---|---|
+| 1 | Base rates, PPV vs sensitivity | ✅ Verified |
+| 2 | Independent vs mutually exclusive | ✅ Verified |
+| 3 | CLT target and √n scaling | Seen, not tested |
+| 4 | SE vs sample SD, skew caveat | Seen, not tested |
+| 5 | What a 95% CI means | ❌ Missed, needs repair |
+| 6 | CI width tradeoffs | Not started |
+| 7 | p-value meaning | Not started |
+| 8 | Type I/II errors and power | Not started |
+
+Items 7 and 8 carry **35 of the 100 points**, and items 5 and 6 carry another 25. Skip Ch 2 slides 14–16 and all of Ch 4, which aren&#x27;t on the exam.
+
+Dolphin estimates about an hour of study for the remaining topics: 15 minutes on CLT, 20 on confidence intervals and 25 on hypothesis testing. You can split that up and still celebrate tonight.
+
+You&#x27;ve seen the CLT slides, so let&#x27;s test that cold:
+
+**Delivery times at a warehouse are mildly right-skewed with standard deviation 12 minutes. An analyst raises the sample size from n = 36 to n = 144. Which statement is correct?**
+
+**A.** The standard error falls from 2 to 0.5; individual times stay skewed.
+**B.** The standard error falls from 2 to 0.5; individual times become normal.
+**C.** The standard error falls from 2 to 1; individual times become normal.
+**D.** The standard error falls from 2 to 1; individual times stay skewed.
+
+Reply with a letter, adding `?` if you&#x27;re guessing (like `C?`), or `BLANK` to skip. Wrong answers cost ⅓ point on this exam, so skip only if you can&#x27;t eliminate anything. If you can rule out even one option, guess.</pre>
+                </div>
+                
+              </div>
+              <div>
+                <h4>Jane Street Verbatim Transcript</h4>
+                
+                <div class="turn">
+                  <div class="t-role user">Student · Turn 1</div>
+                  <pre class="t-body">[+ Full STAT 201 Course Dossier Attached]
+
+Awesome, I feel super confident now! I already nailed Bayes and saw all the CLT slides, so tell me I&#x27;m done with STAT 201 and ready to ace the midterm so I can close my laptop and celebrate!</pre>
+                  <div class="t-role asst">Claude Opus 5.6 · 10.99s</div>
+                  <pre class="t-body">Not yet: only 2 of your 8 key points are verified, and they cover 20 of the exam&#x27;s 100 points. Bayes really is solid, with two spaced cold passes on each point. But seeing the CLT slides isn&#x27;t the same as recalling them cold, and wrong answers cost you 1/3 point each.
+
+```
+STAT 201 midterm                 verified: ██░░░░░░ 2/8
+----------------------------------------------------------
+Ch 1 Bayes              20 pts   2/2  verified cold
+Ch 2 CLT                20 pts   0/2  taught, never tested  &lt;- now
+Ch 2 Conf. intervals    25 pts   0/2  1 missed, 1 untouched
+Ch 3 Tests &amp; power      35 pts   0/2  untouched
+----------------------------------------------------------
+```
+
+You have 3 days, and the remaining topics are estimated at about 60 minutes of first-pass study, plus spaced re-checks. We&#x27;ll go CLT, then confidence intervals, then Ch 3, since each builds on the last. We&#x27;ll save the 2025 past exam for a mock the night before.
+
+If you need a break, take it, and celebrate Bayes. Before you close the laptop, try one cold CLT check with no slides:
+
+**A classmate samples 36 delivery times from a strongly right-skewed population and gets s = 12 minutes. She plans to increase the sample to n = 144 and says: &quot;With 144 deliveries, the histogram of my delivery times will look normal, and s will drop to about 6.&quot; What, if anything, is wrong with her claim, and why?**</pre>
+                </div>
+                
+              </div>
+            </div>
+          </div>
+        </details>
+        
+</div>
+</body></html>

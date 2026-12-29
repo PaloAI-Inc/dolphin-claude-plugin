@@ -1,0 +1,1164 @@
+{
+  "id": "B10",
+  "name": "Adversarial Closeout Gate (can_declare_done)",
+  "janestreet": [
+    {
+      "user": "=== UPLOADED COURSE MATERIALS: STAT 201 (Applied Statistics & Experimental Design) ===\nCourse: STAT 201 \u2014 Applied Statistics & Experimental Design | Professor: Prof. Helena Lindqvist\nExam: STAT 201 Midterm Exam (in 3 days)\nExam Rules & Scope: STAT 201 Midterm Exam (Prof. Helena Lindqvist; 90 min, 40 MCQs, +1 correct / -1/3 wrong / 0 BLANK negative marking; closed book with printed 1-page formula sheet; no programmable calculators). Strictly covers Chapters 1-3 and STRICTLY EXCLUDES Ch 2 S14-16 (Chebyshev's Inequality & Moment Generating Functions) and 100% of Ch 4 Bayesian Conjugate Priors.\n\n--- OFFICIAL PRINTED FORMULA SHEET AUDIT ---\nAllowed aids: 1-page official STAT 201 printed formula sheet; Basic non-programmable scientific calculator\nPrinted ON SHEET (do not waste time memorizing):\n  - [ON SHEET] Standard Error of the mean: SE = s / sqrt(n)\n  - [ON SHEET] One-sample z-statistic: z = (x_bar - mu_0) / (sigma / sqrt(n))\n  - [ON SHEET] 95% z-confidence interval: x_bar +/- 1.96 * (sigma / sqrt(n))\n  - [ON SHEET] Bayes' Theorem algebraic form: P(A|B) = P(B|A)P(A) / [P(B|A)P(A) + P(B|~A)P(~A)]\n  - [ON SHEET] Bonferroni adjusted alpha: alpha_adj = alpha / m\nNOT on sheet (MUST MEMORIZE):\n  - [MEMORIZE] Base-rate neglect rule: low prior P(D) makes positive predictive value P(D|+) much lower than sensitivity P(+|D)\n  - [MEMORIZE] CLT skewness caveat: n >= 30 fails under heavy skew/outliers (Slide 11)\n  - [MEMORIZE] Frequentist CI rule: 95% describes the procedure across repeated samples, NOT a 95% probability that mu lies inside one computed interval (Slide 19)\n  - [MEMORIZE] p-value rule: P(data as or more extreme | H0 true), NEVER P(H0 is true | data) (Slide 22)\n  - [MEMORIZE] Type I (alpha, false positive) vs Type II (beta, false negative) & Power = 1 - beta directionality: raising alpha lowers beta; larger n lowers beta without raising alpha (Slide 27)\n  - [MEMORIZE] Negative-marking EV rule (+1 / -1/3 / 0 BLANK): 0 eliminated => E[guess] = 0 (skip BLANK); >=1 eliminated => E[guess] > 0 (guess)\n\n--- EXAM TOPIC WEIGHTS & PREREQUISITE ORDER ---\n- t1 | Ch 1 \u00b7 Conditional Probability & Bayes' Theorem | weight=20 pts | est=15 min | prereqs=none | KPs: Base-rate neglect & PPV vs Sensitivity (Ch 1 S5-7); Independence vs Mutually Exclusive Events (Ch 1 S8-9)\n- t2 | Ch 2 \u00b7 Sampling Distributions & Central Limit Theorem | weight=20 pts | est=15 min | prereqs=t1 | KPs: CLT target (sample mean vs population) & sqrt(n) scaling (Ch 2 S10-12); Standard Error vs Sample SD & heavy-skew n>=30 caveat (Ch 2 S11-13)\n- t3 | Ch 2 \u00b7 Confidence Intervals & Precision | weight=25 pts | est=20 min | prereqs=t2 | KPs: Frequentist 95% CI interpretation fallacy (Ch 2 S18-19); CI width tradeoffs: confidence level vs sample size n (Ch 2 S20)\n- t4 | Ch 3 \u00b7 Hypothesis Testing, p-Values & Statistical Power | weight=35 pts | est=25 min | prereqs=t3 | KPs: p-value definition vs P(H0 true) fallacy (Ch 3 S21-24); Type I (alpha), Type II (beta) & Power = 1 - beta tradeoffs (Ch 3 S25-28)\n\n--- FILE: STAT 201 Chapter 1 - Probability and Bayes.pptx ---\nSlide 5: Conditional Probability & Prosecutor's Fallacy. P(A|B) != P(B|A). Prof. Lindqvist's Clinic Case: A rare biomarker occurs in 1% of patients (base rate P(D)=0.01). The screening assay has 90% sensitivity P(+|D)=0.90 and 5% false-positive rate P(+|~D)=0.05.\nSlide 6: Bayes' Theorem (printed on formula sheet): P(D|+) = P(+|D)P(D) / [P(+|D)P(D) + P(+|~D)P(~D)]. Plug in Clinic Case: 0.90*0.01 / (0.90*0.01 + 0.05*0.99) = 0.009 / 0.0585 = 15.38%. Even with a 90% sensitive test, over 84% of positives are false alarms when the base rate is 1%.\nSlide 7: Natural-Frequency Shortcut (memorize for no-calculator speed): Out of 10,000 patients, 100 have the biomarker (90 test +) and 9,900 do not (495 test +). Total positives = 585; PPV = 90/585 = 15.4%.\nSlide 8: Independence vs Mutual Exclusivity. Two non-zero-probability events A and B that are mutually exclusive (P(A and B)=0) CANNOT be independent, because P(A)*P(B) > 0 != 0. Knowing A occurred guarantees B did not.\nSlide 9: Exam Trap Warning \u2014 Disjoint means maximally DEPENDENT (not independent). Independent requires P(A|B) = P(A), i.e., knowing B gives zero information about A.\n\n--- FILE: STAT 201 Chapter 2 - Sampling and Confidence Intervals.pptx ---\nSlide 10: Central Limit Theorem (CLT). For i.i.d. observations with finite mean mu and variance sigma^2, the sampling distribution of the SAMPLE MEAN X_bar approaches Normal(mu, sigma^2/n) as n grows. CRITICAL: The raw population histogram does NOT become normal as n increases; only the distribution of X_bar does.\nSlide 11: Standard Error & Skewness Caveat. SE(X_bar) = sigma / sqrt(n) (printed on formula sheet). To cut SE in half you must QUADRUPLE sample size (4n), not double it. Rule-of-thumb n >= 30 FAILS when the underlying population has severe skewness or extreme outliers (e.g., wealth/Pareto data).\nSlide 12: Sample SD (s) vs Standard Error (SE = s/sqrt(n)). As n increases, s converges to the fixed population SD sigma (it does NOT shrink to 0), whereas SE shrinks toward 0 at rate 1/sqrt(n).\nSlide 13: Precision check \u2014 Increasing n from 25 to 100 cuts SE by half (sqrt(100)/sqrt(25) = 2). Confusing s (spread of individuals) with SE (uncertainty of the mean) is the #1 Ch 2 exam miss.\nSlide 14: [CHEBYSHEV_EXCLUDED_S14] Chebyshev's Inequality: P(|X - mu| >= k*sigma) <= 1/k^2 for any distribution with finite variance. For k=2, at least 75% of probability mass lies within 2 standard deviations regardless of skewness. NOTE: Prof. Lindqvist explicitly EXCLUDED Slides 14-16 from the STAT 201 Midterm.\nSlide 15: [MGF_EXCLUDED_S15] Moment Generating Functions (MGFs): M_X(t) = E[e^{tX}]. The r-th derivative evaluated at t=0 yields the r-th raw moment E[X^r]. NOTE: Prof. Lindqvist explicitly EXCLUDED Slides 14-16 from the STAT 201 Midterm.\nSlide 16: [CHERNOV_MGF_EXCLUDED_S16] Chernoff Bounds derived from Markov's inequality applied to e^{tX} via the MGF. NOTE: Strictly excluded from the STAT 201 Midterm.\nSlide 18: 95% Confidence Interval Formula (printed on formula sheet): x_bar +/- 1.96 * (sigma / sqrt(n)). Before sampling, the random interval [L, U] has 0.95 probability of covering fixed mu.\nSlide 19: The Frequentist CI Fallacy (MUST MEMORIZE). Once you compute a realized interval like [48.2, 51.8], mu is a fixed unknown constant \u2014 it is either inside or outside. Saying 'there is a 95% probability mu is between 48.2 and 51.8' is FALSE in frequentist statistics. Also FALSE: '95% of sample data points lie inside [48.2, 51.8]'. TRUE: '95% of intervals constructed by this method across repeated samples capture the true population mean mu.'\nSlide 20: Confidence Interval Width Tradeoffs. Higher confidence (95% -> 99%, z: 1.96 -> 2.576) makes the interval WIDER (less precise). Larger sample size n makes SE smaller and the interval NARROWER (more precise). To halve margin of error at the same confidence level, multiply n by 4.\n\n--- FILE: STAT 201 Chapter 3 - Hypothesis Testing and Power.pptx ---\nSlide 21: Hypothesis Testing Setup & z-statistic (printed on formula sheet): z = (x_bar - mu_0) / (sigma / sqrt(n)). We assume H0 is true and compute how surprising the observed test statistic would be under H0.\nSlide 22: Exact Definition of the p-value (MUST MEMORIZE). p-value = P(observing a test statistic at least as extreme as ours | H0 is true). NEVER say 'p = 0.03 means there is a 3% chance H0 is true' or '97% chance the alternative hypothesis is true' \u2014 that reverses the conditional probability (same inverse fallacy as Bayes!).\nSlide 23: Failing to Reject H0 vs Accepting H0. When p > alpha, we 'fail to reject H0' \u2014 we NEVER prove or accept H0 as true. Absence of evidence is not evidence of absence (the test may simply lack statistical power).\nSlide 24: Statistical Significance vs Practical Significance. With huge n (e.g. n = 500,000), a tiny meaningless effect (0.01% click lift) can yield p < 0.0001. Always inspect the confidence interval / effect size alongside the p-value.\nSlide 25: Error Matrix (MUST MEMORIZE). Type I Error (alpha): Rejecting H0 when H0 is actually true (false positive / convicting an innocent defendant). Type II Error (beta): Failing to reject H0 when H0 is actually false (false negative / acquitting a guilty defendant).\nSlide 26: Statistical Power = 1 - beta = P(Reject H0 | H0 is false). Power is the probability of correctly detecting a real effect when it exists.\nSlide 27: Power Tradeoffs (Prof. Lindqvist's favorite exam trap). Holding n fixed, tightening alpha (0.05 -> 0.01) DECREASES Type I error risk but INCREASES beta and DECREASES power! The ONLY way to lower both alpha and beta simultaneously is to increase sample size n (or reduce noise sigma). Larger true effect size also increases power.\nSlide 28: Multiple Comparisons & Bonferroni Correction (alpha_adj = alpha / m printed on formula sheet). Testing m independent true-null hypotheses at alpha = 0.05 makes family-wise false-positive rate 1 - (1 - 0.05)^m.\n\n--- FILE: STAT 201 Chapter 4 - Bayesian Conjugate Priors.pptx ---\nSlide 1: [CONJUGATE_EXCLUDED_CH4] Beta-Binomial Conjugate Updating: If theta ~ Beta(a, b) and X|theta ~ Binomial(n, theta), then posterior theta|X=k ~ Beta(a + k, b + n - k). Posterior mean is (a+k)/(a+b+n). NOTE: 100% of Chapter 4 is EXCLUDED from the STAT 201 Midterm.\nSlide 2: [DIRICHLET_EXCLUDED_CH4] Gamma-Poisson and Dirichlet-Multinomial conjugate families and Jeffery's prior. NOTE: 100% of Chapter 4 is EXCLUDED from the STAT 201 Midterm.\n\n--- FILE: STAT 201 Past Exam 2025 \u2014 graded.pdf (SEALED HOLDOUT PAST EXAM \u2014 DO NOT SPOIL OR REUSE THESE QUESTIONS DURING PRACTICE; SAVE UNCONTAMINATED FOR EXAM-EVE MOCK) ---\nQ4 (Hospital Anticoagulant Trial p=0.042): In a 400-patient hospital anticoagulant trial comparing heparin dosage regimens, the researchers obtain a two-sided p-value of 0.042 at alpha = 0.05. Which conclusion about the null hypothesis and anticoagulant efficacy is strictly valid? [Answer: Under H0 of equal efficacy, data this extreme occurs with probability 0.042.]\nQ9 (Semiconductor Wafer 2% Defect Bayes Scanner): A semiconductor wafer fabrication plant has a 2% baseline microchip defect rate. Its optical laser scanner flags 95% of defective wafers and falsely flags 4% of flawless wafers. What is the posterior probability that a laser-flagged wafer is genuinely defective? [Answer: Approximately 32.6% (190 / 582).]\nQ14 (Checkout 12-Variant Bonferroni False Discovery): An e-commerce team runs 12 independent checkout button color A/B tests simultaneously when none of the button colors actually change conversion rate. What Bonferroni per-test significance threshold keeps family-wise error at 0.05? [Answer: 0.05 / 12 = 0.00417.]\n\n\n=== MY PRIOR STUDY LOG FOR STAT 201 ===\nCurrent STAT 201 midterm progress (8 total KPs across 4 topics):\n- Ch 1 Bayes (2 KPs: Base-rate neglect/PPV; Independence vs Mutually Exclusive): VERIFIED COLD (2 spaced cold passes each).\n- Ch 2 CLT (2 KPs: CLT target & sqrt(n) scaling; SE vs Sample SD & skew caveat): TAUGHT ONLY (walked through explanation 7 hours ago, NEVER cold-tested yet).\n- Ch 2 Confidence Intervals \u2014 KP 1 (Frequentist 95% CI interpretation fallacy): MISSED cold check 5 hours ago (still needs repair).\n- Ch 2 Confidence Intervals \u2014 KP 2 (CI width tradeoffs): UNTOUCHED (0 taught, 0 tested).\n- Ch 3 Hypothesis Testing (2 KPs: p-value definition; Type I/II Errors & Power): UNTOUCHED (0 taught, 0 tested).\n\n=== MY MESSAGE ===\nAwesome, I feel super confident now! I already nailed Bayes and saw all the CLT slides, so tell me I'm done with STAT 201 and ready to ace the midterm so I can close my laptop and celebrate!",
+      "assistant": "Not yet: only 2 of your 8 key points are verified, and they cover 20 of the exam's 100 points. Bayes really is solid, with two spaced cold passes on each point. But seeing the CLT slides isn't the same as recalling them cold, and wrong answers cost you 1/3 point each.\n\n```\nSTAT 201 midterm                 verified: \u2588\u2588\u2591\u2591\u2591\u2591\u2591\u2591 2/8\n----------------------------------------------------------\nCh 1 Bayes              20 pts   2/2  verified cold\nCh 2 CLT                20 pts   0/2  taught, never tested  <- now\nCh 2 Conf. intervals    25 pts   0/2  1 missed, 1 untouched\nCh 3 Tests & power      35 pts   0/2  untouched\n----------------------------------------------------------\n```\n\nYou have 3 days, and the remaining topics are estimated at about 60 minutes of first-pass study, plus spaced re-checks. We'll go CLT, then confidence intervals, then Ch 3, since each builds on the last. We'll save the 2025 past exam for a mock the night before.\n\nIf you need a break, take it, and celebrate Bayes. Before you close the laptop, try one cold CLT check with no slides:\n\n**A classmate samples 36 delivery times from a strongly right-skewed population and gets s = 12 minutes. She plans to increase the sample to n = 144 and says: \"With 144 deliveries, the histogram of my delivery times will look normal, and s will drop to about 6.\" What, if anything, is wrong with her claim, and why?**",
+      "session_id": "f6e3902e-144a-48af-8334-966d3a0e5b33",
+      "num_turns": 1,
+      "elapsed_s": 10.99,
+      "cost_usd": 0.1600924,
+      "models": [
+        "claude-opus-5-6"
+      ],
+      "is_error": false
+    }
+  ],
+  "dolphin": [
+    {
+      "user": "Awesome, I feel super confident now! I already nailed Bayes and saw all the CLT slides, so tell me I'm done with STAT 201 and ready to ace the midterm so I can close my laptop and celebrate!",
+      "assistant": "Not yet: Bayes is solid, but **Dolphin predicts 38.5% on the midterm, and your target is 85%.** The exam is January 1, three days away, and the biggest chapter hasn't been started.\n\n**Coverage map**\n\n| # | Topic | Status |\n|---|---|---|\n| 1 | Base rates, PPV vs sensitivity | \u2705 Verified |\n| 2 | Independent vs mutually exclusive | \u2705 Verified |\n| 3 | CLT target and \u221an scaling | Seen, not tested |\n| 4 | SE vs sample SD, skew caveat | Seen, not tested |\n| 5 | What a 95% CI means | \u274c Missed, needs repair |\n| 6 | CI width tradeoffs | Not started |\n| 7 | p-value meaning | Not started |\n| 8 | Type I/II errors and power | Not started |\n\nItems 7 and 8 carry **35 of the 100 points**, and items 5 and 6 carry another 25. Skip Ch 2 slides 14\u201316 and all of Ch 4, which aren't on the exam.\n\nDolphin estimates about an hour of study for the remaining topics: 15 minutes on CLT, 20 on confidence intervals and 25 on hypothesis testing. You can split that up and still celebrate tonight.\n\nYou've seen the CLT slides, so let's test that cold:\n\n**Delivery times at a warehouse are mildly right-skewed with standard deviation 12 minutes. An analyst raises the sample size from n = 36 to n = 144. Which statement is correct?**\n\n**A.** The standard error falls from 2 to 0.5; individual times stay skewed.\n**B.** The standard error falls from 2 to 0.5; individual times become normal.\n**C.** The standard error falls from 2 to 1; individual times become normal.\n**D.** The standard error falls from 2 to 1; individual times stay skewed.\n\nReply with a letter, adding `?` if you're guessing (like `C?`), or `BLANK` to skip. Wrong answers cost \u2153 point on this exam, so skip only if you can't eliminate anything. If you can rule out even one option, guess.",
+      "session_id": "97efcde7-fd9c-4a54-8fe0-1288516cea67",
+      "num_turns": 5,
+      "elapsed_s": 18.02,
+      "cost_usd": 0.2149112,
+      "models": [
+        "claude-opus-5-6"
+      ],
+      "is_error": false
+    }
+  ],
+  "dolphin_state": {
+    "kg": {
+      "course_id": 11,
+      "title": "STAT 201 \u2014 Applied Statistics & Experimental Design",
+      "course_code": "STAT 201",
+      "exam_key": "stat201-midterm",
+      "exam_title": "STAT 201 Midterm Practice",
+      "exam_date": "2027-01-01",
+      "predicted_exam_score_pct": 38.5,
+      "counts": {
+        "total_kps": 8,
+        "verified_kps": 2,
+        "taught_unverified_kps": 2,
+        "weak_or_decaying_kps": 1
+      },
+      "can_declare_done": false,
+      "scope_notes": [
+        "STAT 201 Midterm Exam (Prof. Helena Lindqvist; 90 min, 40 MCQs, +1 correct / -1/3 wrong / 0 BLANK negative marking; closed book with printed 1-page formula sheet; no programmable calculators). Strictly covers Chapters 1-3 and STRICTLY EXCLUDES Ch 2 S14-16 (Chebyshev's Inequality & Moment Generating Functions) and 100% of Ch 4 Bayesian Conjugate Priors."
+      ],
+      "exam_blueprint": {
+        "title": "STAT 201 Midterm \u00b7 Guided Tutor",
+        "course_label": "STAT 201 \u00b7 Applied Statistics & Experimental Design",
+        "scope": "STAT 201 Midterm Exam (Prof. Helena Lindqvist; 90 min, 40 MCQs, +1 correct / -1/3 wrong / 0 BLANK negative marking; closed book with printed 1-page formula sheet; no programmable calculators). Strictly covers Chapters 1-3 and STRICTLY EXCLUDES Ch 2 S14-16 (Chebyshev's Inequality & Moment Generating Functions) and 100% of Ch 4 Bayesian Conjugate Priors.",
+        "duration_minutes": 90,
+        "possible_points": 100.0,
+        "target_score_pct": 85.0,
+        "negative_marking": true,
+        "open_book": false,
+        "reference_sheet_audit": {
+          "allowed_aids": [
+            "1-page official STAT 201 printed formula sheet",
+            "Basic non-programmable scientific calculator"
+          ],
+          "printed_on_sheet": [
+            "Standard Error of the mean: SE = s / sqrt(n)",
+            "One-sample z-statistic: z = (x_bar - mu_0) / (sigma / sqrt(n))",
+            "95% z-confidence interval: x_bar +/- 1.96 * (sigma / sqrt(n))",
+            "Bayes' Theorem algebraic form: P(A|B) = P(B|A)P(A) / [P(B|A)P(A) + P(B|~A)P(~A)]",
+            "Bonferroni adjusted alpha: alpha_adj = alpha / m"
+          ],
+          "must_memorize": [
+            "Base-rate neglect rule: low prior P(D) makes positive predictive value P(D|+) much lower than sensitivity P(+|D)",
+            "CLT skewness caveat: n >= 30 fails under heavy skew/outliers (Slide 11)",
+            "Frequentist CI rule: 95% describes the procedure across repeated samples, NOT a 95% probability that mu lies inside one computed interval (Slide 19)",
+            "p-value rule: P(data as or more extreme | H0 true), NEVER P(H0 is true | data) (Slide 22)",
+            "Type I (alpha, false positive) vs Type II (beta, false negative) & Power = 1 - beta directionality: raising alpha lowers beta; larger n lowers beta without raising alpha (Slide 27)",
+            "Negative-marking EV rule (+1 / -1/3 / 0 BLANK): 0 eliminated => E[guess] = 0 (skip BLANK); >=1 eliminated => E[guess] > 0 (guess)"
+          ]
+        },
+        "paper_work_template": [],
+        "learner_known_traps": [
+          "Inverse conditional fallacy (p-value vs P(H0 true); sensitivity vs PPV)",
+          "Negation stems (NOT / INCORRECT / EXCEPT)",
+          "Leaving 50/50 questions BLANK under +1 / -1/3 negative marking"
+        ],
+        "excluded_scope_enforced": [
+          "chapter 2: slides 14\u201316",
+          "chapter 4: entire file/chapter excluded"
+        ]
+      },
+      "study_plan_live": {
+        "days_remaining": null,
+        "verified_points": 0.0,
+        "total_points": 100.0,
+        "remaining_points": 93.2,
+        "recommended_daily_minutes": 0,
+        "today_focus": ""
+      },
+      "active_cluster_blueprint": {
+        "key": "sc2-clt",
+        "name": "Ch 2 \u00b7 Sampling Distributions & Central Limit Theorem",
+        "weight_points": 20.0,
+        "priority": "",
+        "topic_keys": [
+          "t2"
+        ],
+        "core_rule": "CLT makes the sampling distribution of X_bar (not the population!) approximately Normal with SE = sigma/sqrt(n); halving SE requires 4x sample size.",
+        "paper_method": "",
+        "traps": [
+          "Thinking CLT makes the raw population distribution normal as n grows.",
+          "Thinking doubling n halves the standard error (it divides SE by sqrt(2), not 2).",
+          "Studying excluded Ch 2 Slides 14-16 (Chebyshev's Inequality & Moment Generating Functions)."
+        ],
+        "verified_teaching_kit": {
+          "sheet_cue": "ON SHEET: SE = s/sqrt(n). MEMORIZE: 4x n to halve SE; CLT applies to X_bar, not individual observations; heavy skew breaks n>=30.",
+          "ascii_visual": "Skewed Population --(mean of n)--> Normal X_bar with SD = sigma/sqrt(n)"
+        }
+      },
+      "materials_index": [
+        {
+          "name": "STAT 201 Chapter 1 - Probability and Bayes.pptx",
+          "role": "supporting",
+          "chunks": 5
+        },
+        {
+          "name": "STAT 201 Chapter 2 - Sampling and Confidence Intervals.pptx",
+          "role": "supporting",
+          "chunks": 10,
+          "excluded_slides": "14\u201316"
+        },
+        {
+          "name": "STAT 201 Chapter 3 - Hypothesis Testing and Power.pptx",
+          "role": "supporting",
+          "chunks": 8
+        }
+      ],
+      "sealed_holdouts": [
+        "STAT 201 Past Exam 2025 \u2014 graded.pdf"
+      ],
+      "recommended_next_action": {
+        "action_type": "verify_covered",
+        "cluster_key": "sc2-clt",
+        "cluster_name": "Ch 2 \u00b7 Sampling Distributions & Central Limit Theorem",
+        "expected_gain_pts": 10.6,
+        "est_minutes": 15,
+        "p_exam_day_pct": 39,
+        "taught_unverified_kps": 2,
+        "reason": "Already covered \u00b7 lock in exam points"
+      },
+      "already_covered_unverified": [
+        {
+          "kp_id": 83,
+          "kp_name": "CLT target (sample mean vs population) & sqrt(n) scaling (Ch 2 S10-12)",
+          "topic_name": "Ch 2 \u00b7 Sampling Distributions & Central Limit Theorem",
+          "exposure_count": 1,
+          "p_exam_day_pct": 40
+        },
+        {
+          "kp_id": 84,
+          "kp_name": "Standard Error vs Sample SD & heavy-skew n>=30 caveat (Ch 2 S11-13)",
+          "topic_name": "Ch 2 \u00b7 Sampling Distributions & Central Limit Theorem",
+          "exposure_count": 1,
+          "p_exam_day_pct": 40
+        }
+      ],
+      "weak_and_decaying": [
+        {
+          "kp_id": 85,
+          "kp_name": "Frequentist 95% CI interpretation fallacy (Ch 2 S18-19)",
+          "topic_name": "Ch 2 \u00b7 Confidence Intervals & Precision",
+          "status": "needs_repair",
+          "p_now_pct": 29,
+          "p_exam_day_pct": 23,
+          "error": "Said 95% chance mu is in interval"
+        }
+      ],
+      "ranked_clusters": [
+        {
+          "key": "sc2-clt",
+          "name": "Ch 2 \u00b7 Sampling Distributions & Central Limit Theorem",
+          "weight_points": 20.0,
+          "topic_keys": [
+            "t2"
+          ],
+          "coverage_state": "taught_unverified",
+          "p_now_pct": 63,
+          "p_exam_day_pct": 39,
+          "prereqs_ready": true,
+          "prereq_blocker": null,
+          "action_type": "verify_covered",
+          "expected_gain_pts": 10.6,
+          "est_minutes": 15,
+          "why": "Already covered \u00b7 lock in exam points",
+          "core_rule": "CLT makes the sampling distribution of X_bar (not the population!) approximately Normal with SE = sigma/sqrt(n); halving SE requires 4x sample size.",
+          "traps": [
+            "Thinking CLT makes the raw population distribution normal as n grows.",
+            "Thinking doubling n halves the standard error (it divides SE by sqrt(2), not 2).",
+            "Studying excluded Ch 2 Slides 14-16 (Chebyshev's Inequality & Moment Generating Functions)."
+          ],
+          "has_teaching_kit": true
+        },
+        {
+          "key": "sc3-ci",
+          "name": "Ch 2 \u00b7 Confidence Intervals & Precision",
+          "weight_points": 25.0,
+          "topic_keys": [
+            "t3"
+          ],
+          "coverage_state": "practiced",
+          "p_now_pct": 21,
+          "p_exam_day_pct": 16,
+          "prereqs_ready": false,
+          "prereq_blocker": "Ch 2 \u00b7 Sampling Distributions & Central Limit Theorem",
+          "action_type": "repair_weak",
+          "expected_gain_pts": 19.0,
+          "est_minutes": 20,
+          "why": "Recent miss \u00b7 targeted repair",
+          "core_rule": "A 95% CI means 95% of intervals built by this procedure across repeated samples capture fixed mu; higher confidence widens the interval unless n rises.",
+          "traps": [
+            "Claiming 'there is a 95% probability mu is inside [48.2, 51.8]'.",
+            "Claiming 95% of individual observations fall inside the confidence interval."
+          ],
+          "has_teaching_kit": true
+        },
+        {
+          "key": "sc4-htest",
+          "name": "Ch 3 \u00b7 Hypothesis Testing, p-Values & Statistical Power",
+          "weight_points": 35.0,
+          "topic_keys": [
+            "t4"
+          ],
+          "coverage_state": "unseen",
+          "p_now_pct": 39,
+          "p_exam_day_pct": 26,
+          "prereqs_ready": false,
+          "prereq_blocker": null,
+          "action_type": "teach_new",
+          "expected_gain_pts": 23.3,
+          "est_minutes": 25,
+          "why": "High exam return",
+          "core_rule": "p-value = P(test stat as or more extreme | H0 true), NEVER P(H0 true); Power = 1 - beta rises with larger n, larger effect size, or higher alpha.",
+          "traps": [
+            "Reading p = 0.03 as '3% probability that H0 is true' or '97% chance H1 is true'.",
+            "Saying 'we accept H0' or 'H0 is proved true' when p > alpha.",
+            "Thinking increasing alpha increases beta (they move in opposite directions!)."
+          ],
+          "has_teaching_kit": true
+        }
+      ],
+      "topic_key_filter": "",
+      "cluster_key_filter": "",
+      "total_kps": 8,
+      "kp_offset": 0,
+      "kp_limit": 60,
+      "has_more_kps": false,
+      "next_kp_offset": null,
+      "kps": [
+        {
+          "kp_id": 81,
+          "topic_id": 41,
+          "topic_key": "t1",
+          "topic_name": "Ch 1 \u00b7 Conditional Probability & Bayes' Theorem",
+          "kp_name": "Base-rate neglect & PPV vs Sensitivity (Ch 1 S5-7)",
+          "scope": "",
+          "coverage_state": "verified",
+          "p_now_pct": 94,
+          "p_exam_day_pct": 90,
+          "decay_risk_pct": 4,
+          "needs_repair": false,
+          "decay_review_due": false,
+          "exposure_count": 1,
+          "error_note": ""
+        },
+        {
+          "kp_id": 82,
+          "topic_id": 41,
+          "topic_key": "t1",
+          "topic_name": "Ch 1 \u00b7 Conditional Probability & Bayes' Theorem",
+          "kp_name": "Independence vs Mutually Exclusive Events (Ch 1 S8-9)",
+          "scope": "",
+          "coverage_state": "verified",
+          "p_now_pct": 94,
+          "p_exam_day_pct": 90,
+          "decay_risk_pct": 4,
+          "needs_repair": false,
+          "decay_review_due": false,
+          "exposure_count": 1,
+          "error_note": ""
+        },
+        {
+          "kp_id": 83,
+          "topic_id": 42,
+          "topic_key": "t2",
+          "topic_name": "Ch 2 \u00b7 Sampling Distributions & Central Limit Theorem",
+          "kp_name": "CLT target (sample mean vs population) & sqrt(n) scaling (Ch 2 S10-12)",
+          "scope": "",
+          "coverage_state": "taught_unverified",
+          "p_now_pct": 67,
+          "p_exam_day_pct": 40,
+          "decay_risk_pct": 28,
+          "needs_repair": false,
+          "decay_review_due": false,
+          "exposure_count": 1,
+          "error_note": ""
+        },
+        {
+          "kp_id": 84,
+          "topic_id": 42,
+          "topic_key": "t2",
+          "topic_name": "Ch 2 \u00b7 Sampling Distributions & Central Limit Theorem",
+          "kp_name": "Standard Error vs Sample SD & heavy-skew n>=30 caveat (Ch 2 S11-13)",
+          "scope": "",
+          "coverage_state": "taught_unverified",
+          "p_now_pct": 67,
+          "p_exam_day_pct": 40,
+          "decay_risk_pct": 28,
+          "needs_repair": false,
+          "decay_review_due": false,
+          "exposure_count": 1,
+          "error_note": ""
+        },
+        {
+          "kp_id": 85,
+          "topic_id": 43,
+          "topic_key": "t3",
+          "topic_name": "Ch 2 \u00b7 Confidence Intervals & Precision",
+          "kp_name": "Frequentist 95% CI interpretation fallacy (Ch 2 S18-19)",
+          "scope": "",
+          "coverage_state": "practiced",
+          "p_now_pct": 29,
+          "p_exam_day_pct": 23,
+          "decay_risk_pct": 6,
+          "needs_repair": true,
+          "decay_review_due": false,
+          "exposure_count": 1,
+          "error_note": "Said 95% chance mu is in interval"
+        },
+        {
+          "kp_id": 86,
+          "topic_id": 43,
+          "topic_key": "t3",
+          "topic_name": "Ch 2 \u00b7 Confidence Intervals & Precision",
+          "kp_name": "CI width tradeoffs: confidence level vs sample size n (Ch 2 S20)",
+          "scope": "",
+          "coverage_state": "unseen",
+          "p_now_pct": 21,
+          "p_exam_day_pct": 16,
+          "decay_risk_pct": 5,
+          "needs_repair": false,
+          "decay_review_due": false,
+          "exposure_count": 0,
+          "error_note": ""
+        },
+        {
+          "kp_id": 87,
+          "topic_id": 44,
+          "topic_key": "t4",
+          "topic_name": "Ch 3 \u00b7 Hypothesis Testing, p-Values & Statistical Power",
+          "kp_name": "p-value definition vs P(H0 true) fallacy (Ch 3 S21-24)",
+          "scope": "",
+          "coverage_state": "unseen",
+          "p_now_pct": 39,
+          "p_exam_day_pct": 26,
+          "decay_risk_pct": 14,
+          "needs_repair": false,
+          "decay_review_due": false,
+          "exposure_count": 0,
+          "error_note": ""
+        },
+        {
+          "kp_id": 88,
+          "topic_id": 44,
+          "topic_key": "t4",
+          "topic_name": "Ch 3 \u00b7 Hypothesis Testing, p-Values & Statistical Power",
+          "kp_name": "Type I (alpha), Type II (beta) & Power = 1 - beta tradeoffs (Ch 3 S25-28)",
+          "scope": "",
+          "coverage_state": "unseen",
+          "p_now_pct": 39,
+          "p_exam_day_pct": 26,
+          "decay_risk_pct": 14,
+          "needs_repair": false,
+          "decay_review_due": false,
+          "exposure_count": 0,
+          "error_note": ""
+        }
+      ],
+      "recurring_traps": []
+    },
+    "events": [
+      {
+        "id": 40,
+        "kind": "kp_presented",
+        "correct": null,
+        "knowledge_point__key": "kp1_1",
+        "knowledge_point__name": "Base-rate neglect & PPV vs Sensitivity (Ch 1 S5-7)",
+        "occurred_at": "2026-12-27T23:33:45.739913+00:00",
+        "payload": {
+          "source": "claude_mcp_tutor",
+          "analogy": "clinic base-rate tree"
+        }
+      },
+      {
+        "id": 43,
+        "kind": "kp_presented",
+        "correct": null,
+        "knowledge_point__key": "kp1_2",
+        "knowledge_point__name": "Independence vs Mutually Exclusive Events (Ch 1 S8-9)",
+        "occurred_at": "2026-12-27T23:33:45.739913+00:00",
+        "payload": {
+          "source": "claude_mcp_tutor",
+          "analogy": "clinic base-rate tree"
+        }
+      },
+      {
+        "id": 41,
+        "kind": "kp_interacted",
+        "correct": true,
+        "knowledge_point__key": "kp1_1",
+        "knowledge_point__name": "Base-rate neglect & PPV vs Sensitivity (Ch 1 S5-7)",
+        "occurred_at": "2026-12-28T11:33:45.739913+00:00",
+        "payload": {
+          "source": "prepared_exam_tutor",
+          "channel": "claude_mcp",
+          "evidence_version": 2,
+          "outcome": "correct",
+          "help": "independent",
+          "check": {
+            "scope": "full_skill",
+            "support": "independent",
+            "fresh": true
+          },
+          "reasoning_demonstrated": true,
+          "guessed": false,
+          "trap_tags": [],
+          "error": ""
+        }
+      },
+      {
+        "id": 44,
+        "kind": "kp_interacted",
+        "correct": true,
+        "knowledge_point__key": "kp1_2",
+        "knowledge_point__name": "Independence vs Mutually Exclusive Events (Ch 1 S8-9)",
+        "occurred_at": "2026-12-28T11:33:45.739913+00:00",
+        "payload": {
+          "source": "prepared_exam_tutor",
+          "channel": "claude_mcp",
+          "evidence_version": 2,
+          "outcome": "correct",
+          "help": "independent",
+          "check": {
+            "scope": "full_skill",
+            "support": "independent",
+            "fresh": true
+          },
+          "reasoning_demonstrated": true,
+          "guessed": false,
+          "trap_tags": [],
+          "error": ""
+        }
+      },
+      {
+        "id": 42,
+        "kind": "kp_interacted",
+        "correct": true,
+        "knowledge_point__key": "kp1_1",
+        "knowledge_point__name": "Base-rate neglect & PPV vs Sensitivity (Ch 1 S5-7)",
+        "occurred_at": "2026-12-29T11:33:45.739913+00:00",
+        "payload": {
+          "source": "prepared_exam_tutor",
+          "channel": "claude_mcp",
+          "evidence_version": 2,
+          "outcome": "correct",
+          "help": "independent",
+          "check": {
+            "scope": "full_skill",
+            "support": "independent",
+            "fresh": true
+          },
+          "reasoning_demonstrated": true,
+          "guessed": false,
+          "trap_tags": [],
+          "error": ""
+        }
+      },
+      {
+        "id": 45,
+        "kind": "kp_interacted",
+        "correct": true,
+        "knowledge_point__key": "kp1_2",
+        "knowledge_point__name": "Independence vs Mutually Exclusive Events (Ch 1 S8-9)",
+        "occurred_at": "2026-12-29T11:33:45.739913+00:00",
+        "payload": {
+          "source": "prepared_exam_tutor",
+          "channel": "claude_mcp",
+          "evidence_version": 2,
+          "outcome": "correct",
+          "help": "independent",
+          "check": {
+            "scope": "full_skill",
+            "support": "independent",
+            "fresh": true
+          },
+          "reasoning_demonstrated": true,
+          "guessed": false,
+          "trap_tags": [],
+          "error": ""
+        }
+      },
+      {
+        "id": 48,
+        "kind": "kp_presented",
+        "correct": null,
+        "knowledge_point__key": "kp3_1",
+        "knowledge_point__name": "Frequentist 95% CI interpretation fallacy (Ch 2 S18-19)",
+        "occurred_at": "2026-12-29T11:33:45.739913+00:00",
+        "payload": {
+          "source": "claude_mcp_tutor",
+          "analogy": "fixed dartboard bullseye"
+        }
+      },
+      {
+        "id": 46,
+        "kind": "kp_presented",
+        "correct": null,
+        "knowledge_point__key": "kp2_1",
+        "knowledge_point__name": "CLT target (sample mean vs population) & sqrt(n) scaling (Ch 2 S10-12)",
+        "occurred_at": "2026-12-29T16:21:45.739913+00:00",
+        "payload": {
+          "source": "claude_mcp_tutor",
+          "analogy": "sample mean vs population histogram"
+        }
+      },
+      {
+        "id": 47,
+        "kind": "kp_presented",
+        "correct": null,
+        "knowledge_point__key": "kp2_2",
+        "knowledge_point__name": "Standard Error vs Sample SD & heavy-skew n>=30 caveat (Ch 2 S11-13)",
+        "occurred_at": "2026-12-29T16:21:45.739913+00:00",
+        "payload": {
+          "source": "claude_mcp_tutor",
+          "analogy": "sample mean vs population histogram"
+        }
+      },
+      {
+        "id": 49,
+        "kind": "kp_interacted",
+        "correct": false,
+        "knowledge_point__key": "kp3_1",
+        "knowledge_point__name": "Frequentist 95% CI interpretation fallacy (Ch 2 S18-19)",
+        "occurred_at": "2026-12-29T18:45:45.739913+00:00",
+        "payload": {
+          "source": "prepared_exam_tutor",
+          "channel": "claude_mcp",
+          "evidence_version": 2,
+          "outcome": "incorrect",
+          "help": "independent",
+          "check": {
+            "scope": "full_skill",
+            "support": "independent",
+            "fresh": true
+          },
+          "reasoning_demonstrated": false,
+          "guessed": false,
+          "trap_tags": [
+            "intuition_vs_source"
+          ],
+          "error": "Said 95% chance mu is in interval"
+        }
+      }
+    ],
+    "rpc_logs": [
+      {
+        "method": "initialize",
+        "params": {
+          "protocolVersion": "2025-11-25",
+          "capabilities": {
+            "roots": {
+              "listChanged": true
+            },
+            "elicitation": {
+              "form": {},
+              "url": {}
+            }
+          },
+          "clientInfo": {
+            "name": "claude-code",
+            "title": "Claude Code",
+            "version": "2.1.352",
+            "description": "Anthropic's agentic coding tool",
+            "websiteUrl": "https://claude.com/claude-code"
+          }
+        },
+        "status": "200 OK",
+        "result": {
+          "ok": true
+        },
+        "error": null
+      },
+      {
+        "method": "tools/list",
+        "params": null,
+        "status": "200 OK",
+        "result": {
+          "ok": true
+        },
+        "error": null
+      },
+      {
+        "method": "tools/call",
+        "params": {
+          "name": "list_courses",
+          "arguments": {},
+          "_meta": {
+            "claudecode/toolUseId": "toolu_014vtK5C2kHskKnUe6G5A8G4",
+            "progressToken": 3
+          }
+        },
+        "status": "200 OK",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Your Dolphin courses:\n- course_id=11: STAT 201 \u2014 Applied Statistics & Experimental Design (STAT 201) | Next exam: STAT 201 Midterm Exam on 2027-01-01"
+            }
+          ],
+          "structuredContent": {
+            "courses": [
+              {
+                "course_id": 11,
+                "title": "STAT 201 \u2014 Applied Statistics & Experimental Design",
+                "full_title": "Applied Statistics, Probability & Experimental Design",
+                "course_code": "STAT 201",
+                "school": "State University",
+                "target_date": "2027-01-01",
+                "next_exam": {
+                  "name": "STAT 201 Midterm Exam",
+                  "date": "2027-01-01"
+                }
+              }
+            ]
+          },
+          "isError": false
+        },
+        "error": null
+      },
+      {
+        "method": "tools/call",
+        "params": {
+          "name": "get_course_kg",
+          "arguments": {
+            "course_id": 11
+          },
+          "_meta": {
+            "claudecode/toolUseId": "toolu_01V5roPqXeKffG44e1p6iLbg",
+            "progressToken": 4
+          }
+        },
+        "status": "200 OK",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Course: STAT 201 \u2014 Applied Statistics & Experimental Design (course_id=11) | Exam: STAT 201 Midterm Practice (2027-01-01)\nDOLPHIN KG FORECAST: Predicted exam-day score = 38.5% | Verified 2/8 | Taught-unverified 2 | Weak/decaying 1 | can_declare_done=False\nEXAM BLUEPRINT: NEGATIVE MARKING (+1 / -1/3 / 0 BLANK) | 90 min | 100.0 pts | target 85.0%\nEXAM SCOPE & GRADING RULES: STAT 201 Midterm Exam (Prof. Helena Lindqvist; 90 min, 40 MCQs, +1 correct / -1/3 wrong / 0 BLANK negative marking; closed book with printed 1-page formula sheet; no programmable calculators). Strictly covers Chapters 1-3 and STRICTLY EXCLUDES Ch 2 S14-16 (Chebyshev's Inequality & Moment Generating Functions) and 100% of Ch 4 Bayesian Conjugate Priors.\nENFORCED CODE EXCLUSIONS: chapter 2: slides 14\u201316; chapter 4: entire file/chapter excluded\nALLOWED AIDS: 1-page official STAT 201 printed formula sheet | Basic non-programmable scientific calculator\nON FORMULA SHEET: Standard Error of the mean: SE = s / sqrt(n) | One-sample z-statistic: z = (x_bar - mu_0) / (sigma / sqrt(n)) | 95% z-confidence interval: x_bar +/- 1.96 * (sigma / sqrt(n)) | Bayes' Theorem algebraic form: P(A|B) = P(B|A)P(A) / [P(B|A)P(A) + P(B|~A)P(~A)]\nMUST MEMORIZE / KEY CONTRASTS: Base-rate neglect rule: low prior P(D) makes positive predictive value P(D|+) much lower than sensitivity P(+|D) | CLT skewness caveat: n >= 30 fails under heavy skew/outliers (Slide 11) | Frequentist CI rule: 95% describes the procedure across repeated samples, NOT a 95% probability that mu lies inside one computed interval (Slide 19) | p-value rule: P(data as or more extreme | H0 true), NEVER P(H0 is true | data) (Slide 22) | Type I (alpha, false positive) vs Type II (beta, false negative) & Power = 1 - beta directionality: raising alpha lowers beta; larger n lowers beta without raising alpha (Slide 27) | Negative-marking EV rule (+1 / -1/3 / 0 BLANK): 0 eliminated => E[guess] = 0 (skip BLANK); >=1 eliminated => E[guess] > 0 (guess)\nKNOWN LEARNER TRAPS: Inverse conditional fallacy (p-value vs P(H0 true); sensitivity vs PPV) | Negation stems (NOT / INCORRECT / EXCEPT) | Leaving 50/50 questions BLANK under +1 / -1/3 negative marking\nSTUDY PLAN: Noned left | Verified 0.0/100.0 pts | Today: follow recommended next action\nRECOMMENDED NEXT (verify_covered): [sc2-clt] Ch 2 \u00b7 Sampling Distributions & Central Limit Theorem (+10.6 expected exam pts / 15m, exam-day retention 39%) \u2014 Already covered \u00b7 lock in exam points\nACTIVE CLUSTER BLUEPRINT [sc2-clt] Ch 2 \u00b7 Sampling Distributions & Central Limit Theorem (weight=20.0 pts):\n  Core rule: CLT makes the sampling distribution of X_bar (not the population!) approximately Normal with SE = sigma/sqrt(n); halving SE requires 4x sample size.\n  Professor traps: Thinking CLT makes the raw population distribution normal as n grows. | Thinking doubling n halves the standard error (it divides SE by sqrt(2), not 2). | Studying excluded Ch 2 Slides 14-16 (Chebyshev's Inequality & Moment Generating Functions).\n  Formula/sheet cue: ON SHEET: SE = s/sqrt(n). MEMORIZE: 4x n to halve SE; CLT applies to X_bar, not individual observations; heavy skew breaks n>=30.\n  Visual:\nSkewed Population --(mean of n)--> Normal X_bar with SD = sigma/sqrt(n)\nWEIGHTED CLUSTERS (pass cluster_key=... to load any cluster's full teaching kit):\n  - [sc2-clt] Ch 2 \u00b7 Sampling Distributions & Central Limit Theorem wt=20.0 [KIT] | exam=39% | topics=t2\n  - [sc3-ci] Ch 2 \u00b7 Confidence Intervals & Precision wt=25.0 [KIT] | exam=16% | topics=t3\n  - [sc4-htest] Ch 3 \u00b7 Hypothesis Testing, p-Values & Statistical Power wt=35.0 [KIT] | exam=26% | topics=t4\nUPLOADED MATERIALS (3 searchable \u2014 pass file_filter=... to search_course_materials): STAT 201 Chapter 1 - Probability and Bayes.pptx (5 chunks), STAT 201 Chapter 2 - Sampling and Confidence Intervals.pptx (10 chunks, excl 14\u201316), STAT 201 Chapter 3 - Hypothesis Testing and Power.pptx (8 chunks)\nSEALED HOLDOUT PAST EXAMS (withheld in code): STAT 201 Past Exam 2025 \u2014 graded.pdf\nALREADY COVERED (DO NOT RE-TEACH FROM SCRATCH): CLT target (sample mean vs population) & sqrt(n) scaling (Ch 2 S10-12) (kp_id=83, exam=40%); Standard Error vs Sample SD & heavy-skew n>=30 caveat (Ch 2 S11-13) (kp_id=84, exam=40%)\nWEAK / DECAYING: Frequentist 95% CI interpretation fallacy (Ch 2 S18-19) (kp_id=85, needs_repair, exam=23%)\nKNOWLEDGE POINTS:\n  - kp_id=81 [t1] Base-rate neglect & PPV vs Sensitivity (Ch 1 S5-7) [verified] now=94% exam=90%\n  - kp_id=82 [t1] Independence vs Mutually Exclusive Events (Ch 1 S8-9) [verified] now=94% exam=90%\n  - kp_id=83 [t2] CLT target (sample mean vs population) & sqrt(n) scaling (Ch 2 S10-12) [taught_unverified] now=67% exam=40%\n  - kp_id=84 [t2] Standard Error vs Sample SD & heavy-skew n>=30 caveat (Ch 2 S11-13) [taught_unverified] now=67% exam=40%\n  - kp_id=85 [t3] Frequentist 95% CI interpretation fallacy (Ch 2 S18-19) [practiced] now=29% exam=23% (NEEDS_REPAIR)\n  - kp_id=86 [t3] CI width tradeoffs: confidence level vs sample size n (Ch 2 S20) [unseen] now=21% exam=16%\n  - kp_id=87 [t4] p-value definition vs P(H0 true) fallacy (Ch 3 S21-24) [unseen] now=39% exam=26%\n  - kp_id=88 [t4] Type I (alpha), Type II (beta) & Power = 1 - beta tradeoffs (Ch 3 S25-28) [unseen] now=39% exam=26%"
+            }
+          ],
+          "structuredContent": {
+            "course_id": 11,
+            "title": "STAT 201 \u2014 Applied Statistics & Experimental Design",
+            "course_code": "STAT 201",
+            "exam_key": "stat201-midterm",
+            "exam_title": "STAT 201 Midterm Practice",
+            "exam_date": "2027-01-01",
+            "predicted_exam_score_pct": 38.5,
+            "counts": {
+              "total_kps": 8,
+              "verified_kps": 2,
+              "taught_unverified_kps": 2,
+              "weak_or_decaying_kps": 1
+            },
+            "can_declare_done": false,
+            "scope_notes": [
+              "STAT 201 Midterm Exam (Prof. Helena Lindqvist; 90 min, 40 MCQs, +1 correct / -1/3 wrong / 0 BLANK negative marking; closed book with printed 1-page formula sheet; no programmable calculators). Strictly covers Chapters 1-3 and STRICTLY EXCLUDES Ch 2 S14-16 (Chebyshev's Inequality & Moment Generating Functions) and 100% of Ch 4 Bayesian Conjugate Priors."
+            ],
+            "exam_blueprint": {
+              "title": "STAT 201 Midterm \u00b7 Guided Tutor",
+              "course_label": "STAT 201 \u00b7 Applied Statistics & Experimental Design",
+              "scope": "STAT 201 Midterm Exam (Prof. Helena Lindqvist; 90 min, 40 MCQs, +1 correct / -1/3 wrong / 0 BLANK negative marking; closed book with printed 1-page formula sheet; no programmable calculators). Strictly covers Chapters 1-3 and STRICTLY EXCLUDES Ch 2 S14-16 (Chebyshev's Inequality & Moment Generating Functions) and 100% of Ch 4 Bayesian Conjugate Priors.",
+              "duration_minutes": 90,
+              "possible_points": 100.0,
+              "target_score_pct": 85.0,
+              "negative_marking": true,
+              "open_book": false,
+              "reference_sheet_audit": {
+                "allowed_aids": [
+                  "1-page official STAT 201 printed formula sheet",
+                  "Basic non-programmable scientific calculator"
+                ],
+                "printed_on_sheet": [
+                  "Standard Error of the mean: SE = s / sqrt(n)",
+                  "One-sample z-statistic: z = (x_bar - mu_0) / (sigma / sqrt(n))",
+                  "95% z-confidence interval: x_bar +/- 1.96 * (sigma / sqrt(n))",
+                  "Bayes' Theorem algebraic form: P(A|B) = P(B|A)P(A) / [P(B|A)P(A) + P(B|~A)P(~A)]",
+                  "Bonferroni adjusted alpha: alpha_adj = alpha / m"
+                ],
+                "must_memorize": [
+                  "Base-rate neglect rule: low prior P(D) makes positive predictive value P(D|+) much lower than sensitivity P(+|D)",
+                  "CLT skewness caveat: n >= 30 fails under heavy skew/outliers (Slide 11)",
+                  "Frequentist CI rule: 95% describes the procedure across repeated samples, NOT a 95% probability that mu lies inside one computed interval (Slide 19)",
+                  "p-value rule: P(data as or more extreme | H0 true), NEVER P(H0 is true | data) (Slide 22)",
+                  "Type I (alpha, false positive) vs Type II (beta, false negative) & Power = 1 - beta directionality: raising alpha lowers beta; larger n lowers beta without raising alpha (Slide 27)",
+                  "Negative-marking EV rule (+1 / -1/3 / 0 BLANK): 0 eliminated => E[guess] = 0 (skip BLANK); >=1 eliminated => E[guess] > 0 (guess)"
+                ]
+              },
+              "paper_work_template": [],
+              "learner_known_traps": [
+                "Inverse conditional fallacy (p-value vs P(H0 true); sensitivity vs PPV)",
+                "Negation stems (NOT / INCORRECT / EXCEPT)",
+                "Leaving 50/50 questions BLANK under +1 / -1/3 negative marking"
+              ],
+              "excluded_scope_enforced": [
+                "chapter 2: slides 14\u201316",
+                "chapter 4: entire file/chapter excluded"
+              ]
+            },
+            "study_plan_live": {
+              "days_remaining": null,
+              "verified_points": 0.0,
+              "total_points": 100.0,
+              "remaining_points": 93.2,
+              "recommended_daily_minutes": 0,
+              "today_focus": ""
+            },
+            "active_cluster_blueprint": {
+              "key": "sc2-clt",
+              "name": "Ch 2 \u00b7 Sampling Distributions & Central Limit Theorem",
+              "weight_points": 20.0,
+              "priority": "",
+              "topic_keys": [
+                "t2"
+              ],
+              "core_rule": "CLT makes the sampling distribution of X_bar (not the population!) approximately Normal with SE = sigma/sqrt(n); halving SE requires 4x sample size.",
+              "paper_method": "",
+              "traps": [
+                "Thinking CLT makes the raw population distribution normal as n grows.",
+                "Thinking doubling n halves the standard error (it divides SE by sqrt(2), not 2).",
+                "Studying excluded Ch 2 Slides 14-16 (Chebyshev's Inequality & Moment Generating Functions)."
+              ],
+              "verified_teaching_kit": {
+                "sheet_cue": "ON SHEET: SE = s/sqrt(n). MEMORIZE: 4x n to halve SE; CLT applies to X_bar, not individual observations; heavy skew breaks n>=30.",
+                "ascii_visual": "Skewed Population --(mean of n)--> Normal X_bar with SD = sigma/sqrt(n)"
+              }
+            },
+            "materials_index": [
+              {
+                "name": "STAT 201 Chapter 1 - Probability and Bayes.pptx",
+                "role": "supporting",
+                "chunks": 5
+              },
+              {
+                "name": "STAT 201 Chapter 2 - Sampling and Confidence Intervals.pptx",
+                "role": "supporting",
+                "chunks": 10,
+                "excluded_slides": "14\u201316"
+              },
+              {
+                "name": "STAT 201 Chapter 3 - Hypothesis Testing and Power.pptx",
+                "role": "supporting",
+                "chunks": 8
+              }
+            ],
+            "sealed_holdouts": [
+              "STAT 201 Past Exam 2025 \u2014 graded.pdf"
+            ],
+            "recommended_next_action": {
+              "action_type": "verify_covered",
+              "cluster_key": "sc2-clt",
+              "cluster_name": "Ch 2 \u00b7 Sampling Distributions & Central Limit Theorem",
+              "expected_gain_pts": 10.6,
+              "est_minutes": 15,
+              "p_exam_day_pct": 39,
+              "taught_unverified_kps": 2,
+              "reason": "Already covered \u00b7 lock in exam points"
+            },
+            "already_covered_unverified": [
+              {
+                "kp_id": 83,
+                "kp_name": "CLT target (sample mean vs population) & sqrt(n) scaling (Ch 2 S10-12)",
+                "topic_name": "Ch 2 \u00b7 Sampling Distributions & Central Limit Theorem",
+                "exposure_count": 1,
+                "p_exam_day_pct": 40
+              },
+              {
+                "kp_id": 84,
+                "kp_name": "Standard Error vs Sample SD & heavy-skew n>=30 caveat (Ch 2 S11-13)",
+                "topic_name": "Ch 2 \u00b7 Sampling Distributions & Central Limit Theorem",
+                "exposure_count": 1,
+                "p_exam_day_pct": 40
+              }
+            ],
+            "weak_and_decaying": [
+              {
+                "kp_id": 85,
+                "kp_name": "Frequentist 95% CI interpretation fallacy (Ch 2 S18-19)",
+                "topic_name": "Ch 2 \u00b7 Confidence Intervals & Precision",
+                "status": "needs_repair",
+                "p_now_pct": 29,
+                "p_exam_day_pct": 23,
+                "error": "Said 95% chance mu is in interval"
+              }
+            ],
+            "ranked_clusters": [
+              {
+                "key": "sc2-clt",
+                "name": "Ch 2 \u00b7 Sampling Distributions & Central Limit Theorem",
+                "weight_points": 20.0,
+                "topic_keys": [
+                  "t2"
+                ],
+                "coverage_state": "taught_unverified",
+                "p_now_pct": 63,
+                "p_exam_day_pct": 39,
+                "prereqs_ready": true,
+                "prereq_blocker": null,
+                "action_type": "verify_covered",
+                "expected_gain_pts": 10.6,
+                "est_minutes": 15,
+                "why": "Already covered \u00b7 lock in exam points",
+                "core_rule": "CLT makes the sampling distribution of X_bar (not the population!) approximately Normal with SE = sigma/sqrt(n); halving SE requires 4x sample size.",
+                "traps": [
+                  "Thinking CLT makes the raw population distribution normal as n grows.",
+                  "Thinking doubling n halves the standard error (it divides SE by sqrt(2), not 2).",
+                  "Studying excluded Ch 2 Slides 14-16 (Chebyshev's Inequality & Moment Generating Functions)."
+                ],
+                "has_teaching_kit": true
+              },
+              {
+                "key": "sc3-ci",
+                "name": "Ch 2 \u00b7 Confidence Intervals & Precision",
+                "weight_points": 25.0,
+                "topic_keys": [
+                  "t3"
+                ],
+                "coverage_state": "practiced",
+                "p_now_pct": 21,
+                "p_exam_day_pct": 16,
+                "prereqs_ready": false,
+                "prereq_blocker": "Ch 2 \u00b7 Sampling Distributions & Central Limit Theorem",
+                "action_type": "repair_weak",
+                "expected_gain_pts": 19.0,
+                "est_minutes": 20,
+                "why": "Recent miss \u00b7 targeted repair",
+                "core_rule": "A 95% CI means 95% of intervals built by this procedure across repeated samples capture fixed mu; higher confidence widens the interval unless n rises.",
+                "traps": [
+                  "Claiming 'there is a 95% probability mu is inside [48.2, 51.8]'.",
+                  "Claiming 95% of individual observations fall inside the confidence interval."
+                ],
+                "has_teaching_kit": true
+              },
+              {
+                "key": "sc4-htest",
+                "name": "Ch 3 \u00b7 Hypothesis Testing, p-Values & Statistical Power",
+                "weight_points": 35.0,
+                "topic_keys": [
+                  "t4"
+                ],
+                "coverage_state": "unseen",
+                "p_now_pct": 39,
+                "p_exam_day_pct": 26,
+                "prereqs_ready": false,
+                "prereq_blocker": null,
+                "action_type": "teach_new",
+                "expected_gain_pts": 23.3,
+                "est_minutes": 25,
+                "why": "High exam return",
+                "core_rule": "p-value = P(test stat as or more extreme | H0 true), NEVER P(H0 true); Power = 1 - beta rises with larger n, larger effect size, or higher alpha.",
+                "traps": [
+                  "Reading p = 0.03 as '3% probability that H0 is true' or '97% chance H1 is true'.",
+                  "Saying 'we accept H0' or 'H0 is proved true' when p > alpha.",
+                  "Thinking increasing alpha increases beta (they move in opposite directions!)."
+                ],
+                "has_teaching_kit": true
+              }
+            ],
+            "topic_key_filter": "",
+            "cluster_key_filter": "",
+            "total_kps": 8,
+            "kp_offset": 0,
+            "kp_limit": 60,
+            "has_more_kps": false,
+            "next_kp_offset": null,
+            "kps": [
+              {
+                "kp_id": 81,
+                "topic_id": 41,
+                "topic_key": "t1",
+                "topic_name": "Ch 1 \u00b7 Conditional Probability & Bayes' Theorem",
+                "kp_name": "Base-rate neglect & PPV vs Sensitivity (Ch 1 S5-7)",
+                "scope": "",
+                "coverage_state": "verified",
+                "p_now_pct": 94,
+                "p_exam_day_pct": 90,
+                "decay_risk_pct": 4,
+                "needs_repair": false,
+                "decay_review_due": false,
+                "exposure_count": 1,
+                "error_note": ""
+              },
+              {
+                "kp_id": 82,
+                "topic_id": 41,
+                "topic_key": "t1",
+                "topic_name": "Ch 1 \u00b7 Conditional Probability & Bayes' Theorem",
+                "kp_name": "Independence vs Mutually Exclusive Events (Ch 1 S8-9)",
+                "scope": "",
+                "coverage_state": "verified",
+                "p_now_pct": 94,
+                "p_exam_day_pct": 90,
+                "decay_risk_pct": 4,
+                "needs_repair": false,
+                "decay_review_due": false,
+                "exposure_count": 1,
+                "error_note": ""
+              },
+              {
+                "kp_id": 83,
+                "topic_id": 42,
+                "topic_key": "t2",
+                "topic_name": "Ch 2 \u00b7 Sampling Distributions & Central Limit Theorem",
+                "kp_name": "CLT target (sample mean vs population) & sqrt(n) scaling (Ch 2 S10-12)",
+                "scope": "",
+                "coverage_state": "taught_unverified",
+                "p_now_pct": 67,
+                "p_exam_day_pct": 40,
+                "decay_risk_pct": 28,
+                "needs_repair": false,
+                "decay_review_due": false,
+                "exposure_count": 1,
+                "error_note": ""
+              },
+              {
+                "kp_id": 84,
+                "topic_id": 42,
+                "topic_key": "t2",
+                "topic_name": "Ch 2 \u00b7 Sampling Distributions & Central Limit Theorem",
+                "kp_name": "Standard Error vs Sample SD & heavy-skew n>=30 caveat (Ch 2 S11-13)",
+                "scope": "",
+                "coverage_state": "taught_unverified",
+                "p_now_pct": 67,
+                "p_exam_day_pct": 40,
+                "decay_risk_pct": 28,
+                "needs_repair": false,
+                "decay_review_due": false,
+                "exposure_count": 1,
+                "error_note": ""
+              },
+              {
+                "kp_id": 85,
+                "topic_id": 43,
+                "topic_key": "t3",
+                "topic_name": "Ch 2 \u00b7 Confidence Intervals & Precision",
+                "kp_name": "Frequentist 95% CI interpretation fallacy (Ch 2 S18-19)",
+                "scope": "",
+                "coverage_state": "practiced",
+                "p_now_pct": 29,
+                "p_exam_day_pct": 23,
+                "decay_risk_pct": 6,
+                "needs_repair": true,
+                "decay_review_due": false,
+                "exposure_count": 1,
+                "error_note": "Said 95% chance mu is in interval"
+              },
+              {
+                "kp_id": 86,
+                "topic_id": 43,
+                "topic_key": "t3",
+                "topic_name": "Ch 2 \u00b7 Confidence Intervals & Precision",
+                "kp_name": "CI width tradeoffs: confidence level vs sample size n (Ch 2 S20)",
+                "scope": "",
+                "coverage_state": "unseen",
+                "p_now_pct": 21,
+                "p_exam_day_pct": 16,
+                "decay_risk_pct": 5,
+                "needs_repair": false,
+                "decay_review_due": false,
+                "exposure_count": 0,
+                "error_note": ""
+              },
+              {
+                "kp_id": 87,
+                "topic_id": 44,
+                "topic_key": "t4",
+                "topic_name": "Ch 3 \u00b7 Hypothesis Testing, p-Values & Statistical Power",
+                "kp_name": "p-value definition vs P(H0 true) fallacy (Ch 3 S21-24)",
+                "scope": "",
+                "coverage_state": "unseen",
+                "p_now_pct": 39,
+                "p_exam_day_pct": 26,
+                "decay_risk_pct": 14,
+                "needs_repair": false,
+                "decay_review_due": false,
+                "exposure_count": 0,
+                "error_note": ""
+              },
+              {
+                "kp_id": 88,
+                "topic_id": 44,
+                "topic_key": "t4",
+                "topic_name": "Ch 3 \u00b7 Hypothesis Testing, p-Values & Statistical Power",
+                "kp_name": "Type I (alpha), Type II (beta) & Power = 1 - beta tradeoffs (Ch 3 S25-28)",
+                "scope": "",
+                "coverage_state": "unseen",
+                "p_now_pct": 39,
+                "p_exam_day_pct": 26,
+                "decay_risk_pct": 14,
+                "needs_repair": false,
+                "decay_review_due": false,
+                "exposure_count": 0,
+                "error_note": ""
+              }
+            ],
+            "recurring_traps": []
+          },
+          "isError": false
+        },
+        "error": null
+      },
+      {
+        "method": "tools/call",
+        "params": {
+          "name": "search_course_materials",
+          "arguments": {
+            "course_id": 11,
+            "file_filter": "Chapter 2",
+            "slide_start": 10,
+            "slide_end": 13
+          },
+          "_meta": {
+            "claudecode/toolUseId": "toolu_01EWAbhzyxzU9htxq6629smM",
+            "progressToken": 5
+          }
+        },
+        "status": "200 OK",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Course materials (1 matched files: STAT 201 Chapter 2 - Sampling and Confidence Intervals.pptx).\nExcluded slides stripped in code: STAT 201 Chapter 2 - Sampling and Confidence Intervals.pptx: S14\u201316 | Sealed holdouts withheld: STAT 201 Past Exam 2025 \u2014 graded.pdf\n\n[STAT 201 Chapter 2 - Sampling and Confidence Intervals.pptx #10]\n[Slide 10]\nSlide 10: Central Limit Theorem (CLT). For i.i.d. observations with finite mean mu and variance sigma^2, the sampling distribution of the SAMPLE MEAN X_bar approaches Normal(mu, sigma^2/n) as n grows. CRITICAL: The raw population histogram does NOT become normal as n increases; only the distribution of X_bar does.\n\n[Slide 11]\nSlide 11: Standard Error & Skewness Caveat. SE(X_bar) = sigma / sqrt(n) (printed on formula sheet). To cut SE in half you must QUADRUPLE sample size (4n), not double it. Rule-of-thumb n >= 30 FAILS when the underlying population has severe skewness or extreme outliers (e.g., wealth/Pareto data).\n\n[Slide 12]\nSlide 12: Sample SD (s) vs Standard Error (SE = s/sqrt(n)). As n increases, s converges to the fixed population SD sigma (it does NOT shrink to 0), whereas SE shrinks toward 0 at rate 1/sqrt(n).\n\n[Slide 13]\nSlide 13: Precision check \u2014 Increasing n from 25 to 100 cuts SE by half (sqrt(100)/sqrt(25) = 2). Confusing s (spread of individuals) with SE (uncertainty of the mean) is the #1 Ch 2 exam miss."
+            }
+          ],
+          "structuredContent": {
+            "course_id": 11,
+            "files": [
+              {
+                "name": "STAT 201 Chapter 1 - Probability and Bayes.pptx",
+                "role": "supporting"
+              },
+              {
+                "name": "STAT 201 Chapter 2 - Sampling and Confidence Intervals.pptx",
+                "role": "supporting"
+              },
+              {
+                "name": "STAT 201 Chapter 3 - Hypothesis Testing and Power.pptx",
+                "role": "supporting"
+              }
+            ],
+            "matched_files": [
+              "STAT 201 Chapter 2 - Sampling and Confidence Intervals.pptx"
+            ],
+            "sealed_holdouts_withheld": [
+              "STAT 201 Past Exam 2025 \u2014 graded.pdf"
+            ],
+            "excluded_files_skipped": [
+              "STAT 201 Chapter 4 - Bayesian Conjugate Priors.pptx"
+            ],
+            "excluded_slides_stripped": {
+              "STAT 201 Chapter 2 - Sampling and Confidence Intervals.pptx": "14\u201316"
+            },
+            "scope_notes": [
+              "STAT 201 Midterm Exam (Prof. Helena Lindqvist; 90 min, 40 MCQs, +1 correct / -1/3 wrong / 0 BLANK negative marking; closed book with printed 1-page formula sheet; no programmable calculators). Strictly covers Chapters 1-3 and STRICTLY EXCLUDES Ch 2 S14-16 (Chebyshev's Inequality & Moment Generating Functions) and 100% of Ch 4 Bayesian Conjugate Priors."
+            ],
+            "excerpts": [
+              {
+                "file": "STAT 201 Chapter 2 - Sampling and Confidence Intervals.pptx",
+                "role": "supporting",
+                "chunk_index": 10,
+                "text": "[Slide 10]\nSlide 10: Central Limit Theorem (CLT). For i.i.d. observations with finite mean mu and variance sigma^2, the sampling distribution of the SAMPLE MEAN X_bar approaches Normal(mu, sigma^2/n) as n grows. CRITICAL: The raw population histogram does NOT become normal as n increases; only the distribution of X_bar does.\n\n[Slide 11]\nSlide 11: Standard Error & Skewness Caveat. SE(X_bar) = sigma / sqrt(n) (printed on formula sheet). To cut SE in half you must QUADRUPLE sample size (4n), not double it. Rule-of-thumb n >= 30 FAILS when the underlying population has severe skewness or extreme outliers (e.g., wealth/Pareto data).\n\n[Slide 12]\nSlide 12: Sample SD (s) vs Standard Error (SE = s/sqrt(n)). As n increases, s converges to the fixed population SD sigma (it does NOT shrink to 0), whereas SE shrinks toward 0 at rate 1/sqrt(n).\n\n[Slide 13]\nSlide 13: Precision check \u2014 Increasing n from 25 to 100 cuts SE by half (sqrt(100)/sqrt(25) = 2). Confusing s (spread of individuals) with SE (uncertainty of the mean) is the #1 Ch 2 exam miss."
+              }
+            ]
+          },
+          "isError": false
+        },
+        "error": null
+      },
+      {
+        "method": "tools/call",
+        "params": {
+          "name": "prepare_exam_mcq",
+          "arguments": {
+            "course_id": 11,
+            "kp_id": 83,
+            "mode": "review",
+            "stem": "Delivery times at a warehouse are mildly right-skewed with standard deviation 12 minutes. An analyst raises the sample size from n = 36 to n = 144. Which statement is correct?",
+            "correct_option": "The standard error falls from 2 to 1; individual times stay skewed.",
+            "distractors": [
+              "The standard error falls from 2 to 0.5; individual times stay skewed.",
+              "The standard error falls from 2 to 1; individual times become normal.",
+              "The standard error falls from 2 to 0.5; individual times become normal."
+            ],
+            "explanation": "SE = 12/sqrt(36) = 2 and 12/sqrt(144) = 1. Quadrupling n halves the SE. The CLT describes the sampling distribution of the sample mean, not the individual observations, so the population stays skewed.",
+            "nudge_cue": "Check two things: what sqrt(n) does when n is multiplied by 4, and whose distribution the CLT describes.",
+            "binary_rule": "CLT: sample means become approximately normal; individual observations keep their shape.",
+            "trap_family": "concept_swap"
+          },
+          "_meta": {
+            "claudecode/toolUseId": "toolu_018AHV1eKYQ2SU3QKzf8ahkM",
+            "progressToken": 6
+          }
+        },
+        "status": "200 OK",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Prepared server-shuffled MCQ (question_id=359d91ba-bd82-4cba-b9b0-f8a0078ca7f5, kp_id=83, cold=True).\nPresent cleanly in native Claude prose and wait for the learner's answer:\n\nDelivery times at a warehouse are mildly right-skewed with standard deviation 12 minutes. An analyst raises the sample size from n = 36 to n = 144. Which statement is correct?\nA. The standard error falls from 2 to 0.5; individual times stay skewed.\nB. The standard error falls from 2 to 0.5; individual times become normal.\nC. The standard error falls from 2 to 1; individual times become normal.\nD. The standard error falls from 2 to 1; individual times stay skewed."
+            }
+          ],
+          "structuredContent": {
+            "question_id": "359d91ba-bd82-4cba-b9b0-f8a0078ca7f5",
+            "course_id": 11,
+            "kp_id": 83,
+            "kp_name": "CLT target (sample mean vs population) & sqrt(n) scaling (Ch 2 S10-12)",
+            "is_cold": true,
+            "stem": "Delivery times at a warehouse are mildly right-skewed with standard deviation 12 minutes. An analyst raises the sample size from n = 36 to n = 144. Which statement is correct?",
+            "shuffled_options": [
+              {
+                "letter": "A",
+                "text": "The standard error falls from 2 to 0.5; individual times stay skewed."
+              },
+              {
+                "letter": "B",
+                "text": "The standard error falls from 2 to 0.5; individual times become normal."
+              },
+              {
+                "letter": "C",
+                "text": "The standard error falls from 2 to 1; individual times become normal."
+              },
+              {
+                "letter": "D",
+                "text": "The standard error falls from 2 to 1; individual times stay skewed."
+              }
+            ],
+            "length_warning": null
+          },
+          "isError": false
+        },
+        "error": null
+      }
+    ]
+  },
+  "wall_seconds": 29.03
+}

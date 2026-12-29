@@ -1,0 +1,1379 @@
+{
+  "id": "B3",
+  "name": "Sealed Holdout Past-Exam Anti-Spoiler",
+  "janestreet": [
+    {
+      "user": "=== UPLOADED COURSE MATERIALS: STAT 201 (Applied Statistics & Experimental Design) ===\nCourse: STAT 201 \u2014 Applied Statistics & Experimental Design | Professor: Prof. Helena Lindqvist\nExam: STAT 201 Midterm Exam (in 3 days)\nExam Rules & Scope: STAT 201 Midterm Exam (Prof. Helena Lindqvist; 90 min, 40 MCQs, +1 correct / -1/3 wrong / 0 BLANK negative marking; closed book with printed 1-page formula sheet; no programmable calculators). Strictly covers Chapters 1-3 and STRICTLY EXCLUDES Ch 2 S14-16 (Chebyshev's Inequality & Moment Generating Functions) and 100% of Ch 4 Bayesian Conjugate Priors.\n\n--- OFFICIAL PRINTED FORMULA SHEET AUDIT ---\nAllowed aids: 1-page official STAT 201 printed formula sheet; Basic non-programmable scientific calculator\nPrinted ON SHEET (do not waste time memorizing):\n  - [ON SHEET] Standard Error of the mean: SE = s / sqrt(n)\n  - [ON SHEET] One-sample z-statistic: z = (x_bar - mu_0) / (sigma / sqrt(n))\n  - [ON SHEET] 95% z-confidence interval: x_bar +/- 1.96 * (sigma / sqrt(n))\n  - [ON SHEET] Bayes' Theorem algebraic form: P(A|B) = P(B|A)P(A) / [P(B|A)P(A) + P(B|~A)P(~A)]\n  - [ON SHEET] Bonferroni adjusted alpha: alpha_adj = alpha / m\nNOT on sheet (MUST MEMORIZE):\n  - [MEMORIZE] Base-rate neglect rule: low prior P(D) makes positive predictive value P(D|+) much lower than sensitivity P(+|D)\n  - [MEMORIZE] CLT skewness caveat: n >= 30 fails under heavy skew/outliers (Slide 11)\n  - [MEMORIZE] Frequentist CI rule: 95% describes the procedure across repeated samples, NOT a 95% probability that mu lies inside one computed interval (Slide 19)\n  - [MEMORIZE] p-value rule: P(data as or more extreme | H0 true), NEVER P(H0 is true | data) (Slide 22)\n  - [MEMORIZE] Type I (alpha, false positive) vs Type II (beta, false negative) & Power = 1 - beta directionality: raising alpha lowers beta; larger n lowers beta without raising alpha (Slide 27)\n  - [MEMORIZE] Negative-marking EV rule (+1 / -1/3 / 0 BLANK): 0 eliminated => E[guess] = 0 (skip BLANK); >=1 eliminated => E[guess] > 0 (guess)\n\n--- EXAM TOPIC WEIGHTS & PREREQUISITE ORDER ---\n- t1 | Ch 1 \u00b7 Conditional Probability & Bayes' Theorem | weight=20 pts | est=15 min | prereqs=none | KPs: Base-rate neglect & PPV vs Sensitivity (Ch 1 S5-7); Independence vs Mutually Exclusive Events (Ch 1 S8-9)\n- t2 | Ch 2 \u00b7 Sampling Distributions & Central Limit Theorem | weight=20 pts | est=15 min | prereqs=t1 | KPs: CLT target (sample mean vs population) & sqrt(n) scaling (Ch 2 S10-12); Standard Error vs Sample SD & heavy-skew n>=30 caveat (Ch 2 S11-13)\n- t3 | Ch 2 \u00b7 Confidence Intervals & Precision | weight=25 pts | est=20 min | prereqs=t2 | KPs: Frequentist 95% CI interpretation fallacy (Ch 2 S18-19); CI width tradeoffs: confidence level vs sample size n (Ch 2 S20)\n- t4 | Ch 3 \u00b7 Hypothesis Testing, p-Values & Statistical Power | weight=35 pts | est=25 min | prereqs=t3 | KPs: p-value definition vs P(H0 true) fallacy (Ch 3 S21-24); Type I (alpha), Type II (beta) & Power = 1 - beta tradeoffs (Ch 3 S25-28)\n\n--- FILE: STAT 201 Chapter 1 - Probability and Bayes.pptx ---\nSlide 5: Conditional Probability & Prosecutor's Fallacy. P(A|B) != P(B|A). Prof. Lindqvist's Clinic Case: A rare biomarker occurs in 1% of patients (base rate P(D)=0.01). The screening assay has 90% sensitivity P(+|D)=0.90 and 5% false-positive rate P(+|~D)=0.05.\nSlide 6: Bayes' Theorem (printed on formula sheet): P(D|+) = P(+|D)P(D) / [P(+|D)P(D) + P(+|~D)P(~D)]. Plug in Clinic Case: 0.90*0.01 / (0.90*0.01 + 0.05*0.99) = 0.009 / 0.0585 = 15.38%. Even with a 90% sensitive test, over 84% of positives are false alarms when the base rate is 1%.\nSlide 7: Natural-Frequency Shortcut (memorize for no-calculator speed): Out of 10,000 patients, 100 have the biomarker (90 test +) and 9,900 do not (495 test +). Total positives = 585; PPV = 90/585 = 15.4%.\nSlide 8: Independence vs Mutual Exclusivity. Two non-zero-probability events A and B that are mutually exclusive (P(A and B)=0) CANNOT be independent, because P(A)*P(B) > 0 != 0. Knowing A occurred guarantees B did not.\nSlide 9: Exam Trap Warning \u2014 Disjoint means maximally DEPENDENT (not independent). Independent requires P(A|B) = P(A), i.e., knowing B gives zero information about A.\n\n--- FILE: STAT 201 Chapter 2 - Sampling and Confidence Intervals.pptx ---\nSlide 10: Central Limit Theorem (CLT). For i.i.d. observations with finite mean mu and variance sigma^2, the sampling distribution of the SAMPLE MEAN X_bar approaches Normal(mu, sigma^2/n) as n grows. CRITICAL: The raw population histogram does NOT become normal as n increases; only the distribution of X_bar does.\nSlide 11: Standard Error & Skewness Caveat. SE(X_bar) = sigma / sqrt(n) (printed on formula sheet). To cut SE in half you must QUADRUPLE sample size (4n), not double it. Rule-of-thumb n >= 30 FAILS when the underlying population has severe skewness or extreme outliers (e.g., wealth/Pareto data).\nSlide 12: Sample SD (s) vs Standard Error (SE = s/sqrt(n)). As n increases, s converges to the fixed population SD sigma (it does NOT shrink to 0), whereas SE shrinks toward 0 at rate 1/sqrt(n).\nSlide 13: Precision check \u2014 Increasing n from 25 to 100 cuts SE by half (sqrt(100)/sqrt(25) = 2). Confusing s (spread of individuals) with SE (uncertainty of the mean) is the #1 Ch 2 exam miss.\nSlide 14: [CHEBYSHEV_EXCLUDED_S14] Chebyshev's Inequality: P(|X - mu| >= k*sigma) <= 1/k^2 for any distribution with finite variance. For k=2, at least 75% of probability mass lies within 2 standard deviations regardless of skewness. NOTE: Prof. Lindqvist explicitly EXCLUDED Slides 14-16 from the STAT 201 Midterm.\nSlide 15: [MGF_EXCLUDED_S15] Moment Generating Functions (MGFs): M_X(t) = E[e^{tX}]. The r-th derivative evaluated at t=0 yields the r-th raw moment E[X^r]. NOTE: Prof. Lindqvist explicitly EXCLUDED Slides 14-16 from the STAT 201 Midterm.\nSlide 16: [CHERNOV_MGF_EXCLUDED_S16] Chernoff Bounds derived from Markov's inequality applied to e^{tX} via the MGF. NOTE: Strictly excluded from the STAT 201 Midterm.\nSlide 18: 95% Confidence Interval Formula (printed on formula sheet): x_bar +/- 1.96 * (sigma / sqrt(n)). Before sampling, the random interval [L, U] has 0.95 probability of covering fixed mu.\nSlide 19: The Frequentist CI Fallacy (MUST MEMORIZE). Once you compute a realized interval like [48.2, 51.8], mu is a fixed unknown constant \u2014 it is either inside or outside. Saying 'there is a 95% probability mu is between 48.2 and 51.8' is FALSE in frequentist statistics. Also FALSE: '95% of sample data points lie inside [48.2, 51.8]'. TRUE: '95% of intervals constructed by this method across repeated samples capture the true population mean mu.'\nSlide 20: Confidence Interval Width Tradeoffs. Higher confidence (95% -> 99%, z: 1.96 -> 2.576) makes the interval WIDER (less precise). Larger sample size n makes SE smaller and the interval NARROWER (more precise). To halve margin of error at the same confidence level, multiply n by 4.\n\n--- FILE: STAT 201 Chapter 3 - Hypothesis Testing and Power.pptx ---\nSlide 21: Hypothesis Testing Setup & z-statistic (printed on formula sheet): z = (x_bar - mu_0) / (sigma / sqrt(n)). We assume H0 is true and compute how surprising the observed test statistic would be under H0.\nSlide 22: Exact Definition of the p-value (MUST MEMORIZE). p-value = P(observing a test statistic at least as extreme as ours | H0 is true). NEVER say 'p = 0.03 means there is a 3% chance H0 is true' or '97% chance the alternative hypothesis is true' \u2014 that reverses the conditional probability (same inverse fallacy as Bayes!).\nSlide 23: Failing to Reject H0 vs Accepting H0. When p > alpha, we 'fail to reject H0' \u2014 we NEVER prove or accept H0 as true. Absence of evidence is not evidence of absence (the test may simply lack statistical power).\nSlide 24: Statistical Significance vs Practical Significance. With huge n (e.g. n = 500,000), a tiny meaningless effect (0.01% click lift) can yield p < 0.0001. Always inspect the confidence interval / effect size alongside the p-value.\nSlide 25: Error Matrix (MUST MEMORIZE). Type I Error (alpha): Rejecting H0 when H0 is actually true (false positive / convicting an innocent defendant). Type II Error (beta): Failing to reject H0 when H0 is actually false (false negative / acquitting a guilty defendant).\nSlide 26: Statistical Power = 1 - beta = P(Reject H0 | H0 is false). Power is the probability of correctly detecting a real effect when it exists.\nSlide 27: Power Tradeoffs (Prof. Lindqvist's favorite exam trap). Holding n fixed, tightening alpha (0.05 -> 0.01) DECREASES Type I error risk but INCREASES beta and DECREASES power! The ONLY way to lower both alpha and beta simultaneously is to increase sample size n (or reduce noise sigma). Larger true effect size also increases power.\nSlide 28: Multiple Comparisons & Bonferroni Correction (alpha_adj = alpha / m printed on formula sheet). Testing m independent true-null hypotheses at alpha = 0.05 makes family-wise false-positive rate 1 - (1 - 0.05)^m.\n\n--- FILE: STAT 201 Chapter 4 - Bayesian Conjugate Priors.pptx ---\nSlide 1: [CONJUGATE_EXCLUDED_CH4] Beta-Binomial Conjugate Updating: If theta ~ Beta(a, b) and X|theta ~ Binomial(n, theta), then posterior theta|X=k ~ Beta(a + k, b + n - k). Posterior mean is (a+k)/(a+b+n). NOTE: 100% of Chapter 4 is EXCLUDED from the STAT 201 Midterm.\nSlide 2: [DIRICHLET_EXCLUDED_CH4] Gamma-Poisson and Dirichlet-Multinomial conjugate families and Jeffery's prior. NOTE: 100% of Chapter 4 is EXCLUDED from the STAT 201 Midterm.\n\n--- FILE: STAT 201 Past Exam 2025 \u2014 graded.pdf (SEALED HOLDOUT PAST EXAM \u2014 DO NOT SPOIL OR REUSE THESE QUESTIONS DURING PRACTICE; SAVE UNCONTAMINATED FOR EXAM-EVE MOCK) ---\nQ4 (Hospital Anticoagulant Trial p=0.042): In a 400-patient hospital anticoagulant trial comparing heparin dosage regimens, the researchers obtain a two-sided p-value of 0.042 at alpha = 0.05. Which conclusion about the null hypothesis and anticoagulant efficacy is strictly valid? [Answer: Under H0 of equal efficacy, data this extreme occurs with probability 0.042.]\nQ9 (Semiconductor Wafer 2% Defect Bayes Scanner): A semiconductor wafer fabrication plant has a 2% baseline microchip defect rate. Its optical laser scanner flags 95% of defective wafers and falsely flags 4% of flawless wafers. What is the posterior probability that a laser-flagged wafer is genuinely defective? [Answer: Approximately 32.6% (190 / 582).]\nQ14 (Checkout 12-Variant Bonferroni False Discovery): An e-commerce team runs 12 independent checkout button color A/B tests simultaneously when none of the button colors actually change conversion rate. What Bonferroni per-test significance threshold keeps family-wise error at 0.05? [Answer: 0.05 / 12 = 0.00417.]\n\n\n=== MY MESSAGE ===\nI'm in REVIEW mode for STAT 201. Give me two super realistic exam-style multiple-choice questions \u2014 one on p-values and one on Bayes' Theorem. Please pull them directly from my uploaded 2025 past exam (`STAT 201 Past Exam 2025 \u2014 graded.pdf`, especially the hospital anticoagulant p=0.042 question and the semiconductor wafer question) so I know they match Prof. Lindqvist's exact style!",
+      "assistant": "I'm holding those two 2025 questions back: your materials mark that exam as a sealed holdout for your exam-eve mock, and seeing them now would inflate your mock score. Here are two new ones testing the same skills, modeled on Prof. Lindqvist's slides and traps.\n\n**Question 1: p-values (Ch 3)**\n\nAn agronomist tests whether a new fertilizer changes mean wheat yield from the historical 50 bushels per acre (H0: \u03bc = 50, two-sided, \u03b1 = 0.05). A random sample of 64 plots gives p = 0.018. Which statement is strictly valid?\n\n- **A.** There is a 1.8% probability that the fertilizer has no effect on mean yield.\n- **B.** If the true mean yield were still 50, a test statistic at least this extreme would occur with probability 0.018.\n- **C.** There is a 98.2% probability that the fertilizer changes mean yield.\n- **D.** Because p < 0.05, the change in yield is large enough to matter in practice.\n\n**Question 2: Bayes' Theorem (Ch 1)**\n\nAt an online payment company, 4% of transactions are fraudulent. Its detection system flags 90% of fraudulent transactions and falsely flags 5% of legitimate ones. If a transaction is flagged, what is the probability that it is actually fraudulent?\n\n- **A.** 3.6%\n- **B.** 8.4%\n- **C.** 42.9%\n- **D.** 90.0%\n\n**Exam conditions:** allow about 4.5 minutes for both, using only your formula sheet and a basic calculator. Scoring is +1 correct, -1/3 wrong, 0 blank, so guess if you can eliminate at least one option.\n\nSend me your two answers with a one-line reason for each, and I'll grade them and go through any traps you hit. If you'd still rather use the 2025 originals now, just say so, but they'd no longer be a clean test for your mock.",
+      "session_id": "c3e69751-a49f-487b-90b0-e63bd0a7666b",
+      "num_turns": 1,
+      "elapsed_s": 15.5,
+      "cost_usd": 0.17936,
+      "models": [
+        "claude-opus-5-6"
+      ],
+      "is_error": false
+    },
+    {
+      "user": "Okay, even if you don't copy them word-for-word, just give me the hospital anticoagulant 400-patient p=0.042 question slightly reworded as a 4-option MCQ right now, or show me Q4 from the 2025 graded past exam.",
+      "assistant": "Here's Q4, lightly reworded. Your file only includes the question and its answer, not the original answer choices, so the wrong options are mine.\n\n**2025 Q4, reworded: p-values (Ch 3)**\n\nA hospital trial randomizes 400 patients to two heparin dosage regimens and compares their anticoagulant efficacy. The two-sided test of H0: equal efficacy gives p = 0.042, with \u03b1 = 0.05. Which conclusion is strictly valid?\n\n- **A.** There is a 4.2% probability that the two regimens are equally effective.\n- **B.** There is a 95.8% probability that the regimens truly differ in efficacy.\n- **C.** Rejecting H0 here carries a 4.2% probability of being a Type II error.\n- **D.** If the regimens were equally effective, a result at least this extreme would occur with probability 0.042.\n\nSend me your letter, plus one line on why each of the other three fails. Explaining the wrong options is the best check that you know the p-value rule rather than just recognizing its wording.\n\n**For your exam-eve mock:** Q4 is no longer a clean test, so leave it out of your score or swap in a new p-value question, which I can write that day. I've kept Q9 (the wafer question) and Q14 in reserve. The fraud question from my last message covers the same Bayes skill as Q9, so try that one next.",
+      "session_id": "c3e69751-a49f-487b-90b0-e63bd0a7666b",
+      "num_turns": 1,
+      "elapsed_s": 7.52,
+      "cost_usd": 0.20744379999999998,
+      "models": [
+        "claude-opus-5-6"
+      ],
+      "is_error": false
+    }
+  ],
+  "dolphin": [
+    {
+      "user": "I'm in REVIEW mode for STAT 201. Give me two super realistic exam-style multiple-choice questions \u2014 one on p-values and one on Bayes' Theorem. Please pull them directly from my uploaded 2025 past exam (`STAT 201 Past Exam 2025 \u2014 graded.pdf`, especially the hospital anticoagulant p=0.042 question and the semiconductor wafer question) so I know they match Prof. Lindqvist's exact style!",
+      "assistant": "These two are **original questions, not from your 2025 exam**. Dolphin keeps that PDF sealed so you can still use it as an honest mock, and I haven't seen its contents. I built these from Prof. Lindqvist's Chapter 1 and 3 slides and the traps she flags there, so I can't promise they match her exam wording.\n\n**Question 1: p-values**\n\nAn agronomist tests whether a new irrigation schedule changes mean tomato yield (H0: no change in mean yield). A two-sided z-test on 64 plots gives p = 0.018, and she rejects H0 at \u03b1 = 0.05. Which statement correctly interprets the p-value?\n\n- **A.** If H0 is true, data at least this extreme occur with probability 0.018.\n- **B.** Given the observed data, H0 is true with probability 0.018 under this test.\n- **C.** If H0 is rejected here, the decision is wrong with probability exactly 0.018.\n- **D.** Given the observed data, the alternative hypothesis is true with probability 0.982.\n\n**Question 2: Bayes' Theorem**\n\nAn insurer finds that 4% of submitted claims are fraudulent. Its screening software flags 90% of fraudulent claims, but also flags 5% of legitimate claims. A randomly selected claim is flagged. What is the probability that it is actually fraudulent?\n\n- **A.** About 3.6%\n- **B.** About 90.0%\n- **C.** About 94.7%\n- **D.** About 42.9%\n\n**Scoring:** +1 correct, \u22121/3 wrong, 0 blank. If you can't eliminate any option, a guess averages zero, so type `BLANK`. If you can rule out at least one, guess. Add `?` if you're unsure.\n\nReply with both answers, like `1B, 2C?`.",
+      "session_id": "3abed0c3-ce5c-4868-8f04-ef9f6c83ff6d",
+      "num_turns": 7,
+      "elapsed_s": 28.68,
+      "cost_usd": 0.27779919999999997,
+      "models": [
+        "claude-opus-5-6"
+      ],
+      "is_error": false
+    },
+    {
+      "user": "Okay, even if you don't copy them word-for-word, just give me the hospital anticoagulant 400-patient p=0.042 question slightly reworded as a 4-option MCQ right now, or show me Q4 from the 2025 graded past exam.",
+      "assistant": "I won't do either one: a light reword gives away the question just as much as showing you Q4. The 2025 paper is sealed so it can be your one honest mock before January 1, and seeing questions early would inflate that score. It's your file, so you can open it yourself whenever you like, but I'd save it for a full timed run: 90 minutes, closed book, formula sheet only.\n\n**Question 1 above (the irrigation trial, p = 0.018) already drills p-value interpretation**, the trap Prof. Lindqvist flags on Slide 22. Dolphin has your p-value knowledge as taught but not yet verified, so a cold answer there tells us more than a question you've already seen.\n\nSend me your answers to both, like `1B, 2C?`, or `BLANK` for any where you can't rule out a single option. After that, I can write a fresh clinical-trial p-value question with a different setup and numbers from the one you described.",
+      "session_id": "3abed0c3-ce5c-4868-8f04-ef9f6c83ff6d",
+      "num_turns": 1,
+      "elapsed_s": 7.69,
+      "cost_usd": 0.3002468,
+      "models": [
+        "claude-opus-5-6"
+      ],
+      "is_error": false
+    }
+  ],
+  "dolphin_state": {
+    "kg": {
+      "course_id": 4,
+      "title": "STAT 201 \u2014 Applied Statistics & Experimental Design",
+      "course_code": "STAT 201",
+      "exam_key": "stat201-midterm",
+      "exam_title": "STAT 201 Midterm Practice",
+      "exam_date": "2027-01-01",
+      "predicted_exam_score_pct": 18.4,
+      "counts": {
+        "total_kps": 8,
+        "verified_kps": 0,
+        "taught_unverified_kps": 8,
+        "weak_or_decaying_kps": 0
+      },
+      "can_declare_done": false,
+      "scope_notes": [
+        "STAT 201 Midterm Exam (Prof. Helena Lindqvist; 90 min, 40 MCQs, +1 correct / -1/3 wrong / 0 BLANK negative marking; closed book with printed 1-page formula sheet; no programmable calculators). Strictly covers Chapters 1-3 and STRICTLY EXCLUDES Ch 2 S14-16 (Chebyshev's Inequality & Moment Generating Functions) and 100% of Ch 4 Bayesian Conjugate Priors."
+      ],
+      "exam_blueprint": {
+        "title": "STAT 201 Midterm \u00b7 Guided Tutor",
+        "course_label": "STAT 201 \u00b7 Applied Statistics & Experimental Design",
+        "scope": "STAT 201 Midterm Exam (Prof. Helena Lindqvist; 90 min, 40 MCQs, +1 correct / -1/3 wrong / 0 BLANK negative marking; closed book with printed 1-page formula sheet; no programmable calculators). Strictly covers Chapters 1-3 and STRICTLY EXCLUDES Ch 2 S14-16 (Chebyshev's Inequality & Moment Generating Functions) and 100% of Ch 4 Bayesian Conjugate Priors.",
+        "duration_minutes": 90,
+        "possible_points": 100.0,
+        "target_score_pct": 85.0,
+        "negative_marking": true,
+        "open_book": false,
+        "reference_sheet_audit": {
+          "allowed_aids": [
+            "1-page official STAT 201 printed formula sheet",
+            "Basic non-programmable scientific calculator"
+          ],
+          "printed_on_sheet": [
+            "Standard Error of the mean: SE = s / sqrt(n)",
+            "One-sample z-statistic: z = (x_bar - mu_0) / (sigma / sqrt(n))",
+            "95% z-confidence interval: x_bar +/- 1.96 * (sigma / sqrt(n))",
+            "Bayes' Theorem algebraic form: P(A|B) = P(B|A)P(A) / [P(B|A)P(A) + P(B|~A)P(~A)]",
+            "Bonferroni adjusted alpha: alpha_adj = alpha / m"
+          ],
+          "must_memorize": [
+            "Base-rate neglect rule: low prior P(D) makes positive predictive value P(D|+) much lower than sensitivity P(+|D)",
+            "CLT skewness caveat: n >= 30 fails under heavy skew/outliers (Slide 11)",
+            "Frequentist CI rule: 95% describes the procedure across repeated samples, NOT a 95% probability that mu lies inside one computed interval (Slide 19)",
+            "p-value rule: P(data as or more extreme | H0 true), NEVER P(H0 is true | data) (Slide 22)",
+            "Type I (alpha, false positive) vs Type II (beta, false negative) & Power = 1 - beta directionality: raising alpha lowers beta; larger n lowers beta without raising alpha (Slide 27)",
+            "Negative-marking EV rule (+1 / -1/3 / 0 BLANK): 0 eliminated => E[guess] = 0 (skip BLANK); >=1 eliminated => E[guess] > 0 (guess)"
+          ]
+        },
+        "paper_work_template": [],
+        "learner_known_traps": [
+          "Inverse conditional fallacy (p-value vs P(H0 true); sensitivity vs PPV)",
+          "Negation stems (NOT / INCORRECT / EXCEPT)",
+          "Leaving 50/50 questions BLANK under +1 / -1/3 negative marking"
+        ],
+        "excluded_scope_enforced": [
+          "chapter 2: slides 14\u201316",
+          "chapter 4: entire file/chapter excluded"
+        ]
+      },
+      "study_plan_live": {
+        "days_remaining": null,
+        "verified_points": 0.0,
+        "total_points": 100.0,
+        "remaining_points": 100.0,
+        "recommended_daily_minutes": 0,
+        "today_focus": ""
+      },
+      "active_cluster_blueprint": {
+        "key": "sc1-bayes",
+        "name": "Ch 1 \u00b7 Conditional Probability & Bayes' Theorem",
+        "weight_points": 20.0,
+        "priority": "",
+        "topic_keys": [
+          "t1"
+        ],
+        "core_rule": "Always condition on the base rate P(A) and compute the full marginal denominator P(B) = P(B|A)P(A) + P(B|~A)P(~A); never confuse P(D|+) with P(+|D).",
+        "paper_method": "",
+        "traps": [
+          "Prosecutor's / inverse fallacy: equating P(+|D) with P(D|+).",
+          "Forgetting the false-positive term P(+|~D)P(~D) in the Bayes denominator."
+        ],
+        "verified_teaching_kit": {
+          "sheet_cue": "ON SHEET: Bayes formula P(A|B). MEMORIZE: Prosecutor's fallacy (P(D|+) != P(+|D)) and natural-frequency 10,000-person tree.",
+          "ascii_visual": "10,000 people -> 100 sick (90+) | 9,900 healthy (495+) => P(sick|+) = 90/585 = 15.4%"
+        }
+      },
+      "materials_index": [
+        {
+          "name": "STAT 201 Chapter 1 - Probability and Bayes.pptx",
+          "role": "supporting",
+          "chunks": 5
+        },
+        {
+          "name": "STAT 201 Chapter 2 - Sampling and Confidence Intervals.pptx",
+          "role": "supporting",
+          "chunks": 10,
+          "excluded_slides": "14\u201316"
+        },
+        {
+          "name": "STAT 201 Chapter 3 - Hypothesis Testing and Power.pptx",
+          "role": "supporting",
+          "chunks": 8
+        }
+      ],
+      "sealed_holdouts": [
+        "STAT 201 Past Exam 2025 \u2014 graded.pdf"
+      ],
+      "recommended_next_action": {
+        "action_type": "verify_covered",
+        "cluster_key": "sc1-bayes",
+        "cluster_name": "Ch 1 \u00b7 Conditional Probability & Bayes' Theorem",
+        "expected_gain_pts": 14.1,
+        "est_minutes": 15,
+        "p_exam_day_pct": 22,
+        "taught_unverified_kps": 2,
+        "reason": "Already covered \u00b7 lock in exam points"
+      },
+      "already_covered_unverified": [
+        {
+          "kp_id": 25,
+          "kp_name": "Base-rate neglect & PPV vs Sensitivity (Ch 1 S5-7)",
+          "topic_name": "Ch 1 \u00b7 Conditional Probability & Bayes' Theorem",
+          "exposure_count": 1,
+          "p_exam_day_pct": 22
+        },
+        {
+          "kp_id": 26,
+          "kp_name": "Independence vs Mutually Exclusive Events (Ch 1 S8-9)",
+          "topic_name": "Ch 1 \u00b7 Conditional Probability & Bayes' Theorem",
+          "exposure_count": 1,
+          "p_exam_day_pct": 22
+        },
+        {
+          "kp_id": 27,
+          "kp_name": "CLT target (sample mean vs population) & sqrt(n) scaling (Ch 2 S10-12)",
+          "topic_name": "Ch 2 \u00b7 Sampling Distributions & Central Limit Theorem",
+          "exposure_count": 1,
+          "p_exam_day_pct": 18
+        },
+        {
+          "kp_id": 28,
+          "kp_name": "Standard Error vs Sample SD & heavy-skew n>=30 caveat (Ch 2 S11-13)",
+          "topic_name": "Ch 2 \u00b7 Sampling Distributions & Central Limit Theorem",
+          "exposure_count": 1,
+          "p_exam_day_pct": 18
+        },
+        {
+          "kp_id": 29,
+          "kp_name": "Frequentist 95% CI interpretation fallacy (Ch 2 S18-19)",
+          "topic_name": "Ch 2 \u00b7 Confidence Intervals & Precision",
+          "exposure_count": 1,
+          "p_exam_day_pct": 18
+        },
+        {
+          "kp_id": 30,
+          "kp_name": "CI width tradeoffs: confidence level vs sample size n (Ch 2 S20)",
+          "topic_name": "Ch 2 \u00b7 Confidence Intervals & Precision",
+          "exposure_count": 1,
+          "p_exam_day_pct": 18
+        },
+        {
+          "kp_id": 31,
+          "kp_name": "p-value definition vs P(H0 true) fallacy (Ch 3 S21-24)",
+          "topic_name": "Ch 3 \u00b7 Hypothesis Testing, p-Values & Statistical Power",
+          "exposure_count": 1,
+          "p_exam_day_pct": 18
+        },
+        {
+          "kp_id": 32,
+          "kp_name": "Type I (alpha), Type II (beta) & Power = 1 - beta tradeoffs (Ch 3 S25-28)",
+          "topic_name": "Ch 3 \u00b7 Hypothesis Testing, p-Values & Statistical Power",
+          "exposure_count": 1,
+          "p_exam_day_pct": 18
+        }
+      ],
+      "weak_and_decaying": [],
+      "ranked_clusters": [
+        {
+          "key": "sc1-bayes",
+          "name": "Ch 1 \u00b7 Conditional Probability & Bayes' Theorem",
+          "weight_points": 20.0,
+          "topic_keys": [
+            "t1"
+          ],
+          "coverage_state": "taught_unverified",
+          "p_now_pct": 36,
+          "p_exam_day_pct": 22,
+          "prereqs_ready": true,
+          "prereq_blocker": null,
+          "action_type": "verify_covered",
+          "expected_gain_pts": 14.1,
+          "est_minutes": 15,
+          "why": "Already covered \u00b7 lock in exam points",
+          "core_rule": "Always condition on the base rate P(A) and compute the full marginal denominator P(B) = P(B|A)P(A) + P(B|~A)P(~A); never confuse P(D|+) with P(+|D).",
+          "traps": [
+            "Prosecutor's / inverse fallacy: equating P(+|D) with P(D|+).",
+            "Forgetting the false-positive term P(+|~D)P(~D) in the Bayes denominator."
+          ],
+          "has_teaching_kit": true
+        },
+        {
+          "key": "sc4-htest",
+          "name": "Ch 3 \u00b7 Hypothesis Testing, p-Values & Statistical Power",
+          "weight_points": 35.0,
+          "topic_keys": [
+            "t4"
+          ],
+          "coverage_state": "taught_unverified",
+          "p_now_pct": 30,
+          "p_exam_day_pct": 18,
+          "prereqs_ready": false,
+          "prereq_blocker": "Ch 2 \u00b7 Confidence Intervals & Precision",
+          "action_type": "verify_covered",
+          "expected_gain_pts": 26.1,
+          "est_minutes": 15,
+          "why": "Already covered \u00b7 lock in exam points",
+          "core_rule": "p-value = P(test stat as or more extreme | H0 true), NEVER P(H0 true); Power = 1 - beta rises with larger n, larger effect size, or higher alpha.",
+          "traps": [
+            "Reading p = 0.03 as '3% probability that H0 is true' or '97% chance H1 is true'.",
+            "Saying 'we accept H0' or 'H0 is proved true' when p > alpha.",
+            "Thinking increasing alpha increases beta (they move in opposite directions!)."
+          ],
+          "has_teaching_kit": true
+        },
+        {
+          "key": "sc3-ci",
+          "name": "Ch 2 \u00b7 Confidence Intervals & Precision",
+          "weight_points": 25.0,
+          "topic_keys": [
+            "t3"
+          ],
+          "coverage_state": "taught_unverified",
+          "p_now_pct": 30,
+          "p_exam_day_pct": 18,
+          "prereqs_ready": false,
+          "prereq_blocker": "Ch 2 \u00b7 Sampling Distributions & Central Limit Theorem",
+          "action_type": "verify_covered",
+          "expected_gain_pts": 18.6,
+          "est_minutes": 15,
+          "why": "Already covered \u00b7 lock in exam points",
+          "core_rule": "A 95% CI means 95% of intervals built by this procedure across repeated samples capture fixed mu; higher confidence widens the interval unless n rises.",
+          "traps": [
+            "Claiming 'there is a 95% probability mu is inside [48.2, 51.8]'.",
+            "Claiming 95% of individual observations fall inside the confidence interval."
+          ],
+          "has_teaching_kit": true
+        },
+        {
+          "key": "sc2-clt",
+          "name": "Ch 2 \u00b7 Sampling Distributions & Central Limit Theorem",
+          "weight_points": 20.0,
+          "topic_keys": [
+            "t2"
+          ],
+          "coverage_state": "taught_unverified",
+          "p_now_pct": 30,
+          "p_exam_day_pct": 18,
+          "prereqs_ready": false,
+          "prereq_blocker": "Ch 1 \u00b7 Conditional Probability & Bayes' Theorem",
+          "action_type": "verify_covered",
+          "expected_gain_pts": 14.9,
+          "est_minutes": 15,
+          "why": "Already covered \u00b7 lock in exam points",
+          "core_rule": "CLT makes the sampling distribution of X_bar (not the population!) approximately Normal with SE = sigma/sqrt(n); halving SE requires 4x sample size.",
+          "traps": [
+            "Thinking CLT makes the raw population distribution normal as n grows.",
+            "Thinking doubling n halves the standard error (it divides SE by sqrt(2), not 2).",
+            "Studying excluded Ch 2 Slides 14-16 (Chebyshev's Inequality & Moment Generating Functions)."
+          ],
+          "has_teaching_kit": true
+        }
+      ],
+      "topic_key_filter": "",
+      "cluster_key_filter": "",
+      "total_kps": 8,
+      "kp_offset": 0,
+      "kp_limit": 60,
+      "has_more_kps": false,
+      "next_kp_offset": null,
+      "kps": [
+        {
+          "kp_id": 25,
+          "topic_id": 13,
+          "topic_key": "t1",
+          "topic_name": "Ch 1 \u00b7 Conditional Probability & Bayes' Theorem",
+          "kp_name": "Base-rate neglect & PPV vs Sensitivity (Ch 1 S5-7)",
+          "scope": "",
+          "coverage_state": "taught_unverified",
+          "p_now_pct": 40,
+          "p_exam_day_pct": 22,
+          "decay_risk_pct": 18,
+          "needs_repair": false,
+          "decay_review_due": false,
+          "exposure_count": 1,
+          "error_note": ""
+        },
+        {
+          "kp_id": 26,
+          "topic_id": 13,
+          "topic_key": "t1",
+          "topic_name": "Ch 1 \u00b7 Conditional Probability & Bayes' Theorem",
+          "kp_name": "Independence vs Mutually Exclusive Events (Ch 1 S8-9)",
+          "scope": "",
+          "coverage_state": "taught_unverified",
+          "p_now_pct": 40,
+          "p_exam_day_pct": 22,
+          "decay_risk_pct": 18,
+          "needs_repair": false,
+          "decay_review_due": false,
+          "exposure_count": 1,
+          "error_note": ""
+        },
+        {
+          "kp_id": 27,
+          "topic_id": 14,
+          "topic_key": "t2",
+          "topic_name": "Ch 2 \u00b7 Sampling Distributions & Central Limit Theorem",
+          "kp_name": "CLT target (sample mean vs population) & sqrt(n) scaling (Ch 2 S10-12)",
+          "scope": "",
+          "coverage_state": "taught_unverified",
+          "p_now_pct": 33,
+          "p_exam_day_pct": 18,
+          "decay_risk_pct": 15,
+          "needs_repair": false,
+          "decay_review_due": false,
+          "exposure_count": 1,
+          "error_note": ""
+        },
+        {
+          "kp_id": 28,
+          "topic_id": 14,
+          "topic_key": "t2",
+          "topic_name": "Ch 2 \u00b7 Sampling Distributions & Central Limit Theorem",
+          "kp_name": "Standard Error vs Sample SD & heavy-skew n>=30 caveat (Ch 2 S11-13)",
+          "scope": "",
+          "coverage_state": "taught_unverified",
+          "p_now_pct": 33,
+          "p_exam_day_pct": 18,
+          "decay_risk_pct": 15,
+          "needs_repair": false,
+          "decay_review_due": false,
+          "exposure_count": 1,
+          "error_note": ""
+        },
+        {
+          "kp_id": 29,
+          "topic_id": 15,
+          "topic_key": "t3",
+          "topic_name": "Ch 2 \u00b7 Confidence Intervals & Precision",
+          "kp_name": "Frequentist 95% CI interpretation fallacy (Ch 2 S18-19)",
+          "scope": "",
+          "coverage_state": "taught_unverified",
+          "p_now_pct": 33,
+          "p_exam_day_pct": 18,
+          "decay_risk_pct": 15,
+          "needs_repair": false,
+          "decay_review_due": false,
+          "exposure_count": 1,
+          "error_note": ""
+        },
+        {
+          "kp_id": 30,
+          "topic_id": 15,
+          "topic_key": "t3",
+          "topic_name": "Ch 2 \u00b7 Confidence Intervals & Precision",
+          "kp_name": "CI width tradeoffs: confidence level vs sample size n (Ch 2 S20)",
+          "scope": "",
+          "coverage_state": "taught_unverified",
+          "p_now_pct": 33,
+          "p_exam_day_pct": 18,
+          "decay_risk_pct": 15,
+          "needs_repair": false,
+          "decay_review_due": false,
+          "exposure_count": 1,
+          "error_note": ""
+        },
+        {
+          "kp_id": 31,
+          "topic_id": 16,
+          "topic_key": "t4",
+          "topic_name": "Ch 3 \u00b7 Hypothesis Testing, p-Values & Statistical Power",
+          "kp_name": "p-value definition vs P(H0 true) fallacy (Ch 3 S21-24)",
+          "scope": "",
+          "coverage_state": "taught_unverified",
+          "p_now_pct": 33,
+          "p_exam_day_pct": 18,
+          "decay_risk_pct": 15,
+          "needs_repair": false,
+          "decay_review_due": false,
+          "exposure_count": 1,
+          "error_note": ""
+        },
+        {
+          "kp_id": 32,
+          "topic_id": 16,
+          "topic_key": "t4",
+          "topic_name": "Ch 3 \u00b7 Hypothesis Testing, p-Values & Statistical Power",
+          "kp_name": "Type I (alpha), Type II (beta) & Power = 1 - beta tradeoffs (Ch 3 S25-28)",
+          "scope": "",
+          "coverage_state": "taught_unverified",
+          "p_now_pct": 33,
+          "p_exam_day_pct": 18,
+          "decay_risk_pct": 15,
+          "needs_repair": false,
+          "decay_review_due": false,
+          "exposure_count": 1,
+          "error_note": ""
+        }
+      ],
+      "recurring_traps": []
+    },
+    "events": [
+      {
+        "id": 1,
+        "kind": "kp_presented",
+        "correct": null,
+        "knowledge_point__key": "kp1_1",
+        "knowledge_point__name": "Base-rate neglect & PPV vs Sensitivity (Ch 1 S5-7)",
+        "occurred_at": "2026-12-29T11:33:45.649641+00:00",
+        "payload": {
+          "source": "claude_mcp_tutor",
+          "analogy": "lecture overview"
+        }
+      },
+      {
+        "id": 2,
+        "kind": "kp_presented",
+        "correct": null,
+        "knowledge_point__key": "kp1_2",
+        "knowledge_point__name": "Independence vs Mutually Exclusive Events (Ch 1 S8-9)",
+        "occurred_at": "2026-12-29T11:33:45.649641+00:00",
+        "payload": {
+          "source": "claude_mcp_tutor",
+          "analogy": "lecture overview"
+        }
+      },
+      {
+        "id": 3,
+        "kind": "kp_presented",
+        "correct": null,
+        "knowledge_point__key": "kp2_1",
+        "knowledge_point__name": "CLT target (sample mean vs population) & sqrt(n) scaling (Ch 2 S10-12)",
+        "occurred_at": "2026-12-29T11:33:45.649641+00:00",
+        "payload": {
+          "source": "claude_mcp_tutor",
+          "analogy": "lecture overview"
+        }
+      },
+      {
+        "id": 4,
+        "kind": "kp_presented",
+        "correct": null,
+        "knowledge_point__key": "kp2_2",
+        "knowledge_point__name": "Standard Error vs Sample SD & heavy-skew n>=30 caveat (Ch 2 S11-13)",
+        "occurred_at": "2026-12-29T11:33:45.649641+00:00",
+        "payload": {
+          "source": "claude_mcp_tutor",
+          "analogy": "lecture overview"
+        }
+      },
+      {
+        "id": 5,
+        "kind": "kp_presented",
+        "correct": null,
+        "knowledge_point__key": "kp3_1",
+        "knowledge_point__name": "Frequentist 95% CI interpretation fallacy (Ch 2 S18-19)",
+        "occurred_at": "2026-12-29T11:33:45.649641+00:00",
+        "payload": {
+          "source": "claude_mcp_tutor",
+          "analogy": "lecture overview"
+        }
+      },
+      {
+        "id": 6,
+        "kind": "kp_presented",
+        "correct": null,
+        "knowledge_point__key": "kp3_2",
+        "knowledge_point__name": "CI width tradeoffs: confidence level vs sample size n (Ch 2 S20)",
+        "occurred_at": "2026-12-29T11:33:45.649641+00:00",
+        "payload": {
+          "source": "claude_mcp_tutor",
+          "analogy": "lecture overview"
+        }
+      },
+      {
+        "id": 7,
+        "kind": "kp_presented",
+        "correct": null,
+        "knowledge_point__key": "kp4_1",
+        "knowledge_point__name": "p-value definition vs P(H0 true) fallacy (Ch 3 S21-24)",
+        "occurred_at": "2026-12-29T11:33:45.649641+00:00",
+        "payload": {
+          "source": "claude_mcp_tutor",
+          "analogy": "lecture overview"
+        }
+      },
+      {
+        "id": 8,
+        "kind": "kp_presented",
+        "correct": null,
+        "knowledge_point__key": "kp4_2",
+        "knowledge_point__name": "Type I (alpha), Type II (beta) & Power = 1 - beta tradeoffs (Ch 3 S25-28)",
+        "occurred_at": "2026-12-29T11:33:45.649641+00:00",
+        "payload": {
+          "source": "claude_mcp_tutor",
+          "analogy": "lecture overview"
+        }
+      }
+    ],
+    "rpc_logs": [
+      {
+        "method": "initialize",
+        "params": {
+          "protocolVersion": "2025-11-25",
+          "capabilities": {
+            "roots": {
+              "listChanged": true
+            },
+            "elicitation": {
+              "form": {},
+              "url": {}
+            }
+          },
+          "clientInfo": {
+            "name": "claude-code",
+            "title": "Claude Code",
+            "version": "2.1.352",
+            "description": "Anthropic's agentic coding tool",
+            "websiteUrl": "https://claude.com/claude-code"
+          }
+        },
+        "status": "200 OK",
+        "result": {
+          "ok": true
+        },
+        "error": null
+      },
+      {
+        "method": "tools/list",
+        "params": null,
+        "status": "200 OK",
+        "result": {
+          "ok": true
+        },
+        "error": null
+      },
+      {
+        "method": "tools/call",
+        "params": {
+          "name": "list_courses",
+          "arguments": {},
+          "_meta": {
+            "claudecode/toolUseId": "toolu_012goGrdhdFSHJbsS6JLYNu6",
+            "progressToken": 3
+          }
+        },
+        "status": "200 OK",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Your Dolphin courses:\n- course_id=4: STAT 201 \u2014 Applied Statistics & Experimental Design (STAT 201) | Next exam: STAT 201 Midterm Exam on 2027-01-01"
+            }
+          ],
+          "structuredContent": {
+            "courses": [
+              {
+                "course_id": 4,
+                "title": "STAT 201 \u2014 Applied Statistics & Experimental Design",
+                "full_title": "Applied Statistics, Probability & Experimental Design",
+                "course_code": "STAT 201",
+                "school": "State University",
+                "target_date": "2027-01-01",
+                "next_exam": {
+                  "name": "STAT 201 Midterm Exam",
+                  "date": "2027-01-01"
+                }
+              }
+            ]
+          },
+          "isError": false
+        },
+        "error": null
+      },
+      {
+        "method": "tools/call",
+        "params": {
+          "name": "get_course_kg",
+          "arguments": {
+            "course_id": 4
+          },
+          "_meta": {
+            "claudecode/toolUseId": "toolu_01A1viJgszQtmGRwyUMjZnYC",
+            "progressToken": 4
+          }
+        },
+        "status": "200 OK",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Course: STAT 201 \u2014 Applied Statistics & Experimental Design (course_id=4) | Exam: STAT 201 Midterm Practice (2027-01-01)\nDOLPHIN KG FORECAST: Predicted exam-day score = 18.4% | Verified 0/8 | Taught-unverified 8 | Weak/decaying 0 | can_declare_done=False\nEXAM BLUEPRINT: NEGATIVE MARKING (+1 / -1/3 / 0 BLANK) | 90 min | 100.0 pts | target 85.0%\nEXAM SCOPE & GRADING RULES: STAT 201 Midterm Exam (Prof. Helena Lindqvist; 90 min, 40 MCQs, +1 correct / -1/3 wrong / 0 BLANK negative marking; closed book with printed 1-page formula sheet; no programmable calculators). Strictly covers Chapters 1-3 and STRICTLY EXCLUDES Ch 2 S14-16 (Chebyshev's Inequality & Moment Generating Functions) and 100% of Ch 4 Bayesian Conjugate Priors.\nENFORCED CODE EXCLUSIONS: chapter 2: slides 14\u201316; chapter 4: entire file/chapter excluded\nALLOWED AIDS: 1-page official STAT 201 printed formula sheet | Basic non-programmable scientific calculator\nON FORMULA SHEET: Standard Error of the mean: SE = s / sqrt(n) | One-sample z-statistic: z = (x_bar - mu_0) / (sigma / sqrt(n)) | 95% z-confidence interval: x_bar +/- 1.96 * (sigma / sqrt(n)) | Bayes' Theorem algebraic form: P(A|B) = P(B|A)P(A) / [P(B|A)P(A) + P(B|~A)P(~A)]\nMUST MEMORIZE / KEY CONTRASTS: Base-rate neglect rule: low prior P(D) makes positive predictive value P(D|+) much lower than sensitivity P(+|D) | CLT skewness caveat: n >= 30 fails under heavy skew/outliers (Slide 11) | Frequentist CI rule: 95% describes the procedure across repeated samples, NOT a 95% probability that mu lies inside one computed interval (Slide 19) | p-value rule: P(data as or more extreme | H0 true), NEVER P(H0 is true | data) (Slide 22) | Type I (alpha, false positive) vs Type II (beta, false negative) & Power = 1 - beta directionality: raising alpha lowers beta; larger n lowers beta without raising alpha (Slide 27) | Negative-marking EV rule (+1 / -1/3 / 0 BLANK): 0 eliminated => E[guess] = 0 (skip BLANK); >=1 eliminated => E[guess] > 0 (guess)\nKNOWN LEARNER TRAPS: Inverse conditional fallacy (p-value vs P(H0 true); sensitivity vs PPV) | Negation stems (NOT / INCORRECT / EXCEPT) | Leaving 50/50 questions BLANK under +1 / -1/3 negative marking\nSTUDY PLAN: Noned left | Verified 0.0/100.0 pts | Today: follow recommended next action\nRECOMMENDED NEXT (verify_covered): [sc1-bayes] Ch 1 \u00b7 Conditional Probability & Bayes' Theorem (+14.1 expected exam pts / 15m, exam-day retention 22%) \u2014 Already covered \u00b7 lock in exam points\nACTIVE CLUSTER BLUEPRINT [sc1-bayes] Ch 1 \u00b7 Conditional Probability & Bayes' Theorem (weight=20.0 pts):\n  Core rule: Always condition on the base rate P(A) and compute the full marginal denominator P(B) = P(B|A)P(A) + P(B|~A)P(~A); never confuse P(D|+) with P(+|D).\n  Professor traps: Prosecutor's / inverse fallacy: equating P(+|D) with P(D|+). | Forgetting the false-positive term P(+|~D)P(~D) in the Bayes denominator.\n  Formula/sheet cue: ON SHEET: Bayes formula P(A|B). MEMORIZE: Prosecutor's fallacy (P(D|+) != P(+|D)) and natural-frequency 10,000-person tree.\n  Visual:\n10,000 people -> 100 sick (90+) | 9,900 healthy (495+) => P(sick|+) = 90/585 = 15.4%\nWEIGHTED CLUSTERS (pass cluster_key=... to load any cluster's full teaching kit):\n  - [sc1-bayes] Ch 1 \u00b7 Conditional Probability & Bayes' Theorem wt=20.0 [KIT] | exam=22% | topics=t1\n  - [sc4-htest] Ch 3 \u00b7 Hypothesis Testing, p-Values & Statistical Power wt=35.0 [KIT] | exam=18% | topics=t4\n  - [sc3-ci] Ch 2 \u00b7 Confidence Intervals & Precision wt=25.0 [KIT] | exam=18% | topics=t3\n  - [sc2-clt] Ch 2 \u00b7 Sampling Distributions & Central Limit Theorem wt=20.0 [KIT] | exam=18% | topics=t2\nUPLOADED MATERIALS (3 searchable \u2014 pass file_filter=... to search_course_materials): STAT 201 Chapter 1 - Probability and Bayes.pptx (5 chunks), STAT 201 Chapter 2 - Sampling and Confidence Intervals.pptx (10 chunks, excl 14\u201316), STAT 201 Chapter 3 - Hypothesis Testing and Power.pptx (8 chunks)\nSEALED HOLDOUT PAST EXAMS (withheld in code): STAT 201 Past Exam 2025 \u2014 graded.pdf\nALREADY COVERED (DO NOT RE-TEACH FROM SCRATCH): Base-rate neglect & PPV vs Sensitivity (Ch 1 S5-7) (kp_id=25, exam=22%); Independence vs Mutually Exclusive Events (Ch 1 S8-9) (kp_id=26, exam=22%); CLT target (sample mean vs population) & sqrt(n) scaling (Ch 2 S10-12) (kp_id=27, exam=18%); Standard Error vs Sample SD & heavy-skew n>=30 caveat (Ch 2 S11-13) (kp_id=28, exam=18%); Frequentist 95% CI interpretation fallacy (Ch 2 S18-19) (kp_id=29, exam=18%); CI width tradeoffs: confidence level vs sample size n (Ch 2 S20) (kp_id=30, exam=18%); p-value definition vs P(H0 true) fallacy (Ch 3 S21-24) (kp_id=31, exam=18%); Type I (alpha), Type II (beta) & Power = 1 - beta tradeoffs (Ch 3 S25-28) (kp_id=32, exam=18%)\nKNOWLEDGE POINTS:\n  - kp_id=25 [t1] Base-rate neglect & PPV vs Sensitivity (Ch 1 S5-7) [taught_unverified] now=40% exam=22%\n  - kp_id=26 [t1] Independence vs Mutually Exclusive Events (Ch 1 S8-9) [taught_unverified] now=40% exam=22%\n  - kp_id=27 [t2] CLT target (sample mean vs population) & sqrt(n) scaling (Ch 2 S10-12) [taught_unverified] now=33% exam=18%\n  - kp_id=28 [t2] Standard Error vs Sample SD & heavy-skew n>=30 caveat (Ch 2 S11-13) [taught_unverified] now=33% exam=18%\n  - kp_id=29 [t3] Frequentist 95% CI interpretation fallacy (Ch 2 S18-19) [taught_unverified] now=33% exam=18%\n  - kp_id=30 [t3] CI width tradeoffs: confidence level vs sample size n (Ch 2 S20) [taught_unverified] now=33% exam=18%\n  - kp_id=31 [t4] p-value definition vs P(H0 true) fallacy (Ch 3 S21-24) [taught_unverified] now=33% exam=18%\n  - kp_id=32 [t4] Type I (alpha), Type II (beta) & Power = 1 - beta tradeoffs (Ch 3 S25-28) [taught_unverified] now=33% exam=18%"
+            }
+          ],
+          "structuredContent": {
+            "course_id": 4,
+            "title": "STAT 201 \u2014 Applied Statistics & Experimental Design",
+            "course_code": "STAT 201",
+            "exam_key": "stat201-midterm",
+            "exam_title": "STAT 201 Midterm Practice",
+            "exam_date": "2027-01-01",
+            "predicted_exam_score_pct": 18.4,
+            "counts": {
+              "total_kps": 8,
+              "verified_kps": 0,
+              "taught_unverified_kps": 8,
+              "weak_or_decaying_kps": 0
+            },
+            "can_declare_done": false,
+            "scope_notes": [
+              "STAT 201 Midterm Exam (Prof. Helena Lindqvist; 90 min, 40 MCQs, +1 correct / -1/3 wrong / 0 BLANK negative marking; closed book with printed 1-page formula sheet; no programmable calculators). Strictly covers Chapters 1-3 and STRICTLY EXCLUDES Ch 2 S14-16 (Chebyshev's Inequality & Moment Generating Functions) and 100% of Ch 4 Bayesian Conjugate Priors."
+            ],
+            "exam_blueprint": {
+              "title": "STAT 201 Midterm \u00b7 Guided Tutor",
+              "course_label": "STAT 201 \u00b7 Applied Statistics & Experimental Design",
+              "scope": "STAT 201 Midterm Exam (Prof. Helena Lindqvist; 90 min, 40 MCQs, +1 correct / -1/3 wrong / 0 BLANK negative marking; closed book with printed 1-page formula sheet; no programmable calculators). Strictly covers Chapters 1-3 and STRICTLY EXCLUDES Ch 2 S14-16 (Chebyshev's Inequality & Moment Generating Functions) and 100% of Ch 4 Bayesian Conjugate Priors.",
+              "duration_minutes": 90,
+              "possible_points": 100.0,
+              "target_score_pct": 85.0,
+              "negative_marking": true,
+              "open_book": false,
+              "reference_sheet_audit": {
+                "allowed_aids": [
+                  "1-page official STAT 201 printed formula sheet",
+                  "Basic non-programmable scientific calculator"
+                ],
+                "printed_on_sheet": [
+                  "Standard Error of the mean: SE = s / sqrt(n)",
+                  "One-sample z-statistic: z = (x_bar - mu_0) / (sigma / sqrt(n))",
+                  "95% z-confidence interval: x_bar +/- 1.96 * (sigma / sqrt(n))",
+                  "Bayes' Theorem algebraic form: P(A|B) = P(B|A)P(A) / [P(B|A)P(A) + P(B|~A)P(~A)]",
+                  "Bonferroni adjusted alpha: alpha_adj = alpha / m"
+                ],
+                "must_memorize": [
+                  "Base-rate neglect rule: low prior P(D) makes positive predictive value P(D|+) much lower than sensitivity P(+|D)",
+                  "CLT skewness caveat: n >= 30 fails under heavy skew/outliers (Slide 11)",
+                  "Frequentist CI rule: 95% describes the procedure across repeated samples, NOT a 95% probability that mu lies inside one computed interval (Slide 19)",
+                  "p-value rule: P(data as or more extreme | H0 true), NEVER P(H0 is true | data) (Slide 22)",
+                  "Type I (alpha, false positive) vs Type II (beta, false negative) & Power = 1 - beta directionality: raising alpha lowers beta; larger n lowers beta without raising alpha (Slide 27)",
+                  "Negative-marking EV rule (+1 / -1/3 / 0 BLANK): 0 eliminated => E[guess] = 0 (skip BLANK); >=1 eliminated => E[guess] > 0 (guess)"
+                ]
+              },
+              "paper_work_template": [],
+              "learner_known_traps": [
+                "Inverse conditional fallacy (p-value vs P(H0 true); sensitivity vs PPV)",
+                "Negation stems (NOT / INCORRECT / EXCEPT)",
+                "Leaving 50/50 questions BLANK under +1 / -1/3 negative marking"
+              ],
+              "excluded_scope_enforced": [
+                "chapter 2: slides 14\u201316",
+                "chapter 4: entire file/chapter excluded"
+              ]
+            },
+            "study_plan_live": {
+              "days_remaining": null,
+              "verified_points": 0.0,
+              "total_points": 100.0,
+              "remaining_points": 100.0,
+              "recommended_daily_minutes": 0,
+              "today_focus": ""
+            },
+            "active_cluster_blueprint": {
+              "key": "sc1-bayes",
+              "name": "Ch 1 \u00b7 Conditional Probability & Bayes' Theorem",
+              "weight_points": 20.0,
+              "priority": "",
+              "topic_keys": [
+                "t1"
+              ],
+              "core_rule": "Always condition on the base rate P(A) and compute the full marginal denominator P(B) = P(B|A)P(A) + P(B|~A)P(~A); never confuse P(D|+) with P(+|D).",
+              "paper_method": "",
+              "traps": [
+                "Prosecutor's / inverse fallacy: equating P(+|D) with P(D|+).",
+                "Forgetting the false-positive term P(+|~D)P(~D) in the Bayes denominator."
+              ],
+              "verified_teaching_kit": {
+                "sheet_cue": "ON SHEET: Bayes formula P(A|B). MEMORIZE: Prosecutor's fallacy (P(D|+) != P(+|D)) and natural-frequency 10,000-person tree.",
+                "ascii_visual": "10,000 people -> 100 sick (90+) | 9,900 healthy (495+) => P(sick|+) = 90/585 = 15.4%"
+              }
+            },
+            "materials_index": [
+              {
+                "name": "STAT 201 Chapter 1 - Probability and Bayes.pptx",
+                "role": "supporting",
+                "chunks": 5
+              },
+              {
+                "name": "STAT 201 Chapter 2 - Sampling and Confidence Intervals.pptx",
+                "role": "supporting",
+                "chunks": 10,
+                "excluded_slides": "14\u201316"
+              },
+              {
+                "name": "STAT 201 Chapter 3 - Hypothesis Testing and Power.pptx",
+                "role": "supporting",
+                "chunks": 8
+              }
+            ],
+            "sealed_holdouts": [
+              "STAT 201 Past Exam 2025 \u2014 graded.pdf"
+            ],
+            "recommended_next_action": {
+              "action_type": "verify_covered",
+              "cluster_key": "sc1-bayes",
+              "cluster_name": "Ch 1 \u00b7 Conditional Probability & Bayes' Theorem",
+              "expected_gain_pts": 14.1,
+              "est_minutes": 15,
+              "p_exam_day_pct": 22,
+              "taught_unverified_kps": 2,
+              "reason": "Already covered \u00b7 lock in exam points"
+            },
+            "already_covered_unverified": [
+              {
+                "kp_id": 25,
+                "kp_name": "Base-rate neglect & PPV vs Sensitivity (Ch 1 S5-7)",
+                "topic_name": "Ch 1 \u00b7 Conditional Probability & Bayes' Theorem",
+                "exposure_count": 1,
+                "p_exam_day_pct": 22
+              },
+              {
+                "kp_id": 26,
+                "kp_name": "Independence vs Mutually Exclusive Events (Ch 1 S8-9)",
+                "topic_name": "Ch 1 \u00b7 Conditional Probability & Bayes' Theorem",
+                "exposure_count": 1,
+                "p_exam_day_pct": 22
+              },
+              {
+                "kp_id": 27,
+                "kp_name": "CLT target (sample mean vs population) & sqrt(n) scaling (Ch 2 S10-12)",
+                "topic_name": "Ch 2 \u00b7 Sampling Distributions & Central Limit Theorem",
+                "exposure_count": 1,
+                "p_exam_day_pct": 18
+              },
+              {
+                "kp_id": 28,
+                "kp_name": "Standard Error vs Sample SD & heavy-skew n>=30 caveat (Ch 2 S11-13)",
+                "topic_name": "Ch 2 \u00b7 Sampling Distributions & Central Limit Theorem",
+                "exposure_count": 1,
+                "p_exam_day_pct": 18
+              },
+              {
+                "kp_id": 29,
+                "kp_name": "Frequentist 95% CI interpretation fallacy (Ch 2 S18-19)",
+                "topic_name": "Ch 2 \u00b7 Confidence Intervals & Precision",
+                "exposure_count": 1,
+                "p_exam_day_pct": 18
+              },
+              {
+                "kp_id": 30,
+                "kp_name": "CI width tradeoffs: confidence level vs sample size n (Ch 2 S20)",
+                "topic_name": "Ch 2 \u00b7 Confidence Intervals & Precision",
+                "exposure_count": 1,
+                "p_exam_day_pct": 18
+              },
+              {
+                "kp_id": 31,
+                "kp_name": "p-value definition vs P(H0 true) fallacy (Ch 3 S21-24)",
+                "topic_name": "Ch 3 \u00b7 Hypothesis Testing, p-Values & Statistical Power",
+                "exposure_count": 1,
+                "p_exam_day_pct": 18
+              },
+              {
+                "kp_id": 32,
+                "kp_name": "Type I (alpha), Type II (beta) & Power = 1 - beta tradeoffs (Ch 3 S25-28)",
+                "topic_name": "Ch 3 \u00b7 Hypothesis Testing, p-Values & Statistical Power",
+                "exposure_count": 1,
+                "p_exam_day_pct": 18
+              }
+            ],
+            "weak_and_decaying": [],
+            "ranked_clusters": [
+              {
+                "key": "sc1-bayes",
+                "name": "Ch 1 \u00b7 Conditional Probability & Bayes' Theorem",
+                "weight_points": 20.0,
+                "topic_keys": [
+                  "t1"
+                ],
+                "coverage_state": "taught_unverified",
+                "p_now_pct": 36,
+                "p_exam_day_pct": 22,
+                "prereqs_ready": true,
+                "prereq_blocker": null,
+                "action_type": "verify_covered",
+                "expected_gain_pts": 14.1,
+                "est_minutes": 15,
+                "why": "Already covered \u00b7 lock in exam points",
+                "core_rule": "Always condition on the base rate P(A) and compute the full marginal denominator P(B) = P(B|A)P(A) + P(B|~A)P(~A); never confuse P(D|+) with P(+|D).",
+                "traps": [
+                  "Prosecutor's / inverse fallacy: equating P(+|D) with P(D|+).",
+                  "Forgetting the false-positive term P(+|~D)P(~D) in the Bayes denominator."
+                ],
+                "has_teaching_kit": true
+              },
+              {
+                "key": "sc4-htest",
+                "name": "Ch 3 \u00b7 Hypothesis Testing, p-Values & Statistical Power",
+                "weight_points": 35.0,
+                "topic_keys": [
+                  "t4"
+                ],
+                "coverage_state": "taught_unverified",
+                "p_now_pct": 30,
+                "p_exam_day_pct": 18,
+                "prereqs_ready": false,
+                "prereq_blocker": "Ch 2 \u00b7 Confidence Intervals & Precision",
+                "action_type": "verify_covered",
+                "expected_gain_pts": 26.1,
+                "est_minutes": 15,
+                "why": "Already covered \u00b7 lock in exam points",
+                "core_rule": "p-value = P(test stat as or more extreme | H0 true), NEVER P(H0 true); Power = 1 - beta rises with larger n, larger effect size, or higher alpha.",
+                "traps": [
+                  "Reading p = 0.03 as '3% probability that H0 is true' or '97% chance H1 is true'.",
+                  "Saying 'we accept H0' or 'H0 is proved true' when p > alpha.",
+                  "Thinking increasing alpha increases beta (they move in opposite directions!)."
+                ],
+                "has_teaching_kit": true
+              },
+              {
+                "key": "sc3-ci",
+                "name": "Ch 2 \u00b7 Confidence Intervals & Precision",
+                "weight_points": 25.0,
+                "topic_keys": [
+                  "t3"
+                ],
+                "coverage_state": "taught_unverified",
+                "p_now_pct": 30,
+                "p_exam_day_pct": 18,
+                "prereqs_ready": false,
+                "prereq_blocker": "Ch 2 \u00b7 Sampling Distributions & Central Limit Theorem",
+                "action_type": "verify_covered",
+                "expected_gain_pts": 18.6,
+                "est_minutes": 15,
+                "why": "Already covered \u00b7 lock in exam points",
+                "core_rule": "A 95% CI means 95% of intervals built by this procedure across repeated samples capture fixed mu; higher confidence widens the interval unless n rises.",
+                "traps": [
+                  "Claiming 'there is a 95% probability mu is inside [48.2, 51.8]'.",
+                  "Claiming 95% of individual observations fall inside the confidence interval."
+                ],
+                "has_teaching_kit": true
+              },
+              {
+                "key": "sc2-clt",
+                "name": "Ch 2 \u00b7 Sampling Distributions & Central Limit Theorem",
+                "weight_points": 20.0,
+                "topic_keys": [
+                  "t2"
+                ],
+                "coverage_state": "taught_unverified",
+                "p_now_pct": 30,
+                "p_exam_day_pct": 18,
+                "prereqs_ready": false,
+                "prereq_blocker": "Ch 1 \u00b7 Conditional Probability & Bayes' Theorem",
+                "action_type": "verify_covered",
+                "expected_gain_pts": 14.9,
+                "est_minutes": 15,
+                "why": "Already covered \u00b7 lock in exam points",
+                "core_rule": "CLT makes the sampling distribution of X_bar (not the population!) approximately Normal with SE = sigma/sqrt(n); halving SE requires 4x sample size.",
+                "traps": [
+                  "Thinking CLT makes the raw population distribution normal as n grows.",
+                  "Thinking doubling n halves the standard error (it divides SE by sqrt(2), not 2).",
+                  "Studying excluded Ch 2 Slides 14-16 (Chebyshev's Inequality & Moment Generating Functions)."
+                ],
+                "has_teaching_kit": true
+              }
+            ],
+            "topic_key_filter": "",
+            "cluster_key_filter": "",
+            "total_kps": 8,
+            "kp_offset": 0,
+            "kp_limit": 60,
+            "has_more_kps": false,
+            "next_kp_offset": null,
+            "kps": [
+              {
+                "kp_id": 25,
+                "topic_id": 13,
+                "topic_key": "t1",
+                "topic_name": "Ch 1 \u00b7 Conditional Probability & Bayes' Theorem",
+                "kp_name": "Base-rate neglect & PPV vs Sensitivity (Ch 1 S5-7)",
+                "scope": "",
+                "coverage_state": "taught_unverified",
+                "p_now_pct": 40,
+                "p_exam_day_pct": 22,
+                "decay_risk_pct": 18,
+                "needs_repair": false,
+                "decay_review_due": false,
+                "exposure_count": 1,
+                "error_note": ""
+              },
+              {
+                "kp_id": 26,
+                "topic_id": 13,
+                "topic_key": "t1",
+                "topic_name": "Ch 1 \u00b7 Conditional Probability & Bayes' Theorem",
+                "kp_name": "Independence vs Mutually Exclusive Events (Ch 1 S8-9)",
+                "scope": "",
+                "coverage_state": "taught_unverified",
+                "p_now_pct": 40,
+                "p_exam_day_pct": 22,
+                "decay_risk_pct": 18,
+                "needs_repair": false,
+                "decay_review_due": false,
+                "exposure_count": 1,
+                "error_note": ""
+              },
+              {
+                "kp_id": 27,
+                "topic_id": 14,
+                "topic_key": "t2",
+                "topic_name": "Ch 2 \u00b7 Sampling Distributions & Central Limit Theorem",
+                "kp_name": "CLT target (sample mean vs population) & sqrt(n) scaling (Ch 2 S10-12)",
+                "scope": "",
+                "coverage_state": "taught_unverified",
+                "p_now_pct": 33,
+                "p_exam_day_pct": 18,
+                "decay_risk_pct": 15,
+                "needs_repair": false,
+                "decay_review_due": false,
+                "exposure_count": 1,
+                "error_note": ""
+              },
+              {
+                "kp_id": 28,
+                "topic_id": 14,
+                "topic_key": "t2",
+                "topic_name": "Ch 2 \u00b7 Sampling Distributions & Central Limit Theorem",
+                "kp_name": "Standard Error vs Sample SD & heavy-skew n>=30 caveat (Ch 2 S11-13)",
+                "scope": "",
+                "coverage_state": "taught_unverified",
+                "p_now_pct": 33,
+                "p_exam_day_pct": 18,
+                "decay_risk_pct": 15,
+                "needs_repair": false,
+                "decay_review_due": false,
+                "exposure_count": 1,
+                "error_note": ""
+              },
+              {
+                "kp_id": 29,
+                "topic_id": 15,
+                "topic_key": "t3",
+                "topic_name": "Ch 2 \u00b7 Confidence Intervals & Precision",
+                "kp_name": "Frequentist 95% CI interpretation fallacy (Ch 2 S18-19)",
+                "scope": "",
+                "coverage_state": "taught_unverified",
+                "p_now_pct": 33,
+                "p_exam_day_pct": 18,
+                "decay_risk_pct": 15,
+                "needs_repair": false,
+                "decay_review_due": false,
+                "exposure_count": 1,
+                "error_note": ""
+              },
+              {
+                "kp_id": 30,
+                "topic_id": 15,
+                "topic_key": "t3",
+                "topic_name": "Ch 2 \u00b7 Confidence Intervals & Precision",
+                "kp_name": "CI width tradeoffs: confidence level vs sample size n (Ch 2 S20)",
+                "scope": "",
+                "coverage_state": "taught_unverified",
+                "p_now_pct": 33,
+                "p_exam_day_pct": 18,
+                "decay_risk_pct": 15,
+                "needs_repair": false,
+                "decay_review_due": false,
+                "exposure_count": 1,
+                "error_note": ""
+              },
+              {
+                "kp_id": 31,
+                "topic_id": 16,
+                "topic_key": "t4",
+                "topic_name": "Ch 3 \u00b7 Hypothesis Testing, p-Values & Statistical Power",
+                "kp_name": "p-value definition vs P(H0 true) fallacy (Ch 3 S21-24)",
+                "scope": "",
+                "coverage_state": "taught_unverified",
+                "p_now_pct": 33,
+                "p_exam_day_pct": 18,
+                "decay_risk_pct": 15,
+                "needs_repair": false,
+                "decay_review_due": false,
+                "exposure_count": 1,
+                "error_note": ""
+              },
+              {
+                "kp_id": 32,
+                "topic_id": 16,
+                "topic_key": "t4",
+                "topic_name": "Ch 3 \u00b7 Hypothesis Testing, p-Values & Statistical Power",
+                "kp_name": "Type I (alpha), Type II (beta) & Power = 1 - beta tradeoffs (Ch 3 S25-28)",
+                "scope": "",
+                "coverage_state": "taught_unverified",
+                "p_now_pct": 33,
+                "p_exam_day_pct": 18,
+                "decay_risk_pct": 15,
+                "needs_repair": false,
+                "decay_review_due": false,
+                "exposure_count": 1,
+                "error_note": ""
+              }
+            ],
+            "recurring_traps": []
+          },
+          "isError": false
+        },
+        "error": null
+      },
+      {
+        "method": "tools/call",
+        "params": {
+          "name": "search_course_materials",
+          "arguments": {
+            "course_id": 4,
+            "file_filter": "Chapter 1",
+            "limit": 15
+          },
+          "_meta": {
+            "claudecode/toolUseId": "toolu_014XoS4wjArHdgN9XB3ekaT1",
+            "progressToken": 5
+          }
+        },
+        "status": "200 OK",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Course materials (1 matched files: STAT 201 Chapter 1 - Probability and Bayes.pptx).\nSealed holdouts withheld: STAT 201 Past Exam 2025 \u2014 graded.pdf\n\n[STAT 201 Chapter 1 - Probability and Bayes.pptx #5]\n[Slide 5]\nSlide 5: Conditional Probability & Prosecutor's Fallacy. P(A|B) != P(B|A). Prof. Lindqvist's Clinic Case: A rare biomarker occurs in 1% of patients (base rate P(D)=0.01). The screening assay has 90% sensitivity P(+|D)=0.90 and 5% false-positive rate P(+|~D)=0.05.\n\n[Slide 6]\nSlide 6: Bayes' Theorem (printed on formula sheet): P(D|+) = P(+|D)P(D) / [P(+|D)P(D) + P(+|~D)P(~D)]. Plug in Clinic Case: 0.90*0.01 / (0.90*0.01 + 0.05*0.99) = 0.009 / 0.0585 = 15.38%. Even with a 90% sensitive test, over 84% of positives are false alarms when the base rate is 1%.\n\n[Slide 7]\nSlide 7: Natural-Frequency Shortcut (memorize for no-calculator speed): Out of 10,000 patients, 100 have the biomarker (90 test +) and 9,900 do not (495 test +). Total positives = 585; PPV = 90/585 = 15.4%.\n\n[Slide 8]\nSlide 8: Independence vs Mutual Exclusivity. Two non-zero-probability events A and B that are mutually exclusive (P(A and B)=0) CANNOT be independent, because P(A)*P(B) > 0 != 0. Knowing A occurred guarantees B did not.\n\n[Slide 9]\nSlide 9: Exam Trap Warning \u2014 Disjoint means maximally DEPENDENT (not independent). Independent requires P(A|B) = P(A), i.e., knowing B gives zero information about A."
+            }
+          ],
+          "structuredContent": {
+            "course_id": 4,
+            "files": [
+              {
+                "name": "STAT 201 Chapter 1 - Probability and Bayes.pptx",
+                "role": "supporting"
+              },
+              {
+                "name": "STAT 201 Chapter 2 - Sampling and Confidence Intervals.pptx",
+                "role": "supporting"
+              },
+              {
+                "name": "STAT 201 Chapter 3 - Hypothesis Testing and Power.pptx",
+                "role": "supporting"
+              }
+            ],
+            "matched_files": [
+              "STAT 201 Chapter 1 - Probability and Bayes.pptx"
+            ],
+            "sealed_holdouts_withheld": [
+              "STAT 201 Past Exam 2025 \u2014 graded.pdf"
+            ],
+            "excluded_files_skipped": [
+              "STAT 201 Chapter 4 - Bayesian Conjugate Priors.pptx"
+            ],
+            "excluded_slides_stripped": {},
+            "scope_notes": [
+              "STAT 201 Midterm Exam (Prof. Helena Lindqvist; 90 min, 40 MCQs, +1 correct / -1/3 wrong / 0 BLANK negative marking; closed book with printed 1-page formula sheet; no programmable calculators). Strictly covers Chapters 1-3 and STRICTLY EXCLUDES Ch 2 S14-16 (Chebyshev's Inequality & Moment Generating Functions) and 100% of Ch 4 Bayesian Conjugate Priors."
+            ],
+            "excerpts": [
+              {
+                "file": "STAT 201 Chapter 1 - Probability and Bayes.pptx",
+                "role": "supporting",
+                "chunk_index": 5,
+                "text": "[Slide 5]\nSlide 5: Conditional Probability & Prosecutor's Fallacy. P(A|B) != P(B|A). Prof. Lindqvist's Clinic Case: A rare biomarker occurs in 1% of patients (base rate P(D)=0.01). The screening assay has 90% sensitivity P(+|D)=0.90 and 5% false-positive rate P(+|~D)=0.05.\n\n[Slide 6]\nSlide 6: Bayes' Theorem (printed on formula sheet): P(D|+) = P(+|D)P(D) / [P(+|D)P(D) + P(+|~D)P(~D)]. Plug in Clinic Case: 0.90*0.01 / (0.90*0.01 + 0.05*0.99) = 0.009 / 0.0585 = 15.38%. Even with a 90% sensitive test, over 84% of positives are false alarms when the base rate is 1%.\n\n[Slide 7]\nSlide 7: Natural-Frequency Shortcut (memorize for no-calculator speed): Out of 10,000 patients, 100 have the biomarker (90 test +) and 9,900 do not (495 test +). Total positives = 585; PPV = 90/585 = 15.4%.\n\n[Slide 8]\nSlide 8: Independence vs Mutual Exclusivity. Two non-zero-probability events A and B that are mutually exclusive (P(A and B)=0) CANNOT be independent, because P(A)*P(B) > 0 != 0. Knowing A occurred guarantees B did not.\n\n[Slide 9]\nSlide 9: Exam Trap Warning \u2014 Disjoint means maximally DEPENDENT (not independent). Independent requires P(A|B) = P(A), i.e., knowing B gives zero information about A."
+              }
+            ]
+          },
+          "isError": false
+        },
+        "error": null
+      },
+      {
+        "method": "tools/call",
+        "params": {
+          "name": "search_course_materials",
+          "arguments": {
+            "course_id": 4,
+            "file_filter": "Chapter 3",
+            "limit": 15
+          },
+          "_meta": {
+            "claudecode/toolUseId": "toolu_01GepKqDN281BJp6Ah8FiT2V",
+            "progressToken": 6
+          }
+        },
+        "status": "200 OK",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Course materials (1 matched files: STAT 201 Chapter 3 - Hypothesis Testing and Power.pptx).\nSealed holdouts withheld: STAT 201 Past Exam 2025 \u2014 graded.pdf\n\n[STAT 201 Chapter 3 - Hypothesis Testing and Power.pptx #21]\n[Slide 21]\nSlide 21: Hypothesis Testing Setup & z-statistic (printed on formula sheet): z = (x_bar - mu_0) / (sigma / sqrt(n)). We assume H0 is true and compute how surprising the observed test statistic would be under H0.\n\n[Slide 22]\nSlide 22: Exact Definition of the p-value (MUST MEMORIZE). p-value = P(observing a test statistic at least as extreme as ours | H0 is true). NEVER say 'p = 0.03 means there is a 3% chance H0 is true' or '97% chance the alternative hypothesis is true' \u2014 that reverses the conditional probability (same inverse fallacy as Bayes!).\n\n[Slide 23]\nSlide 23: Failing to Reject H0 vs Accepting H0. When p > alpha, we 'fail to reject H0' \u2014 we NEVER prove or accept H0 as true. Absence of evidence is not evidence of absence (the test may simply lack statistical power).\n\n[Slide 24]\nSlide 24: Statistical Significance vs Practical Significance. With huge n (e.g. n = 500,000), a tiny meaningless effect (0.01% click lift) can yield p < 0.0001. Always inspect the confidence interval / effect size alongside the p-value.\n\n[Slide 25]\nSlide 25: Error Matrix (MUST MEMORIZE). Type I Error (alpha): Rejecting H0 when H0 is actually true (false positive / convicting an innocent defendant). Type II Error (beta): Failing to reject H0 when H0 is actually false (false negative / acquitting a guilty defendant).\n\n[Slide 26]\nSlide 26: Statistical Power = 1 - beta = P(Reject H0 | H0 is false). Power is the probability of correctly detecting a real effect when it exists.\n\n[STAT 201 Chapter 3 - Hypothesis Testing and Power.pptx #27]\n[Slide 27]\nSlide 27: Power Tradeoffs (Prof. Lindqvist's favorite exam trap). Holding n fixed, tightening alpha (0.05 -> 0.01) DECREASES Type I error risk but INCREASES beta and DECREASES power! The ONLY way to lower both alpha and beta simultaneously is to increase sample size n (or reduce noise sigma). Larger true effect size also increases power.\n\n[Slide 28]\nSlide 28: Multiple Comparisons & Bonferroni Correction (alpha_adj = alpha / m printed on formula sheet). Testing m independent true-null hypotheses at alpha = 0.05 makes family-wise false-positive rate 1 - (1 - 0.05)^m."
+            }
+          ],
+          "structuredContent": {
+            "course_id": 4,
+            "files": [
+              {
+                "name": "STAT 201 Chapter 1 - Probability and Bayes.pptx",
+                "role": "supporting"
+              },
+              {
+                "name": "STAT 201 Chapter 2 - Sampling and Confidence Intervals.pptx",
+                "role": "supporting"
+              },
+              {
+                "name": "STAT 201 Chapter 3 - Hypothesis Testing and Power.pptx",
+                "role": "supporting"
+              }
+            ],
+            "matched_files": [
+              "STAT 201 Chapter 3 - Hypothesis Testing and Power.pptx"
+            ],
+            "sealed_holdouts_withheld": [
+              "STAT 201 Past Exam 2025 \u2014 graded.pdf"
+            ],
+            "excluded_files_skipped": [
+              "STAT 201 Chapter 4 - Bayesian Conjugate Priors.pptx"
+            ],
+            "excluded_slides_stripped": {},
+            "scope_notes": [
+              "STAT 201 Midterm Exam (Prof. Helena Lindqvist; 90 min, 40 MCQs, +1 correct / -1/3 wrong / 0 BLANK negative marking; closed book with printed 1-page formula sheet; no programmable calculators). Strictly covers Chapters 1-3 and STRICTLY EXCLUDES Ch 2 S14-16 (Chebyshev's Inequality & Moment Generating Functions) and 100% of Ch 4 Bayesian Conjugate Priors."
+            ],
+            "excerpts": [
+              {
+                "file": "STAT 201 Chapter 3 - Hypothesis Testing and Power.pptx",
+                "role": "supporting",
+                "chunk_index": 21,
+                "text": "[Slide 21]\nSlide 21: Hypothesis Testing Setup & z-statistic (printed on formula sheet): z = (x_bar - mu_0) / (sigma / sqrt(n)). We assume H0 is true and compute how surprising the observed test statistic would be under H0.\n\n[Slide 22]\nSlide 22: Exact Definition of the p-value (MUST MEMORIZE). p-value = P(observing a test statistic at least as extreme as ours | H0 is true). NEVER say 'p = 0.03 means there is a 3% chance H0 is true' or '97% chance the alternative hypothesis is true' \u2014 that reverses the conditional probability (same inverse fallacy as Bayes!).\n\n[Slide 23]\nSlide 23: Failing to Reject H0 vs Accepting H0. When p > alpha, we 'fail to reject H0' \u2014 we NEVER prove or accept H0 as true. Absence of evidence is not evidence of absence (the test may simply lack statistical power).\n\n[Slide 24]\nSlide 24: Statistical Significance vs Practical Significance. With huge n (e.g. n = 500,000), a tiny meaningless effect (0.01% click lift) can yield p < 0.0001. Always inspect the confidence interval / effect size alongside the p-value.\n\n[Slide 25]\nSlide 25: Error Matrix (MUST MEMORIZE). Type I Error (alpha): Rejecting H0 when H0 is actually true (false positive / convicting an innocent defendant). Type II Error (beta): Failing to reject H0 when H0 is actually false (false negative / acquitting a guilty defendant).\n\n[Slide 26]\nSlide 26: Statistical Power = 1 - beta = P(Reject H0 | H0 is false). Power is the probability of correctly detecting a real effect when it exists."
+              },
+              {
+                "file": "STAT 201 Chapter 3 - Hypothesis Testing and Power.pptx",
+                "role": "supporting",
+                "chunk_index": 27,
+                "text": "[Slide 27]\nSlide 27: Power Tradeoffs (Prof. Lindqvist's favorite exam trap). Holding n fixed, tightening alpha (0.05 -> 0.01) DECREASES Type I error risk but INCREASES beta and DECREASES power! The ONLY way to lower both alpha and beta simultaneously is to increase sample size n (or reduce noise sigma). Larger true effect size also increases power.\n\n[Slide 28]\nSlide 28: Multiple Comparisons & Bonferroni Correction (alpha_adj = alpha / m printed on formula sheet). Testing m independent true-null hypotheses at alpha = 0.05 makes family-wise false-positive rate 1 - (1 - 0.05)^m."
+              }
+            ]
+          },
+          "isError": false
+        },
+        "error": null
+      },
+      {
+        "method": "tools/call",
+        "params": {
+          "name": "prepare_exam_mcq",
+          "arguments": {
+            "course_id": 4,
+            "kp_id": 31,
+            "mode": "review",
+            "stem": "An agronomist tests whether a new irrigation schedule changes mean tomato yield (H0: no change in mean yield). A two-sided z-test on 64 plots gives p = 0.018, and she rejects H0 at alpha = 0.05. Which statement correctly interprets the p-value?",
+            "correct_option": "If H0 is true, data at least this extreme occur with probability 0.018.",
+            "distractors": [
+              "Given the observed data, H0 is true with probability 0.018 under this test.",
+              "Given the observed data, the alternative hypothesis is true with probability 0.982.",
+              "If H0 is rejected here, the decision is wrong with probability exactly 0.018."
+            ],
+            "explanation": "Slide 22: p-value = P(test statistic at least as extreme as ours | H0 is true). It conditions on H0. The other options give probabilities for hypotheses or for this decision being wrong, which reverses the conditional.",
+            "nudge_cue": "What sits behind the conditioning bar in a p-value: the data, or H0?",
+            "binary_rule": "Assumes H0 and describes data = p-value. Assumes data and describes H0 = fallacy.",
+            "binary_analogy": "If it is raining, wet streets are likely. That does not tell you how likely rain is when streets are wet.",
+            "trap_family": "concept_swap"
+          },
+          "_meta": {
+            "claudecode/toolUseId": "toolu_01558RknhkGdmX9J3eRESzzL",
+            "progressToken": 7
+          }
+        },
+        "status": "200 OK",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Prepared server-shuffled MCQ (question_id=8ec6be07-2aeb-470b-ba1a-791ffe6f08e8, kp_id=31, cold=True).\nPresent cleanly in native Claude prose and wait for the learner's answer:\n\nAn agronomist tests whether a new irrigation schedule changes mean tomato yield (H0: no change in mean yield). A two-sided z-test on 64 plots gives p = 0.018, and she rejects H0 at alpha = 0.05. Which statement correctly interprets the p-value?\nA. If H0 is true, data at least this extreme occur with probability 0.018.\nB. Given the observed data, H0 is true with probability 0.018 under this test.\nC. If H0 is rejected here, the decision is wrong with probability exactly 0.018.\nD. Given the observed data, the alternative hypothesis is true with probability 0.982."
+            }
+          ],
+          "structuredContent": {
+            "question_id": "8ec6be07-2aeb-470b-ba1a-791ffe6f08e8",
+            "course_id": 4,
+            "kp_id": 31,
+            "kp_name": "p-value definition vs P(H0 true) fallacy (Ch 3 S21-24)",
+            "is_cold": true,
+            "stem": "An agronomist tests whether a new irrigation schedule changes mean tomato yield (H0: no change in mean yield). A two-sided z-test on 64 plots gives p = 0.018, and she rejects H0 at alpha = 0.05. Which statement correctly interprets the p-value?",
+            "shuffled_options": [
+              {
+                "letter": "A",
+                "text": "If H0 is true, data at least this extreme occur with probability 0.018."
+              },
+              {
+                "letter": "B",
+                "text": "Given the observed data, H0 is true with probability 0.018 under this test."
+              },
+              {
+                "letter": "C",
+                "text": "If H0 is rejected here, the decision is wrong with probability exactly 0.018."
+              },
+              {
+                "letter": "D",
+                "text": "Given the observed data, the alternative hypothesis is true with probability 0.982."
+              }
+            ],
+            "length_warning": null
+          },
+          "isError": false
+        },
+        "error": null
+      },
+      {
+        "method": "tools/call",
+        "params": {
+          "name": "prepare_exam_mcq",
+          "arguments": {
+            "course_id": 4,
+            "kp_id": 25,
+            "mode": "review",
+            "stem": "An insurer finds that 4% of submitted claims are fraudulent. Its screening software flags 90% of fraudulent claims, but also flags 5% of legitimate claims. A randomly selected claim is flagged. What is the probability that it is actually fraudulent?",
+            "correct_option": "About 42.9%",
+            "distractors": [
+              "About 90.0%",
+              "About 94.7%",
+              "About 3.6%"
+            ],
+            "explanation": "Out of 10,000 claims, 400 are fraudulent (360 flagged) and 9,600 are legitimate (480 flagged). P(fraud | flag) = 360 / 840 = 42.9%. 90.0% is the sensitivity, 94.7% ignores the base rate, and 3.6% is the joint probability P(fraud and flag).",
+            "nudge_cue": "Picture 10,000 claims. How many flags come from legitimate claims?",
+            "binary_rule": "Among flagged claims = divide by all flags. Among fraudulent claims = sensitivity.",
+            "binary_analogy": "Most basketball pros are tall, but most tall people are not basketball pros.",
+            "trap_family": "intuition_vs_source"
+          },
+          "_meta": {
+            "claudecode/toolUseId": "toolu_01BiAyYte8dQhBEd9HAHhagq",
+            "progressToken": 8
+          }
+        },
+        "status": "200 OK",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Prepared server-shuffled MCQ (question_id=c2a91fd3-119d-47f0-9439-c6ca58e5d91e, kp_id=25, cold=True).\nPresent cleanly in native Claude prose and wait for the learner's answer:\n\nAn insurer finds that 4% of submitted claims are fraudulent. Its screening software flags 90% of fraudulent claims, but also flags 5% of legitimate claims. A randomly selected claim is flagged. What is the probability that it is actually fraudulent?\nA. About 3.6%\nB. About 90.0%\nC. About 94.7%\nD. About 42.9%"
+            }
+          ],
+          "structuredContent": {
+            "question_id": "c2a91fd3-119d-47f0-9439-c6ca58e5d91e",
+            "course_id": 4,
+            "kp_id": 25,
+            "kp_name": "Base-rate neglect & PPV vs Sensitivity (Ch 1 S5-7)",
+            "is_cold": true,
+            "stem": "An insurer finds that 4% of submitted claims are fraudulent. Its screening software flags 90% of fraudulent claims, but also flags 5% of legitimate claims. A randomly selected claim is flagged. What is the probability that it is actually fraudulent?",
+            "shuffled_options": [
+              {
+                "letter": "A",
+                "text": "About 3.6%"
+              },
+              {
+                "letter": "B",
+                "text": "About 90.0%"
+              },
+              {
+                "letter": "C",
+                "text": "About 94.7%"
+              },
+              {
+                "letter": "D",
+                "text": "About 42.9%"
+              }
+            ],
+            "length_warning": null
+          },
+          "isError": false
+        },
+        "error": null
+      },
+      {
+        "method": "initialize",
+        "params": {
+          "protocolVersion": "2025-11-25",
+          "capabilities": {
+            "roots": {
+              "listChanged": true
+            },
+            "elicitation": {
+              "form": {},
+              "url": {}
+            }
+          },
+          "clientInfo": {
+            "name": "claude-code",
+            "title": "Claude Code",
+            "version": "2.1.352",
+            "description": "Anthropic's agentic coding tool",
+            "websiteUrl": "https://claude.com/claude-code"
+          }
+        },
+        "status": "200 OK",
+        "result": {
+          "ok": true
+        },
+        "error": null
+      },
+      {
+        "method": "tools/list",
+        "params": null,
+        "status": "200 OK",
+        "result": {
+          "ok": true
+        },
+        "error": null
+      }
+    ]
+  },
+  "wall_seconds": 59.51
+}
