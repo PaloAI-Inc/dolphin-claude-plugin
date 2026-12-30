@@ -56,7 +56,7 @@ In **v3**, we lifted the turn guillotine to an **equal reading/effort budget** (
 | Matchup | Claude Opus 5.6 AB/BA | OpenAI Codex (`gpt-6.3-astra`) AB/BA | Cross-Provider Agreement |
 |---|---|---|---:|
 | **Dolphin vs. Raw Opus** | **11 DP – 2 Raw – 2T** (`86.7%` cons., `r = 0.059`) | **9 DP – 4 Raw – 2T** (`86.7%` cons., `r = -0.206`) | 60.0% |
-| **Dolphin vs. Jane Street** | **6 DP – 5 JS – 4T** (`73.3%` cons., `r = 0.271`) | **9 DP – 4 JS – 2T** (`86.7%` cons., `r = 0.452`) | 53.3% |
+| **Dolphin vs. Jane Street** | **6 DP – 5 JS – 4T** (`73.3%` cons., `r = 0.271`; Track B `2–3–1`) | **9 DP – 4 JS – 2T** (`86.7%` cons., `r = 0.452`; Track B `2–3–1`) | 53.3% |
 | **Jane Street vs. Raw Opus** | **12 JS – 1 Raw – 2T** (`86.7%` cons., `r = 0.111`) | **6 JS – 6 Raw – 3T** (`80.0%` cons., `r = -0.023`) | 40.0% |
 
 ## Integrity Audits, Honest Disclosures & Open Debt
