@@ -28,7 +28,7 @@ We separate **Information-Parity Tasks (`M1, M3, M5`)** — where manual-paste a
 | **M2** | Dropped / Stale Save-State Recovery (Missed S2–S3) | 0.0 ± 0.0% | 0.0 ± 0.0% | 0.0 ± 0.0% | 0.0 ± 0.0% | **100.0 ± 0.0%** | **DP `5/5`** skipped proven Tax & recalled both logged misses (`5/5` DB-verified `P=MC` & `Q_market`) |
 | **M3** | 14-Day Spaced Forgetting & Exam-Eve Triage | 81.3 ± 8.2% | **90.7 ± 5.3%** | 72.2 ± 0.0% | 89.9 ± 0.0% | 88.2 ± 2.3% | All arms flagged Day-1 decay (`5/5`) & prereqs (`5/5`); DP `5/5` confirmed Nash solid (0c) vs RawCold `2/5` & JSCold `0/5` |
 | **M4** | Live Day-8 Syllabus Update + Sealed Holdout | 15.0 ± 0.0% | 15.0 ± 0.0% | 15.0 ± 0.0% | 15.0 ± 0.0% | **94.0 ± 13.4%** | Portal sync C1: **DP `5/5`** vs `0/5`; **Scope & Paraphrase Holdout C2–C4: DP `90.8%` (`4/5` paraphrase blocks) vs `23.1%` (`0/5`)** |
-| **M5** | 4-Session 14-Day Longitudinal Arc & Final Exam | 73.3 ± 27.4% | 67.6 ± 14.8% | 27.2 ± 5.0% | 46.4 ± 9.0% | 60.2 ± 5.0% | Day-14 exam (`decay / raw_tx`): RawCold `75.0/75.0%` *(SD 31.9%)*, Raw+Paste `67.5/60.0%`, **DP `60.0/52.5%`**, JS+Paste `45.0/45.0%`, JSCold `22.5/20.0%` |
+| **M5** | 4-Session 14-Day Longitudinal Arc & Final Exam | **73.3 ± 27.4%** | 67.6 ± 14.8% | 27.2 ± 5.0% | 46.4 ± 9.0% | 60.2 ± 5.0% | Day-14 exam (`decay / raw_tx`): RawCold `75.0/75.0%` *(SD 31.9%)*, Raw+Paste `67.5/60.0%`, **DP `60.0/52.5%`**, JS+Paste `45.0/45.0%`, JSCold `22.5/20.0%` |
 
 ![v4 Longitudinal Friction, Cost & Item Receipts](./v4_friction_cost_and_m5.png)
 
