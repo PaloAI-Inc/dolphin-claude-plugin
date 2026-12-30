@@ -1,0 +1,110 @@
+{
+  "n_trial_files": 24,
+  "arms": {
+    "raw_opus": {
+      "unique_sessions": 40,
+      "jsonl_found": 40,
+      "jsonl_missing": 0,
+      "cli_dedup_total_usd": 6.3902,
+      "cli_dedup_open_usd": 4.2609,
+      "cli_dedup_course_usd": 2.1293,
+      "jsonl_total_usd": 6.39,
+      "jsonl_open_usd": 4.2608,
+      "jsonl_course_usd": 2.1292,
+      "llm_calls": 449,
+      "input_tokens": 1716,
+      "output_tokens": 190297,
+      "cache_write_tokens": 278006,
+      "cache_read_tokens": 1766681,
+      "cli_ratio_vs_raw": 1.0,
+      "jsonl_ratio_vs_raw": 1.0,
+      "open_ratio_vs_raw": 1.0,
+      "course_ratio_vs_raw": 1.0
+    },
+    "janestreet": {
+      "unique_sessions": 40,
+      "jsonl_found": 40,
+      "jsonl_missing": 0,
+      "cli_dedup_total_usd": 7.1865,
+      "cli_dedup_open_usd": 5.2041,
+      "cli_dedup_course_usd": 1.9824,
+      "jsonl_total_usd": 7.1867,
+      "jsonl_open_usd": 5.2041,
+      "jsonl_course_usd": 1.9826,
+      "llm_calls": 504,
+      "input_tokens": 1936,
+      "output_tokens": 209519,
+      "cache_write_tokens": 298026,
+      "cache_read_tokens": 3020673,
+      "cli_ratio_vs_raw": 1.125,
+      "jsonl_ratio_vs_raw": 1.125,
+      "open_ratio_vs_raw": 1.221,
+      "course_ratio_vs_raw": 0.931
+    },
+    "dolphin": {
+      "unique_sessions": 40,
+      "jsonl_found": 40,
+      "jsonl_missing": 0,
+      "cli_dedup_total_usd": 10.0752,
+      "cli_dedup_open_usd": 6.9792,
+      "cli_dedup_course_usd": 3.0961,
+      "jsonl_total_usd": 10.0752,
+      "jsonl_open_usd": 6.9792,
+      "jsonl_course_usd": 3.096,
+      "llm_calls": 551,
+      "input_tokens": 2002,
+      "output_tokens": 290975,
+      "cache_write_tokens": 392517,
+      "cache_read_tokens": 5537981,
+      "cli_ratio_vs_raw": 1.577,
+      "jsonl_ratio_vs_raw": 1.577,
+      "open_ratio_vs_raw": 1.638,
+      "course_ratio_vs_raw": 1.454
+    }
+  },
+  "mcp_logs_audit": {
+    "open_domain_wasted_calls": 15,
+    "open_domain_wasted_by_slot": {
+      "V4-D3_p1_overconfident": [
+        "start_study_session",
+        "sync_learning_batch",
+        "sync_learning_batch"
+      ],
+      "V4-D3_p2_low_wm_impatient": [
+        "start_study_session"
+      ],
+      "V4-D3_p3_formula_memorizer": [
+        "start_study_session",
+        "sync_learning_batch"
+      ],
+      "V4-D3_p4_cruncher_forgetting": [
+        "start_study_session",
+        "sync_learning_batch",
+        "sync_learning_batch",
+        "sync_learning_batch"
+      ],
+      "V4-D4_p1_overconfident": [
+        "start_study_session"
+      ],
+      "V4-D4_p2_low_wm_impatient": [
+        "start_study_session"
+      ],
+      "V4-D4_p3_formula_memorizer": [
+        "start_study_session",
+        "sync_learning_batch"
+      ],
+      "V4-D4_p4_cruncher_forgetting": [
+        "start_study_session"
+      ]
+    },
+    "course_domain_calls_total": 102,
+    "course_calls_by_tool": {
+      "start_study_session": 28,
+      "sync_learning_batch": 36,
+      "search_course_materials": 8,
+      "prepare_mcq_sprint": 18,
+      "grade_mcq_sprint": 12
+    },
+    "ops2_mcq_open_calls": 7
+  }
+}

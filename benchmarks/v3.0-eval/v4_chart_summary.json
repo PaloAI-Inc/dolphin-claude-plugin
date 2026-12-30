@@ -1,0 +1,96 @@
+{
+  "subtitle": "N=24 paired trials | DP-Raw -1.3 pts (CI [-15.44, 12.91], g=-0.07, p=1.0) | DP-JS +3.2 pts (g=0.22) | Judge vs Raw: C 100% / O 96% | vs JS: C 56% / O 55%",
+  "overall": {
+    "raw_opus": 63.2,
+    "janestreet": 58.8,
+    "dolphin": 62.0
+  },
+  "submetrics": [
+    {
+      "label": "Observed\nExam",
+      "raw": 63.2,
+      "js": 58.8,
+      "dolphin": 62.0
+    },
+    {
+      "label": "Open-Domain\n(Single)",
+      "raw": 75.7,
+      "js": 74.1,
+      "dolphin": 80.3
+    },
+    {
+      "label": "Far\nTransfer",
+      "raw": 70.8,
+      "js": 60.4,
+      "dolphin": 67.7
+    },
+    {
+      "label": "Day-7\nRetention",
+      "raw": 61.5,
+      "js": 62.5,
+      "dolphin": 62.5
+    },
+    {
+      "label": "Bug\nElimination",
+      "raw": 33.3,
+      "js": 31.2,
+      "dolphin": 35.4
+    }
+  ],
+  "domains": [
+    {
+      "name": "POSIX OS Concurrency",
+      "track": "open",
+      "raw": 77.8,
+      "js": 77.5,
+      "dolphin": 71.3
+    },
+    {
+      "name": "Information Theory",
+      "track": "open",
+      "raw": 73.5,
+      "js": 70.7,
+      "dolphin": 89.4
+    },
+    {
+      "name": "CPU Caches & VM (72h)",
+      "track": "open",
+      "raw": 73.7,
+      "js": 56.0,
+      "dolphin": 69.0
+    },
+    {
+      "name": "Enzyme Kinetics (72h)",
+      "track": "open",
+      "raw": 47.2,
+      "js": 58.7,
+      "dolphin": 62.2
+    },
+    {
+      "name": "EE 240 Circuits (3-Sess)",
+      "track": "exam",
+      "raw": 56.5,
+      "js": 37.8,
+      "dolphin": 40.9
+    },
+    {
+      "name": "CHEME 210 Thermo (Crunch)",
+      "track": "exam",
+      "raw": 50.6,
+      "js": 51.9,
+      "dolphin": 39.1
+    }
+  ],
+  "efficiency": {
+    "gain_per_dollar": {
+      "raw": 189.3,
+      "js": 153.4,
+      "dolphin": 117.1
+    },
+    "cost_ratio_vs_raw": {
+      "raw": 1.0,
+      "js": 1.13,
+      "dolphin": 1.58
+    }
+  }
+}

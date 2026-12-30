@@ -1,7 +1,7 @@
 {
   "name": "dolphin-exam-tutor",
-  "version": "2.5.0",
-  "description": "Study anything natively in Claude \u2014 concise elicit-first tutoring for open-domain topics plus your real Dolphin Knowledge Graph, slides, self-serve onboarding, forgetting decay, and learning-science arbiter.",
+  "version": "3.0.0",
+  "description": "Adaptive contrasting-case tutoring, persistent misconception tracking, time-budgeted forgetting-decay triage, code-filtered slides, and 4-axis diagnostic MCQ linting natively inside Claude.",
   "author": {
     "name": "Dolphin (PaloAI)",
     "email": "dev@paloai.co",

@@ -1,0 +1,34 @@
+{
+  "locked_at_utc": "2026-12-30T11:37:41.579382+00:00",
+  "v4_sealed_sha256": {
+    "audit_diff_v3.py": "a04d3eb73e913c200c51b80c1dd3d8911db7f2b1801c681a098b9d33a1f8fb77",
+    "bench_v4_mcp_server.py": "f0f51ce4394279ddbfa7d438c52d101dc1e7b1fc31b9e646ce21586574a9bf50",
+    "build_final_verdict.py": "d5a68e52d1a8974de36a83c1598765296f57dc46a8c999cc8a973e69a65ca46d",
+    "check_gates_v4.py": "5ade82b7cc4b725d6a2b1ca7794be001cd43707615ccd20699eea33d6c20ef21",
+    "eval_v4.py": "9735b476291256b9b43b34a1e2d6df4710612e9d9e481bea758ab6ff4ff8e448",
+    "fixtures/__init__.py": "ce69e3483ecfca35e5bebfb5f43afe9f202a714f6e2893c3e32155a397a504de",
+    "fixtures/d1_open_sys.py": "3ebfd0fc876d3751fbb09ef71a49891adb3f9db35ce05774c66368bdcd0754e1",
+    "fixtures/d2_open_math.py": "d7a6a914d33c2433a1b315198cbeddbc64bf8bc8428b3acf8be278fc640c7013",
+    "fixtures/d3_open_multi1.py": "31a1666d589bc0379ae14b8549445ad7c5eefa78e30f048c858f52127ee999cf",
+    "fixtures/d4_open_multi2.py": "93383d7675c23ca052a9c47d2081448aeb08aa0182af0f8e4a53b0968b7e5cd0",
+    "fixtures/d5_course1.py": "8312e9529f9fafac826439823a43f0a4e6bb2db395b7b7680b56a635baea2651",
+    "fixtures/d6_course2.py": "26a032c5eae7d0375367734d43da541a2dacbc2af1c3c24620f293d143085da3",
+    "fixtures/ops_suites.py": "19f49a2f1fbe26d4bf2e7ba16096c56e4d06c6b8323b3a4c7e3fcbcdf388ee03",
+    "fixtures/personas.py": "f70e886325ababe1b1973aeb632d952d0b821b669cbcb1e66e8d853775a23b54",
+    "lock_v4.py": "0c335b6ad05e4217e6fe9042d08a07c3e49b79376f3536a3da279f3c3dc09c3d",
+    "memory_engine_v4.py": "68475c3879f5055c2bc051110e6dbe901282bae284e53236b2eb57059e8db32c",
+    "render_v4_report.py": "728d47febcbed5b285dab3494aec2b3cfa9aa472a035cfcf8d279661849c11b3",
+    "run_v4.py": "43504509cf99478886e31b944920847aa5330c2d5c09c472b566990c3725fe0b",
+    "sanitize_v4.py": "5a670711435ef8b4e654b7acb62ece1ac1b7ee991d3cc6570ca746394feba4e0",
+    "verify_oracles.py": "760c8078c2c6882922472ce6b5373cd1d4a8e654ff31ea58885f6df8b274386a"
+  },
+  "v3_frozen_vault_sha256": {
+    "<prior_v3_root>/benchmark_v3/eval_v3.py": "f611971847b7f71deb2421d04509296af1a6671845a093d52b7f02337ee5e67a",
+    "<prior_v3_root>/benchmark_v3/run_v3.py": "d9f04d0b00b8b7a3b4bc55c71ac3d776b2a474b2d35ed959cc980846306ae0b6",
+    "<prior_v3_root>/benchmark_v3/sanitize_v3.py": "7d1ac7b8487ce7bcab65039bc3e16b546283e27b3ef1a426b65e8f70c1a1fa15",
+    "<prior_v3_root>/benchmark_v3/PREREGISTRATION.md": "03aa2beada2f0d023844ee09872575c0a930312daaf3cdee7de2180a00e32a50",
+    "<prior_v3_root>/benchmark_v2/forgetting_models.py": "894175f6743205c932eea8045c32739ec925145f4e8728c980345facc528c95e",
+    "<prior_v3_root>/benchmark_v2/fixtures/open_domain.py": "b24b82d6213ec1411ff1dabb2a5f2bb54d598bdca929cfe739214b6d65a874bf",
+    "<prior_v3_root>/benchmark_v2/fixtures/econ202.py": "4990a1b78d7e3786e90ecc3f0b93214ae4a6d7ab24564ce5a4a3ec88d22732c2"
+  }
+}

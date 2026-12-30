@@ -1,6 +1,6 @@
 # Dolphin Exam Tutor for Claude
 
-Connect your real Dolphin courses, uploaded slides, Knowledge Graph, forgetting-decay forecast, and learning-science arbiter directly into native Claude chats — with zero custom UI imposed on Claude.
+Study any open-domain topic or university course natively inside Claude — combining adaptive contrasting-case tutoring, persistent cross-session misconception tracking, time-budgeted forgetting-decay triage, code-filtered slides, and 4-axis diagnostic MCQ linting with zero custom UI imposed on Claude.
 
 ## Connect in 30 seconds
 
@@ -21,4 +21,4 @@ Connect your real Dolphin courses, uploaded slides, Knowledge Graph, forgetting-
 ```
 
 ## First chat (new students)
-No course pre-setup required: attach your syllabus, slides, or notes in Claude and say **"Audit my course and start studying with Dolphin."** Dolphin builds and saves your Knowledge Graph automatically via `register_course`.
+No course pre-setup required: start learning any general subject right away, or attach your syllabus, slides, or notes in Claude and say **"Audit my course and start studying with Dolphin."** Dolphin builds and saves your Knowledge Graph automatically via `register_course`.

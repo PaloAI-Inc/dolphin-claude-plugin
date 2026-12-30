@@ -7,13 +7,13 @@
   },
   "metadata": {
     "description": "Official Dolphin learning-science plugins for Claude.",
-    "version": "1.2.0"
+    "version": "1.3.0"
   },
   "plugins": [
     {
       "name": "dolphin-exam-tutor",
       "source": "./plugins/dolphin-exam-tutor",
-      "description": "Headless Dolphin Knowledge Graph, course slides, SBD forgetting decay, KST prerequisite DAG, and learning-science arbiter natively inside Claude."
+      "description": "Adaptive contrasting-case tutoring, persistent misconception tracking, time-budgeted forgetting-decay triage, code-filtered slides, and 4-axis diagnostic MCQ linting natively inside Claude."
     }
   ]
 }
