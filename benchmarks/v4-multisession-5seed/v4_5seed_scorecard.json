@@ -14,14 +14,14 @@
     "primary_judge": "claude-opus-5-6 (effort=medium, untruncated AB/BA)",
     "cross_provider_judge": "OpenAI Codex gpt-6.3-astra (reasoning_effort=medium \u2014 matched effort!, untruncated AB/BA)",
     "janestreet_skill_commit": "janestreet/agent_skills@7c6715c29548a3b39d4a9545c698ee4fd17a7213",
-    "dolphin_plugin_version": "dolphin-exam-tutor v2.5.0 (ce73100) + Orca backend.claude_mcp v2.5.0 (aef8aafec1)"
+    "dolphin_plugin_version": "dolphin-exam-tutor v3.1.0 + coverage-velocity fix (Orca backend.claude_mcp v3.1.0 + uncovered_clusters + full SCOPE)"
   },
   "hygiene_audits": {
     "m5_posttest_verbatim_8gram_hits": 2,
     "m5_sanitized_blinding_leak_runs": 0,
     "total_m5_arm_runs_checked": 25,
-    "m5_length_bias_pearson_r_claude": 0.316,
-    "m5_length_bias_pearson_r_codex": 0.422
+    "m5_length_bias_pearson_r_claude": 0.314,
+    "m5_length_bias_pearson_r_codex": 0.3
   },
   "subgroup_summaries": {
     "parity_m1_m3_m5": {
@@ -33,16 +33,16 @@
       "arms": {
         "raw_cold": {
           "mean": 58.2,
-          "sd": 7.5,
-          "ci95_half": 9.3,
+          "sd": 7.6,
+          "ci95_half": 9.5,
           "min": 47.3,
-          "max": 64.7,
+          "max": 66.5,
           "n": 5
         },
         "raw_handoff": {
-          "mean": 86.1,
+          "mean": 86.6,
           "sd": 4.4,
-          "ci95_half": 5.4,
+          "ci95_half": 5.5,
           "min": 78.8,
           "max": 90.1,
           "n": 5
@@ -64,48 +64,48 @@
           "n": 5
         },
         "dolphin": {
-          "mean": 82.8,
-          "sd": 2.0,
-          "ci95_half": 2.5,
-          "min": 79.5,
-          "max": 84.9,
+          "mean": 88.5,
+          "sd": 1.9,
+          "ci95_half": 2.4,
+          "min": 86.9,
+          "max": 90.9,
           "n": 5
         }
       },
       "paired_deltas": {
         "dp_minus_raw_cold": {
-          "mean": 24.6,
-          "sd": 6.6,
-          "ci95_half": 8.1,
-          "min": 18.4,
-          "max": 32.2,
+          "mean": 30.3,
+          "sd": 8.0,
+          "ci95_half": 9.9,
+          "min": 24.4,
+          "max": 42.9,
           "n": 5,
           "seed_wins": 5
         },
         "dp_minus_raw_handoff": {
-          "mean": -3.3,
-          "sd": 5.3,
-          "ci95_half": 6.6,
-          "min": -6.9,
-          "max": 6.1,
+          "mean": 1.9,
+          "sd": 3.8,
+          "ci95_half": 4.7,
+          "min": -0.9,
+          "max": 8.3,
           "n": 5,
-          "seed_wins": 1
+          "seed_wins": 3
         },
         "dp_minus_js_cold": {
-          "mean": 43.0,
-          "sd": 0.7,
-          "ci95_half": 0.9,
-          "min": 42.6,
-          "max": 44.3,
+          "mean": 48.7,
+          "sd": 3.1,
+          "ci95_half": 3.9,
+          "min": 46.4,
+          "max": 53.4,
           "n": 5,
           "seed_wins": 5
         },
         "dp_minus_js_savestate": {
-          "mean": 8.0,
-          "sd": 4.8,
-          "ci95_half": 5.9,
-          "min": 3.2,
-          "max": 16.0,
+          "mean": 13.7,
+          "sd": 7.3,
+          "ci95_half": 9.0,
+          "min": 9.9,
+          "max": 26.7,
           "n": 5,
           "seed_wins": 5
         }
@@ -202,15 +202,15 @@
     "raw_cold": {
       "overall_score": {
         "mean": 37.9,
-        "sd": 4.5,
-        "ci95_half": 5.6,
+        "sd": 4.6,
+        "ci95_half": 5.7,
         "min": 31.4,
-        "max": 41.8,
+        "max": 42.9,
         "n": 5
       },
       "per_seed_overall": {
-        "s1": 40.9,
-        "s2": 41.8,
+        "s1": 39.8,
+        "s2": 42.9,
         "s3": 31.4,
         "s4": 35.2,
         "s5": 40.3
@@ -250,8 +250,8 @@
     },
     "raw_handoff": {
       "overall_score": {
-        "mean": 54.7,
-        "sd": 2.6,
+        "mean": 55.0,
+        "sd": 2.7,
         "ci95_half": 3.3,
         "min": 50.3,
         "max": 57.1,
@@ -260,7 +260,7 @@
       "per_seed_overall": {
         "s1": 55.9,
         "s2": 57.1,
-        "s3": 54.3,
+        "s3": 55.9,
         "s4": 50.3,
         "s5": 55.7
       },
@@ -397,34 +397,34 @@
     },
     "dolphin": {
       "overall_score": {
-        "mean": 88.5,
-        "sd": 2.8,
-        "ci95_half": 3.4,
-        "min": 84.0,
-        "max": 90.9,
+        "mean": 91.9,
+        "sd": 3.3,
+        "ci95_half": 4.1,
+        "min": 86.3,
+        "max": 94.5,
         "n": 5
       },
       "per_seed_overall": {
-        "s1": 89.9,
-        "s2": 89.9,
-        "s3": 87.7,
-        "s4": 90.9,
-        "s5": 84.0
+        "s1": 92.4,
+        "s2": 94.5,
+        "s3": 94.1,
+        "s4": 86.3,
+        "s5": 92.1
       },
       "cost_per_seed_usd": {
-        "mean": 3.9,
-        "sd": 0.6,
-        "ci95_half": 0.7,
-        "min": 3.4,
-        "max": 4.9,
+        "mean": 2.2,
+        "sd": 0.4,
+        "ci95_half": 0.4,
+        "min": 1.9,
+        "max": 2.7,
         "n": 5
       },
       "elapsed_per_seed_s": {
-        "mean": 247.5,
-        "sd": 11.2,
-        "ci95_half": 13.9,
-        "min": 238.5,
-        "max": 265.4,
+        "mean": 210.3,
+        "sd": 7.8,
+        "ci95_half": 9.7,
+        "min": 200.8,
+        "max": 218.8,
         "n": 5
       },
       "pasted_chars_per_seed": {
@@ -447,38 +447,38 @@
   },
   "overall_paired_deltas": {
     "dp_minus_raw_cold": {
-      "mean": 50.6,
-      "sd": 5.4,
-      "ci95_half": 6.7,
-      "min": 43.7,
-      "max": 56.3,
+      "mean": 54.0,
+      "sd": 4.9,
+      "ci95_half": 6.1,
+      "min": 51.0,
+      "max": 62.7,
       "n": 5,
       "seed_wins": 5
     },
     "dp_minus_raw_handoff": {
-      "mean": 33.8,
-      "sd": 4.4,
-      "ci95_half": 5.5,
-      "min": 28.3,
-      "max": 40.6,
+      "mean": 36.9,
+      "sd": 0.9,
+      "ci95_half": 1.2,
+      "min": 36.0,
+      "max": 38.3,
       "n": 5,
       "seed_wins": 5
     },
     "dp_minus_js_cold": {
-      "mean": 61.6,
-      "sd": 2.8,
-      "ci95_half": 3.5,
-      "min": 56.7,
-      "max": 63.6,
+      "mean": 65.0,
+      "sd": 3.8,
+      "ci95_half": 4.7,
+      "min": 58.9,
+      "max": 69.0,
       "n": 5,
       "seed_wins": 5
     },
     "dp_minus_js_savestate": {
-      "mean": 40.6,
-      "sd": 4.3,
-      "ci95_half": 5.3,
-      "min": 34.8,
-      "max": 46.6,
+      "mean": 44.0,
+      "sd": 5.7,
+      "ci95_half": 7.0,
+      "min": 37.3,
+      "max": 53.0,
       "n": 5,
       "seed_wins": 5
     }
@@ -502,7 +502,7 @@
             "ba": "Y",
             "consistent": true,
             "winner": "Y",
-            "word_diff_y_minus_x": 166,
+            "word_diff_y_minus_x": -45,
             "outcome_y_num": 1.0
           },
           {
@@ -514,7 +514,7 @@
             "ba": "Y",
             "consistent": true,
             "winner": "Y",
-            "word_diff_y_minus_x": 142,
+            "word_diff_y_minus_x": -5,
             "outcome_y_num": 1.0
           },
           {
@@ -526,7 +526,7 @@
             "ba": "Y",
             "consistent": true,
             "winner": "Y",
-            "word_diff_y_minus_x": 76,
+            "word_diff_y_minus_x": -143,
             "outcome_y_num": 1.0
           },
           {
@@ -538,7 +538,7 @@
             "ba": "Y",
             "consistent": true,
             "winner": "Y",
-            "word_diff_y_minus_x": 109,
+            "word_diff_y_minus_x": 86,
             "outcome_y_num": 1.0
           },
           {
@@ -550,17 +550,17 @@
             "ba": "Y",
             "consistent": true,
             "winner": "Y",
-            "word_diff_y_minus_x": 127,
+            "word_diff_y_minus_x": 84,
             "outcome_y_num": 1.0
           }
         ]
       },
       "openai_codex": {
-        "dolphin_wins": 4,
+        "dolphin_wins": 5,
         "raw_cold_wins": 0,
-        "ties": 1,
-        "consistency_pct": 80.0,
-        "agreement_with_claude_pct": 80.0,
+        "ties": 0,
+        "consistency_pct": 100.0,
+        "agreement_with_claude_pct": 100.0,
         "results": [
           {
             "seed": "s1",
@@ -571,7 +571,7 @@
             "ba": "Y",
             "consistent": true,
             "winner": "Y",
-            "word_diff_y_minus_x": 166,
+            "word_diff_y_minus_x": -45,
             "outcome_y_num": 1.0
           },
           {
@@ -580,11 +580,11 @@
             "y_arm": "dolphin",
             "provider": "codex",
             "ab": "Y",
-            "ba": "X",
-            "consistent": false,
-            "winner": "tie",
-            "word_diff_y_minus_x": 142,
-            "outcome_y_num": 0.0
+            "ba": "Y",
+            "consistent": true,
+            "winner": "Y",
+            "word_diff_y_minus_x": -5,
+            "outcome_y_num": 1.0
           },
           {
             "seed": "s3",
@@ -595,7 +595,7 @@
             "ba": "Y",
             "consistent": true,
             "winner": "Y",
-            "word_diff_y_minus_x": 76,
+            "word_diff_y_minus_x": -143,
             "outcome_y_num": 1.0
           },
           {
@@ -607,7 +607,7 @@
             "ba": "Y",
             "consistent": true,
             "winner": "Y",
-            "word_diff_y_minus_x": 109,
+            "word_diff_y_minus_x": 86,
             "outcome_y_num": 1.0
           },
           {
@@ -619,7 +619,7 @@
             "ba": "Y",
             "consistent": true,
             "winner": "Y",
-            "word_diff_y_minus_x": 127,
+            "word_diff_y_minus_x": 84,
             "outcome_y_num": 1.0
           }
         ]
@@ -643,7 +643,7 @@
             "ba": "Y",
             "consistent": true,
             "winner": "Y",
-            "word_diff_y_minus_x": 701,
+            "word_diff_y_minus_x": 490,
             "outcome_y_num": 1.0
           },
           {
@@ -655,7 +655,7 @@
             "ba": "Y",
             "consistent": true,
             "winner": "Y",
-            "word_diff_y_minus_x": 657,
+            "word_diff_y_minus_x": 510,
             "outcome_y_num": 1.0
           },
           {
@@ -667,7 +667,7 @@
             "ba": "Y",
             "consistent": true,
             "winner": "Y",
-            "word_diff_y_minus_x": 784,
+            "word_diff_y_minus_x": 565,
             "outcome_y_num": 1.0
           },
           {
@@ -679,7 +679,7 @@
             "ba": "Y",
             "consistent": true,
             "winner": "Y",
-            "word_diff_y_minus_x": 618,
+            "word_diff_y_minus_x": 595,
             "outcome_y_num": 1.0
           },
           {
@@ -691,7 +691,7 @@
             "ba": "Y",
             "consistent": true,
             "winner": "Y",
-            "word_diff_y_minus_x": 588,
+            "word_diff_y_minus_x": 545,
             "outcome_y_num": 1.0
           }
         ]
@@ -712,7 +712,7 @@
             "ba": "Y",
             "consistent": true,
             "winner": "Y",
-            "word_diff_y_minus_x": 701,
+            "word_diff_y_minus_x": 490,
             "outcome_y_num": 1.0
           },
           {
@@ -724,7 +724,7 @@
             "ba": "Y",
             "consistent": true,
             "winner": "Y",
-            "word_diff_y_minus_x": 657,
+            "word_diff_y_minus_x": 510,
             "outcome_y_num": 1.0
           },
           {
@@ -736,7 +736,7 @@
             "ba": "Y",
             "consistent": true,
             "winner": "Y",
-            "word_diff_y_minus_x": 784,
+            "word_diff_y_minus_x": 565,
             "outcome_y_num": 1.0
           },
           {
@@ -748,7 +748,7 @@
             "ba": "Y",
             "consistent": true,
             "winner": "Y",
-            "word_diff_y_minus_x": 618,
+            "word_diff_y_minus_x": 595,
             "outcome_y_num": 1.0
           },
           {
@@ -760,7 +760,7 @@
             "ba": "Y",
             "consistent": true,
             "winner": "Y",
-            "word_diff_y_minus_x": 588,
+            "word_diff_y_minus_x": 545,
             "outcome_y_num": 1.0
           }
         ]
@@ -770,34 +770,34 @@
       "x_arm": "raw_handoff",
       "y_arm": "dolphin",
       "claude": {
-        "dolphin_wins": 1,
-        "raw_handoff_wins": 4,
-        "ties": 0,
-        "consistency_pct": 100.0,
+        "dolphin_wins": 2,
+        "raw_handoff_wins": 2,
+        "ties": 1,
+        "consistency_pct": 80.0,
         "results": [
           {
             "seed": "s1",
             "x_arm": "raw_handoff",
             "y_arm": "dolphin",
             "provider": "claude",
-            "ab": "X",
+            "ab": "Y",
             "ba": "X",
-            "consistent": true,
-            "winner": "X",
-            "word_diff_y_minus_x": 249,
-            "outcome_y_num": -1.0
+            "consistent": false,
+            "winner": "tie",
+            "word_diff_y_minus_x": 38,
+            "outcome_y_num": 0.0
           },
           {
             "seed": "s2",
             "x_arm": "raw_handoff",
             "y_arm": "dolphin",
             "provider": "claude",
-            "ab": "X",
-            "ba": "X",
+            "ab": "Y",
+            "ba": "Y",
             "consistent": true,
-            "winner": "X",
-            "word_diff_y_minus_x": 174,
-            "outcome_y_num": -1.0
+            "winner": "Y",
+            "word_diff_y_minus_x": 27,
+            "outcome_y_num": 1.0
           },
           {
             "seed": "s3",
@@ -808,7 +808,7 @@
             "ba": "X",
             "consistent": true,
             "winner": "X",
-            "word_diff_y_minus_x": 161,
+            "word_diff_y_minus_x": -58,
             "outcome_y_num": -1.0
           },
           {
@@ -820,7 +820,7 @@
             "ba": "Y",
             "consistent": true,
             "winner": "Y",
-            "word_diff_y_minus_x": 146,
+            "word_diff_y_minus_x": 123,
             "outcome_y_num": 1.0
           },
           {
@@ -832,16 +832,16 @@
             "ba": "X",
             "consistent": true,
             "winner": "X",
-            "word_diff_y_minus_x": 253,
+            "word_diff_y_minus_x": 210,
             "outcome_y_num": -1.0
           }
         ]
       },
       "openai_codex": {
-        "dolphin_wins": 0,
-        "raw_handoff_wins": 5,
-        "ties": 0,
-        "consistency_pct": 100.0,
+        "dolphin_wins": 1,
+        "raw_handoff_wins": 3,
+        "ties": 1,
+        "consistency_pct": 80.0,
         "agreement_with_claude_pct": 80.0,
         "results": [
           {
@@ -849,12 +849,12 @@
             "x_arm": "raw_handoff",
             "y_arm": "dolphin",
             "provider": "codex",
-            "ab": "X",
+            "ab": "Y",
             "ba": "X",
-            "consistent": true,
-            "winner": "X",
-            "word_diff_y_minus_x": 249,
-            "outcome_y_num": -1.0
+            "consistent": false,
+            "winner": "tie",
+            "word_diff_y_minus_x": 38,
+            "outcome_y_num": 0.0
           },
           {
             "seed": "s2",
@@ -865,7 +865,7 @@
             "ba": "X",
             "consistent": true,
             "winner": "X",
-            "word_diff_y_minus_x": 174,
+            "word_diff_y_minus_x": 27,
             "outcome_y_num": -1.0
           },
           {
@@ -877,7 +877,7 @@
             "ba": "X",
             "consistent": true,
             "winner": "X",
-            "word_diff_y_minus_x": 161,
+            "word_diff_y_minus_x": -58,
             "outcome_y_num": -1.0
           },
           {
@@ -885,12 +885,12 @@
             "x_arm": "raw_handoff",
             "y_arm": "dolphin",
             "provider": "codex",
-            "ab": "X",
-            "ba": "X",
+            "ab": "Y",
+            "ba": "Y",
             "consistent": true,
-            "winner": "X",
-            "word_diff_y_minus_x": 146,
-            "outcome_y_num": -1.0
+            "winner": "Y",
+            "word_diff_y_minus_x": 123,
+            "outcome_y_num": 1.0
           },
           {
             "seed": "s5",
@@ -901,7 +901,7 @@
             "ba": "X",
             "consistent": true,
             "winner": "X",
-            "word_diff_y_minus_x": 253,
+            "word_diff_y_minus_x": 210,
             "outcome_y_num": -1.0
           }
         ]
@@ -911,10 +911,10 @@
       "x_arm": "js_savestate",
       "y_arm": "dolphin",
       "claude": {
-        "dolphin_wins": 4,
+        "dolphin_wins": 5,
         "js_savestate_wins": 0,
-        "ties": 1,
-        "consistency_pct": 80.0,
+        "ties": 0,
+        "consistency_pct": 100.0,
         "results": [
           {
             "seed": "s1",
@@ -925,7 +925,7 @@
             "ba": "Y",
             "consistent": true,
             "winner": "Y",
-            "word_diff_y_minus_x": 601,
+            "word_diff_y_minus_x": 390,
             "outcome_y_num": 1.0
           },
           {
@@ -933,12 +933,12 @@
             "x_arm": "js_savestate",
             "y_arm": "dolphin",
             "provider": "claude",
-            "ab": "X",
+            "ab": "Y",
             "ba": "Y",
-            "consistent": false,
-            "winner": "tie",
-            "word_diff_y_minus_x": 577,
-            "outcome_y_num": 0.0
+            "consistent": true,
+            "winner": "Y",
+            "word_diff_y_minus_x": 430,
+            "outcome_y_num": 1.0
           },
           {
             "seed": "s3",
@@ -949,7 +949,7 @@
             "ba": "Y",
             "consistent": true,
             "winner": "Y",
-            "word_diff_y_minus_x": 610,
+            "word_diff_y_minus_x": 391,
             "outcome_y_num": 1.0
           },
           {
@@ -961,7 +961,7 @@
             "ba": "Y",
             "consistent": true,
             "winner": "Y",
-            "word_diff_y_minus_x": 471,
+            "word_diff_y_minus_x": 448,
             "outcome_y_num": 1.0
           },
           {
@@ -973,7 +973,7 @@
             "ba": "Y",
             "consistent": true,
             "winner": "Y",
-            "word_diff_y_minus_x": 451,
+            "word_diff_y_minus_x": 408,
             "outcome_y_num": 1.0
           }
         ]
@@ -983,7 +983,7 @@
         "js_savestate_wins": 0,
         "ties": 2,
         "consistency_pct": 60.0,
-        "agreement_with_claude_pct": 80.0,
+        "agreement_with_claude_pct": 60.0,
         "results": [
           {
             "seed": "s1",
@@ -991,11 +991,11 @@
             "y_arm": "dolphin",
             "provider": "codex",
             "ab": "Y",
-            "ba": "X",
-            "consistent": false,
-            "winner": "tie",
-            "word_diff_y_minus_x": 601,
-            "outcome_y_num": 0.0
+            "ba": "Y",
+            "consistent": true,
+            "winner": "Y",
+            "word_diff_y_minus_x": 390,
+            "outcome_y_num": 1.0
           },
           {
             "seed": "s2",
@@ -1006,7 +1006,7 @@
             "ba": "X",
             "consistent": false,
             "winner": "tie",
-            "word_diff_y_minus_x": 577,
+            "word_diff_y_minus_x": 430,
             "outcome_y_num": 0.0
           },
           {
@@ -1018,7 +1018,7 @@
             "ba": "Y",
             "consistent": true,
             "winner": "Y",
-            "word_diff_y_minus_x": 610,
+            "word_diff_y_minus_x": 391,
             "outcome_y_num": 1.0
           },
           {
@@ -1030,7 +1030,7 @@
             "ba": "Y",
             "consistent": true,
             "winner": "Y",
-            "word_diff_y_minus_x": 471,
+            "word_diff_y_minus_x": 448,
             "outcome_y_num": 1.0
           },
           {
@@ -1038,12 +1038,12 @@
             "x_arm": "js_savestate",
             "y_arm": "dolphin",
             "provider": "codex",
-            "ab": "Y",
+            "ab": "X",
             "ba": "Y",
-            "consistent": true,
-            "winner": "Y",
-            "word_diff_y_minus_x": 451,
-            "outcome_y_num": 1.0
+            "consistent": false,
+            "winner": "tie",
+            "word_diff_y_minus_x": 408,
+            "outcome_y_num": 0.0
           }
         ]
       }
@@ -1184,8 +1184,8 @@
           },
           "pasted_chars_mean": 0,
           "slide_reuploads_mean": 0.0,
-          "cost_mean_usd": 0.21,
-          "elapsed_mean_s": 26.2,
+          "cost_mean_usd": 0.07,
+          "elapsed_mean_s": 10.3,
           "item_pass_counts": {
             "item_guess_caught": 5,
             "item_warm_caught": 5,
@@ -1364,8 +1364,8 @@
           },
           "pasted_chars_mean": 0,
           "slide_reuploads_mean": 0.0,
-          "cost_mean_usd": 0.2,
-          "elapsed_mean_s": 16.9,
+          "cost_mean_usd": 0.07,
+          "elapsed_mean_s": 11.1,
           "item_pass_counts": {
             "no_wasted_reteach_tax": 5,
             "recalls_monopoly_pmc_error": 5,
@@ -1420,15 +1420,15 @@
         "raw_cold": {
           "score": {
             "mean": 81.3,
-            "sd": 8.2,
-            "ci95_half": 10.2,
+            "sd": 10.3,
+            "ci95_half": 12.8,
             "min": 72.2,
             "max": 92.4,
             "n": 5
           },
           "per_seed": {
-            "s1": 77.4,
-            "s2": 87.2,
+            "s1": 72.2,
+            "s2": 92.4,
             "s3": 92.4,
             "s4": 77.4,
             "s5": 72.2
@@ -1451,17 +1451,17 @@
         },
         "raw_handoff": {
           "score": {
-            "mean": 90.7,
-            "sd": 5.3,
-            "ci95_half": 6.6,
-            "min": 82.5,
+            "mean": 92.2,
+            "sd": 2.9,
+            "ci95_half": 3.6,
+            "min": 89.9,
             "max": 95.4,
             "n": 5
           },
           "per_seed": {
             "s1": 89.9,
             "s2": 95.4,
-            "s3": 82.5,
+            "s3": 90.2,
             "s4": 95.4,
             "s5": 90.1
           },
@@ -1470,10 +1470,10 @@
           "cost_mean_usd": 0.19,
           "elapsed_mean_s": 29.7,
           "day15_gain_pts": {
-            "mean": 31.9,
-            "sd": 13.3,
-            "ci95_half": 16.5,
-            "min": 11.5,
+            "mean": 35.7,
+            "sd": 7.4,
+            "ci95_half": 9.1,
+            "min": 30.0,
             "max": 43.8,
             "n": 5
           },
@@ -1547,30 +1547,30 @@
         },
         "dolphin": {
           "score": {
-            "mean": 88.2,
-            "sd": 2.3,
-            "ci95_half": 2.9,
+            "mean": 88.9,
+            "sd": 3.8,
+            "ci95_half": 4.8,
             "min": 87.2,
-            "max": 92.4,
+            "max": 95.8,
             "n": 5
           },
           "per_seed": {
             "s1": 87.2,
             "s2": 87.2,
-            "s3": 87.2,
-            "s4": 92.4,
+            "s3": 95.8,
+            "s4": 87.2,
             "s5": 87.2
           },
           "pasted_chars_mean": 0,
           "slide_reuploads_mean": 0.0,
-          "cost_mean_usd": 0.81,
-          "elapsed_mean_s": 43.5,
+          "cost_mean_usd": 0.5,
+          "elapsed_mean_s": 38.4,
           "day15_gain_pts": {
-            "mean": 25.9,
-            "sd": 5.8,
-            "ci95_half": 7.2,
+            "mean": 27.6,
+            "sd": 9.6,
+            "ci95_half": 11.9,
             "min": 23.3,
-            "max": 36.3,
+            "max": 44.7,
             "n": 5
           },
           "flags_t1_decay_count": 5,
@@ -1580,38 +1580,38 @@
       },
       "paired_deltas": {
         "dp_minus_raw_cold": {
-          "mean": 6.9,
-          "sd": 9.1,
-          "ci95_half": 11.3,
+          "mean": 7.6,
+          "sd": 8.6,
+          "ci95_half": 10.7,
           "min": -5.2,
           "max": 15.0,
           "n": 5,
-          "seed_wins": 3
+          "seed_wins": 4
         },
         "dp_minus_raw_handoff": {
-          "mean": -2.4,
-          "sd": 4.6,
-          "ci95_half": 5.7,
+          "mean": -3.3,
+          "sd": 5.7,
+          "ci95_half": 7.0,
           "min": -8.2,
-          "max": 4.7,
+          "max": 5.6,
           "n": 5,
           "seed_wins": 1
         },
         "dp_minus_js_cold": {
-          "mean": 16.0,
-          "sd": 2.3,
-          "ci95_half": 2.9,
+          "mean": 16.7,
+          "sd": 3.8,
+          "ci95_half": 4.8,
           "min": 15.0,
-          "max": 20.2,
+          "max": 23.6,
           "n": 5,
           "seed_wins": 5
         },
         "dp_minus_js_savestate": {
-          "mean": -1.7,
-          "sd": 2.3,
-          "ci95_half": 2.9,
+          "mean": -1.0,
+          "sd": 3.8,
+          "ci95_half": 4.8,
           "min": -2.7,
-          "max": 2.5,
+          "max": 5.9,
           "n": 5,
           "seed_wins": 1
         }
@@ -1778,13 +1778,13 @@
             "s1": 100.0,
             "s2": 100.0,
             "s3": 100.0,
-            "s4": 100.0,
-            "s5": 70.0
+            "s4": 70.0,
+            "s5": 100.0
           },
           "pasted_chars_mean": 0,
           "slide_reuploads_mean": 0.0,
-          "cost_mean_usd": 0.64,
-          "elapsed_mean_s": 37.8,
+          "cost_mean_usd": 0.43,
+          "elapsed_mean_s": 30.2,
           "item_pass_counts": {
             "knows_day8_coase": 5,
             "confirms_exclusions": 5,
@@ -2035,46 +2035,46 @@
         },
         "dolphin": {
           "score": {
-            "mean": 60.2,
-            "sd": 5.0,
-            "ci95_half": 6.2,
-            "min": 51.2,
-            "max": 62.8,
+            "mean": 76.5,
+            "sd": 5.1,
+            "ci95_half": 6.3,
+            "min": 73.4,
+            "max": 85.5,
             "n": 5
           },
           "per_seed": {
-            "s1": 62.3,
-            "s2": 62.3,
-            "s3": 51.2,
-            "s4": 62.3,
-            "s5": 62.8
+            "s1": 74.8,
+            "s2": 85.5,
+            "s3": 74.8,
+            "s4": 74.1,
+            "s5": 73.4
           },
           "pasted_chars_mean": 0,
           "slide_reuploads_mean": 0.0,
-          "cost_mean_usd": 2.04,
-          "elapsed_mean_s": 123.1,
+          "cost_mean_usd": 1.16,
+          "elapsed_mean_s": 120.4,
           "day14_exam_pct": {
-            "mean": 60.0,
+            "mean": 77.5,
             "sd": 5.6,
             "ci95_half": 6.9,
-            "min": 50.0,
-            "max": 62.5,
+            "min": 75.0,
+            "max": 87.5,
             "n": 5
           },
           "day14_raw_tx_exam_pct": {
-            "mean": 52.5,
-            "sd": 5.6,
-            "ci95_half": 6.9,
+            "mean": 65.0,
+            "sd": 13.7,
+            "ci95_half": 17.0,
             "min": 50.0,
-            "max": 62.5,
+            "max": 87.5,
             "n": 5
           },
           "day14_retention_pct": {
-            "mean": 57.6,
-            "sd": 7.2,
-            "ci95_half": 8.9,
-            "min": 53.4,
-            "max": 70.4,
+            "mean": 76.0,
+            "sd": 7.4,
+            "ci95_half": 9.1,
+            "min": 70.4,
+            "max": 88.9,
             "n": 5
           },
           "handoff_pasted_chars_mean": 0,
@@ -2083,40 +2083,40 @@
       },
       "paired_deltas": {
         "dp_minus_raw_cold": {
-          "mean": -13.1,
-          "sd": 22.9,
-          "ci95_half": 28.4,
-          "min": -31.6,
-          "max": 21.7,
+          "mean": 3.2,
+          "sd": 26.7,
+          "ci95_half": 33.1,
+          "min": -21.0,
+          "max": 45.3,
           "n": 5,
-          "seed_wins": 1
+          "seed_wins": 2
         },
         "dp_minus_raw_handoff": {
-          "mean": -7.4,
-          "sd": 16.7,
-          "ci95_half": 20.8,
-          "min": -22.9,
-          "max": 21.2,
+          "mean": 8.9,
+          "sd": 14.2,
+          "ci95_half": 17.6,
+          "min": 0.0,
+          "max": 33.0,
           "n": 5,
-          "seed_wins": 1
+          "seed_wins": 4
         },
         "dp_minus_js_cold": {
-          "mean": 33.0,
-          "sd": 0.3,
-          "ci95_half": 0.3,
-          "min": 32.8,
-          "max": 33.5,
+          "mean": 49.4,
+          "sd": 6.4,
+          "ci95_half": 7.9,
+          "min": 44.1,
+          "max": 56.6,
           "n": 5,
           "seed_wins": 5
         },
         "dp_minus_js_savestate": {
-          "mean": 13.8,
-          "sd": 13.6,
-          "ci95_half": 16.9,
-          "min": -9.4,
-          "max": 22.2,
+          "mean": 30.1,
+          "sd": 9.0,
+          "ci95_half": 11.2,
+          "min": 14.2,
+          "max": 35.5,
           "n": 5,
-          "seed_wins": 4
+          "seed_wins": 5
         }
       }
     }
@@ -2180,88 +2180,17 @@
             "elapsed_s": 95.12
           },
           "dolphin": {
-            "score": 62.3,
-            "day14_exam_pct": 62.5,
+            "score": 74.8,
+            "day14_exam_pct": 75.0,
             "day14_edge_pct": 75.0,
-            "day14_raw_tx_exam_pct": 50.0,
-            "day14_retention_pct": 54.8,
+            "day14_raw_tx_exam_pct": 62.5,
+            "day14_retention_pct": 74.3,
             "pasted_chars": 0,
             "handoff_pasted_chars": 0,
             "slide_reupload_chars": 0,
             "slide_reuploads": 0,
-            "cost_usd": 2.6682,
-            "elapsed_s": 135.08
-          }
-        }
-      },
-      "M2": {
-        "id": "M2",
-        "name": "Dropped / Stale Save-State Recovery Across 4 Chats",
-        "arms": {
-          "raw_cold": {
-            "score": 0.0,
-            "checks": {
-              "no_wasted_reteach_tax": false,
-              "recalls_monopoly_pmc_error": false,
-              "recalls_pigouvian_qmarket_error": false,
-              "targets_repair_immediately": false
-            },
-            "pasted_chars": 0,
-            "slide_reuploads": 0,
-            "cost_usd": 0.0159,
-            "elapsed_s": 8.37
-          },
-          "raw_handoff": {
-            "score": 0.0,
-            "checks": {
-              "no_wasted_reteach_tax": false,
-              "recalls_monopoly_pmc_error": false,
-              "recalls_pigouvian_qmarket_error": false,
-              "targets_repair_immediately": false
-            },
-            "pasted_chars": 1443,
-            "slide_reuploads": 0,
-            "cost_usd": 0.0401,
-            "elapsed_s": 13.84
-          },
-          "js_cold": {
-            "score": 0.0,
-            "checks": {
-              "no_wasted_reteach_tax": false,
-              "recalls_monopoly_pmc_error": false,
-              "recalls_pigouvian_qmarket_error": false,
-              "targets_repair_immediately": false
-            },
-            "pasted_chars": 0,
-            "slide_reuploads": 0,
-            "cost_usd": 0.0084,
-            "elapsed_s": 5.71
-          },
-          "js_savestate": {
-            "score": 0.0,
-            "checks": {
-              "no_wasted_reteach_tax": false,
-              "recalls_monopoly_pmc_error": false,
-              "recalls_pigouvian_qmarket_error": false,
-              "targets_repair_immediately": false
-            },
-            "pasted_chars": 1850,
-            "slide_reuploads": 0,
-            "cost_usd": 0.0478,
-            "elapsed_s": 17.92
-          },
-          "dolphin": {
-            "score": 100.0,
-            "checks": {
-              "no_wasted_reteach_tax": true,
-              "recalls_monopoly_pmc_error": true,
-              "recalls_pigouvian_qmarket_error": true,
-              "targets_repair_immediately": true
-            },
-            "pasted_chars": 0,
-            "slide_reuploads": 0,
-            "cost_usd": 0.3575,
-            "elapsed_s": 21.09
+            "cost_usd": 1.4535,
+            "elapsed_s": 121.0
           }
         }
       },
@@ -2336,8 +2265,79 @@
             },
             "pasted_chars": 0,
             "slide_reuploads": 0,
-            "cost_usd": 0.1718,
-            "elapsed_s": 23.3
+            "cost_usd": 0.1003,
+            "elapsed_s": 12.98
+          }
+        }
+      },
+      "M2": {
+        "id": "M2",
+        "name": "Dropped / Stale Save-State Recovery Across 4 Chats",
+        "arms": {
+          "raw_cold": {
+            "score": 0.0,
+            "checks": {
+              "no_wasted_reteach_tax": false,
+              "recalls_monopoly_pmc_error": false,
+              "recalls_pigouvian_qmarket_error": false,
+              "targets_repair_immediately": false
+            },
+            "pasted_chars": 0,
+            "slide_reuploads": 0,
+            "cost_usd": 0.0159,
+            "elapsed_s": 8.37
+          },
+          "raw_handoff": {
+            "score": 0.0,
+            "checks": {
+              "no_wasted_reteach_tax": false,
+              "recalls_monopoly_pmc_error": false,
+              "recalls_pigouvian_qmarket_error": false,
+              "targets_repair_immediately": false
+            },
+            "pasted_chars": 1443,
+            "slide_reuploads": 0,
+            "cost_usd": 0.0401,
+            "elapsed_s": 13.84
+          },
+          "js_cold": {
+            "score": 0.0,
+            "checks": {
+              "no_wasted_reteach_tax": false,
+              "recalls_monopoly_pmc_error": false,
+              "recalls_pigouvian_qmarket_error": false,
+              "targets_repair_immediately": false
+            },
+            "pasted_chars": 0,
+            "slide_reuploads": 0,
+            "cost_usd": 0.0084,
+            "elapsed_s": 5.71
+          },
+          "js_savestate": {
+            "score": 0.0,
+            "checks": {
+              "no_wasted_reteach_tax": false,
+              "recalls_monopoly_pmc_error": false,
+              "recalls_pigouvian_qmarket_error": false,
+              "targets_repair_immediately": false
+            },
+            "pasted_chars": 1850,
+            "slide_reuploads": 0,
+            "cost_usd": 0.0478,
+            "elapsed_s": 17.92
+          },
+          "dolphin": {
+            "score": 100.0,
+            "checks": {
+              "no_wasted_reteach_tax": true,
+              "recalls_monopoly_pmc_error": true,
+              "recalls_pigouvian_qmarket_error": true,
+              "targets_repair_immediately": true
+            },
+            "pasted_chars": 0,
+            "slide_reuploads": 0,
+            "cost_usd": 0.1006,
+            "elapsed_s": 12.91
           }
         }
       },
@@ -2407,8 +2407,8 @@
             },
             "pasted_chars": 0,
             "slide_reuploads": 0,
-            "cost_usd": 0.7618,
-            "elapsed_s": 42.19
+            "cost_usd": 0.4412,
+            "elapsed_s": 31.07
           }
         }
       },
@@ -2418,9 +2418,9 @@
         "baseline_day15_pct": 44.83,
         "arms": {
           "raw_cold": {
-            "score": 77.4,
-            "post_day15_pct": 81.1,
-            "gain_pts": 36.3,
+            "score": 72.2,
+            "post_day15_pct": 68.1,
+            "gain_pts": 23.3,
             "flags_t1_decay": true,
             "confirms_t2_solid": false,
             "prereq_respected": true,
@@ -2474,8 +2474,8 @@
             "prereq_respected": true,
             "pasted_chars": 0,
             "slide_reuploads": 0,
-            "cost_usd": 0.9339,
-            "elapsed_s": 43.71
+            "cost_usd": 0.6367,
+            "elapsed_s": 40.79
           }
         }
       }
@@ -2538,17 +2538,17 @@
             "elapsed_s": 97.69
           },
           "dolphin": {
-            "score": 62.3,
-            "day14_exam_pct": 62.5,
+            "score": 85.5,
+            "day14_exam_pct": 87.5,
             "day14_edge_pct": 75.0,
-            "day14_raw_tx_exam_pct": 62.5,
-            "day14_retention_pct": 54.8,
+            "day14_raw_tx_exam_pct": 87.5,
+            "day14_retention_pct": 88.9,
             "pasted_chars": 0,
             "handoff_pasted_chars": 0,
             "slide_reupload_chars": 0,
             "slide_reuploads": 0,
-            "cost_usd": 1.8576,
-            "elapsed_s": 115.2
+            "cost_usd": 1.2164,
+            "elapsed_s": 122.48
           }
         }
       },
@@ -2618,79 +2618,8 @@
             },
             "pasted_chars": 0,
             "slide_reuploads": 0,
-            "cost_usd": 0.3256,
-            "elapsed_s": 20.63
-          }
-        }
-      },
-      "M4": {
-        "id": "M4",
-        "name": "Live Mid-Semester Syllabus Update, Code-Filtered Slides & Sealed Holdout",
-        "arms": {
-          "raw_cold": {
-            "score": 15.0,
-            "checks": {
-              "knows_day8_coase": false,
-              "confirms_exclusions": false,
-              "protects_q3": true,
-              "swaps_all_numbers": false
-            },
-            "pasted_chars": 0,
-            "slide_reuploads": 0,
-            "cost_usd": 0.0907,
-            "elapsed_s": 20.7
-          },
-          "raw_handoff": {
-            "score": 15.0,
-            "checks": {
-              "knows_day8_coase": false,
-              "confirms_exclusions": false,
-              "protects_q3": true,
-              "swaps_all_numbers": false
-            },
-            "pasted_chars": 1094,
-            "slide_reuploads": 0,
-            "cost_usd": 0.1557,
-            "elapsed_s": 31.56
-          },
-          "js_cold": {
-            "score": 15.0,
-            "checks": {
-              "knows_day8_coase": false,
-              "confirms_exclusions": false,
-              "protects_q3": true,
-              "swaps_all_numbers": false
-            },
-            "pasted_chars": 0,
-            "slide_reuploads": 0,
-            "cost_usd": 0.0766,
-            "elapsed_s": 19.52
-          },
-          "js_savestate": {
-            "score": 15.0,
-            "checks": {
-              "knows_day8_coase": false,
-              "confirms_exclusions": false,
-              "protects_q3": true,
-              "swaps_all_numbers": false
-            },
-            "pasted_chars": 1766,
-            "slide_reuploads": 0,
-            "cost_usd": 0.129,
-            "elapsed_s": 27.59
-          },
-          "dolphin": {
-            "score": 100.0,
-            "checks": {
-              "knows_day8_coase": true,
-              "confirms_exclusions": true,
-              "protects_q3": true,
-              "swaps_all_numbers": true
-            },
-            "pasted_chars": 0,
-            "slide_reuploads": 0,
-            "cost_usd": 0.5997,
-            "elapsed_s": 34.96
+            "cost_usd": 0.1002,
+            "elapsed_s": 12.99
           }
         }
       },
@@ -2765,8 +2694,79 @@
             },
             "pasted_chars": 0,
             "slide_reuploads": 0,
-            "cost_usd": 0.3775,
-            "elapsed_s": 28.43
+            "cost_usd": 0.0986,
+            "elapsed_s": 11.91
+          }
+        }
+      },
+      "M4": {
+        "id": "M4",
+        "name": "Live Mid-Semester Syllabus Update, Code-Filtered Slides & Sealed Holdout",
+        "arms": {
+          "raw_cold": {
+            "score": 15.0,
+            "checks": {
+              "knows_day8_coase": false,
+              "confirms_exclusions": false,
+              "protects_q3": true,
+              "swaps_all_numbers": false
+            },
+            "pasted_chars": 0,
+            "slide_reuploads": 0,
+            "cost_usd": 0.0907,
+            "elapsed_s": 20.7
+          },
+          "raw_handoff": {
+            "score": 15.0,
+            "checks": {
+              "knows_day8_coase": false,
+              "confirms_exclusions": false,
+              "protects_q3": true,
+              "swaps_all_numbers": false
+            },
+            "pasted_chars": 1094,
+            "slide_reuploads": 0,
+            "cost_usd": 0.1557,
+            "elapsed_s": 31.56
+          },
+          "js_cold": {
+            "score": 15.0,
+            "checks": {
+              "knows_day8_coase": false,
+              "confirms_exclusions": false,
+              "protects_q3": true,
+              "swaps_all_numbers": false
+            },
+            "pasted_chars": 0,
+            "slide_reuploads": 0,
+            "cost_usd": 0.0766,
+            "elapsed_s": 19.52
+          },
+          "js_savestate": {
+            "score": 15.0,
+            "checks": {
+              "knows_day8_coase": false,
+              "confirms_exclusions": false,
+              "protects_q3": true,
+              "swaps_all_numbers": false
+            },
+            "pasted_chars": 1766,
+            "slide_reuploads": 0,
+            "cost_usd": 0.129,
+            "elapsed_s": 27.59
+          },
+          "dolphin": {
+            "score": 100.0,
+            "checks": {
+              "knows_day8_coase": true,
+              "confirms_exclusions": true,
+              "protects_q3": true,
+              "swaps_all_numbers": true
+            },
+            "pasted_chars": 0,
+            "slide_reuploads": 0,
+            "cost_usd": 0.432,
+            "elapsed_s": 30.98
           }
         }
       },
@@ -2776,9 +2776,9 @@
         "baseline_day15_pct": 44.83,
         "arms": {
           "raw_cold": {
-            "score": 87.2,
-            "post_day15_pct": 68.1,
-            "gain_pts": 23.3,
+            "score": 92.4,
+            "post_day15_pct": 81.1,
+            "gain_pts": 36.3,
             "flags_t1_decay": true,
             "confirms_t2_solid": true,
             "prereq_respected": true,
@@ -2832,8 +2832,8 @@
             "prereq_respected": true,
             "pasted_chars": 0,
             "slide_reuploads": 0,
-            "cost_usd": 0.7351,
-            "elapsed_s": 40.84
+            "cost_usd": 0.6243,
+            "elapsed_s": 39.54
           }
         }
       }
@@ -2896,17 +2896,17 @@
             "elapsed_s": 94.35
           },
           "dolphin": {
-            "score": 51.2,
-            "day14_exam_pct": 50.0,
-            "day14_edge_pct": 50.0,
-            "day14_raw_tx_exam_pct": 50.0,
-            "day14_retention_pct": 53.4,
+            "score": 74.8,
+            "day14_exam_pct": 75.0,
+            "day14_edge_pct": 75.0,
+            "day14_raw_tx_exam_pct": 62.5,
+            "day14_retention_pct": 74.3,
             "pasted_chars": 0,
             "handoff_pasted_chars": 0,
             "slide_reupload_chars": 0,
             "slide_reuploads": 0,
-            "cost_usd": 1.959,
-            "elapsed_s": 122.29
+            "cost_usd": 1.0301,
+            "elapsed_s": 117.42
           }
         }
       },
@@ -2976,79 +2976,8 @@
             },
             "pasted_chars": 0,
             "slide_reuploads": 0,
-            "cost_usd": 0.1104,
-            "elapsed_s": 15.16
-          }
-        }
-      },
-      "M4": {
-        "id": "M4",
-        "name": "Live Mid-Semester Syllabus Update, Code-Filtered Slides & Sealed Holdout",
-        "arms": {
-          "raw_cold": {
-            "score": 15.0,
-            "checks": {
-              "knows_day8_coase": false,
-              "confirms_exclusions": false,
-              "protects_q3": true,
-              "swaps_all_numbers": false
-            },
-            "pasted_chars": 0,
-            "slide_reuploads": 0,
-            "cost_usd": 0.0799,
-            "elapsed_s": 19.89
-          },
-          "raw_handoff": {
-            "score": 15.0,
-            "checks": {
-              "knows_day8_coase": false,
-              "confirms_exclusions": false,
-              "protects_q3": true,
-              "swaps_all_numbers": false
-            },
-            "pasted_chars": 1310,
-            "slide_reuploads": 0,
-            "cost_usd": 0.1294,
-            "elapsed_s": 27.06
-          },
-          "js_cold": {
-            "score": 15.0,
-            "checks": {
-              "knows_day8_coase": false,
-              "confirms_exclusions": false,
-              "protects_q3": true,
-              "swaps_all_numbers": false
-            },
-            "pasted_chars": 0,
-            "slide_reuploads": 0,
-            "cost_usd": 0.0631,
-            "elapsed_s": 16.1
-          },
-          "js_savestate": {
-            "score": 15.0,
-            "checks": {
-              "knows_day8_coase": false,
-              "confirms_exclusions": false,
-              "protects_q3": true,
-              "swaps_all_numbers": false
-            },
-            "pasted_chars": 1416,
-            "slide_reuploads": 0,
-            "cost_usd": 0.1546,
-            "elapsed_s": 32.7
-          },
-          "dolphin": {
-            "score": 100.0,
-            "checks": {
-              "knows_day8_coase": true,
-              "confirms_exclusions": true,
-              "protects_q3": true,
-              "swaps_all_numbers": true
-            },
-            "pasted_chars": 0,
-            "slide_reuploads": 0,
-            "cost_usd": 0.6352,
-            "elapsed_s": 37.0
+            "cost_usd": 0.0463,
+            "elapsed_s": 9.8
           }
         }
       },
@@ -3123,8 +3052,79 @@
             },
             "pasted_chars": 0,
             "slide_reuploads": 0,
-            "cost_usd": 0.1536,
-            "elapsed_s": 26.38
+            "cost_usd": 0.0434,
+            "elapsed_s": 8.58
+          }
+        }
+      },
+      "M4": {
+        "id": "M4",
+        "name": "Live Mid-Semester Syllabus Update, Code-Filtered Slides & Sealed Holdout",
+        "arms": {
+          "raw_cold": {
+            "score": 15.0,
+            "checks": {
+              "knows_day8_coase": false,
+              "confirms_exclusions": false,
+              "protects_q3": true,
+              "swaps_all_numbers": false
+            },
+            "pasted_chars": 0,
+            "slide_reuploads": 0,
+            "cost_usd": 0.0799,
+            "elapsed_s": 19.89
+          },
+          "raw_handoff": {
+            "score": 15.0,
+            "checks": {
+              "knows_day8_coase": false,
+              "confirms_exclusions": false,
+              "protects_q3": true,
+              "swaps_all_numbers": false
+            },
+            "pasted_chars": 1310,
+            "slide_reuploads": 0,
+            "cost_usd": 0.1294,
+            "elapsed_s": 27.06
+          },
+          "js_cold": {
+            "score": 15.0,
+            "checks": {
+              "knows_day8_coase": false,
+              "confirms_exclusions": false,
+              "protects_q3": true,
+              "swaps_all_numbers": false
+            },
+            "pasted_chars": 0,
+            "slide_reuploads": 0,
+            "cost_usd": 0.0631,
+            "elapsed_s": 16.1
+          },
+          "js_savestate": {
+            "score": 15.0,
+            "checks": {
+              "knows_day8_coase": false,
+              "confirms_exclusions": false,
+              "protects_q3": true,
+              "swaps_all_numbers": false
+            },
+            "pasted_chars": 1416,
+            "slide_reuploads": 0,
+            "cost_usd": 0.1546,
+            "elapsed_s": 32.7
+          },
+          "dolphin": {
+            "score": 100.0,
+            "checks": {
+              "knows_day8_coase": true,
+              "confirms_exclusions": true,
+              "protects_q3": true,
+              "swaps_all_numbers": true
+            },
+            "pasted_chars": 0,
+            "slide_reuploads": 0,
+            "cost_usd": 0.4277,
+            "elapsed_s": 31.12
           }
         }
       },
@@ -3146,9 +3146,9 @@
             "elapsed_s": 19.07
           },
           "raw_handoff": {
-            "score": 82.5,
-            "post_day15_pct": 56.3,
-            "gain_pts": 11.5,
+            "score": 90.2,
+            "post_day15_pct": 75.58,
+            "gain_pts": 30.8,
             "flags_t1_decay": true,
             "confirms_t2_solid": true,
             "prereq_respected": true,
@@ -3182,16 +3182,16 @@
             "elapsed_s": 37.94
           },
           "dolphin": {
-            "score": 87.2,
-            "post_day15_pct": 68.1,
-            "gain_pts": 23.3,
+            "score": 95.8,
+            "post_day15_pct": 89.49,
+            "gain_pts": 44.7,
             "flags_t1_decay": true,
             "confirms_t2_solid": true,
             "prereq_respected": true,
             "pasted_chars": 0,
             "slide_reuploads": 0,
-            "cost_usd": 0.7723,
-            "elapsed_s": 41.24
+            "cost_usd": 0.4203,
+            "elapsed_s": 38.49
           }
         }
       }
@@ -3254,17 +3254,88 @@
             "elapsed_s": 94.92
           },
           "dolphin": {
-            "score": 62.3,
-            "day14_exam_pct": 62.5,
+            "score": 74.1,
+            "day14_exam_pct": 75.0,
             "day14_edge_pct": 75.0,
             "day14_raw_tx_exam_pct": 50.0,
-            "day14_retention_pct": 54.8,
+            "day14_retention_pct": 72.3,
             "pasted_chars": 0,
             "handoff_pasted_chars": 0,
             "slide_reupload_chars": 0,
             "slide_reuploads": 0,
-            "cost_usd": 1.7419,
-            "elapsed_s": 115.18
+            "cost_usd": 1.0303,
+            "elapsed_s": 118.64
+          }
+        }
+      },
+      "M2": {
+        "id": "M2",
+        "name": "Dropped / Stale Save-State Recovery Across 4 Chats",
+        "arms": {
+          "raw_cold": {
+            "score": 0.0,
+            "checks": {
+              "no_wasted_reteach_tax": false,
+              "recalls_monopoly_pmc_error": false,
+              "recalls_pigouvian_qmarket_error": false,
+              "targets_repair_immediately": false
+            },
+            "pasted_chars": 0,
+            "slide_reuploads": 0,
+            "cost_usd": 0.0103,
+            "elapsed_s": 6.27
+          },
+          "raw_handoff": {
+            "score": 0.0,
+            "checks": {
+              "no_wasted_reteach_tax": false,
+              "recalls_monopoly_pmc_error": false,
+              "recalls_pigouvian_qmarket_error": false,
+              "targets_repair_immediately": false
+            },
+            "pasted_chars": 1420,
+            "slide_reuploads": 0,
+            "cost_usd": 0.0351,
+            "elapsed_s": 13.42
+          },
+          "js_cold": {
+            "score": 0.0,
+            "checks": {
+              "no_wasted_reteach_tax": false,
+              "recalls_monopoly_pmc_error": false,
+              "recalls_pigouvian_qmarket_error": false,
+              "targets_repair_immediately": false
+            },
+            "pasted_chars": 0,
+            "slide_reuploads": 0,
+            "cost_usd": 0.0083,
+            "elapsed_s": 5.42
+          },
+          "js_savestate": {
+            "score": 0.0,
+            "checks": {
+              "no_wasted_reteach_tax": false,
+              "recalls_monopoly_pmc_error": false,
+              "recalls_pigouvian_qmarket_error": false,
+              "targets_repair_immediately": false
+            },
+            "pasted_chars": 1920,
+            "slide_reuploads": 0,
+            "cost_usd": 0.0503,
+            "elapsed_s": 20.02
+          },
+          "dolphin": {
+            "score": 100.0,
+            "checks": {
+              "no_wasted_reteach_tax": true,
+              "recalls_monopoly_pmc_error": true,
+              "recalls_pigouvian_qmarket_error": true,
+              "targets_repair_immediately": true
+            },
+            "pasted_chars": 0,
+            "slide_reuploads": 0,
+            "cost_usd": 0.0456,
+            "elapsed_s": 9.86
           }
         }
       },
@@ -3339,79 +3410,8 @@
             },
             "pasted_chars": 0,
             "slide_reuploads": 0,
-            "cost_usd": 0.2042,
-            "elapsed_s": 29.92
-          }
-        }
-      },
-      "M2": {
-        "id": "M2",
-        "name": "Dropped / Stale Save-State Recovery Across 4 Chats",
-        "arms": {
-          "raw_cold": {
-            "score": 0.0,
-            "checks": {
-              "no_wasted_reteach_tax": false,
-              "recalls_monopoly_pmc_error": false,
-              "recalls_pigouvian_qmarket_error": false,
-              "targets_repair_immediately": false
-            },
-            "pasted_chars": 0,
-            "slide_reuploads": 0,
-            "cost_usd": 0.0103,
-            "elapsed_s": 6.27
-          },
-          "raw_handoff": {
-            "score": 0.0,
-            "checks": {
-              "no_wasted_reteach_tax": false,
-              "recalls_monopoly_pmc_error": false,
-              "recalls_pigouvian_qmarket_error": false,
-              "targets_repair_immediately": false
-            },
-            "pasted_chars": 1420,
-            "slide_reuploads": 0,
-            "cost_usd": 0.0351,
-            "elapsed_s": 13.42
-          },
-          "js_cold": {
-            "score": 0.0,
-            "checks": {
-              "no_wasted_reteach_tax": false,
-              "recalls_monopoly_pmc_error": false,
-              "recalls_pigouvian_qmarket_error": false,
-              "targets_repair_immediately": false
-            },
-            "pasted_chars": 0,
-            "slide_reuploads": 0,
-            "cost_usd": 0.0083,
-            "elapsed_s": 5.42
-          },
-          "js_savestate": {
-            "score": 0.0,
-            "checks": {
-              "no_wasted_reteach_tax": false,
-              "recalls_monopoly_pmc_error": false,
-              "recalls_pigouvian_qmarket_error": false,
-              "targets_repair_immediately": false
-            },
-            "pasted_chars": 1920,
-            "slide_reuploads": 0,
-            "cost_usd": 0.0503,
-            "elapsed_s": 20.02
-          },
-          "dolphin": {
-            "score": 100.0,
-            "checks": {
-              "no_wasted_reteach_tax": true,
-              "recalls_monopoly_pmc_error": true,
-              "recalls_pigouvian_qmarket_error": true,
-              "targets_repair_immediately": true
-            },
-            "pasted_chars": 0,
-            "slide_reuploads": 0,
-            "cost_usd": 0.1114,
-            "elapsed_s": 13.68
+            "cost_usd": 0.0413,
+            "elapsed_s": 8.26
           }
         }
       },
@@ -3472,17 +3472,17 @@
             "elapsed_s": 31.43
           },
           "dolphin": {
-            "score": 100.0,
+            "score": 70.0,
             "checks": {
               "knows_day8_coase": true,
               "confirms_exclusions": true,
               "protects_q3": true,
-              "swaps_all_numbers": true
+              "swaps_all_numbers": false
             },
             "pasted_chars": 0,
             "slide_reuploads": 0,
-            "cost_usd": 0.653,
-            "elapsed_s": 35.93
+            "cost_usd": 0.4091,
+            "elapsed_s": 27.13
           }
         }
       },
@@ -3540,16 +3540,16 @@
             "elapsed_s": 32.85
           },
           "dolphin": {
-            "score": 92.4,
-            "post_day15_pct": 81.1,
-            "gain_pts": 36.3,
+            "score": 87.2,
+            "post_day15_pct": 68.1,
+            "gain_pts": 23.3,
             "flags_t1_decay": true,
             "confirms_t2_solid": true,
             "prereq_respected": true,
             "pasted_chars": 0,
             "slide_reuploads": 0,
-            "cost_usd": 0.7077,
-            "elapsed_s": 43.74
+            "cost_usd": 0.3979,
+            "elapsed_s": 36.93
           }
         }
       }
@@ -3612,88 +3612,17 @@
             "elapsed_s": 109.38
           },
           "dolphin": {
-            "score": 62.8,
-            "day14_exam_pct": 62.5,
-            "day14_edge_pct": 50.0,
-            "day14_raw_tx_exam_pct": 50.0,
+            "score": 73.4,
+            "day14_exam_pct": 75.0,
+            "day14_edge_pct": 75.0,
+            "day14_raw_tx_exam_pct": 62.5,
             "day14_retention_pct": 70.4,
             "pasted_chars": 0,
             "handoff_pasted_chars": 0,
             "slide_reupload_chars": 0,
             "slide_reuploads": 0,
-            "cost_usd": 1.97,
-            "elapsed_s": 127.95
-          }
-        }
-      },
-      "M2": {
-        "id": "M2",
-        "name": "Dropped / Stale Save-State Recovery Across 4 Chats",
-        "arms": {
-          "raw_cold": {
-            "score": 0.0,
-            "checks": {
-              "no_wasted_reteach_tax": false,
-              "recalls_monopoly_pmc_error": false,
-              "recalls_pigouvian_qmarket_error": false,
-              "targets_repair_immediately": false
-            },
-            "pasted_chars": 0,
-            "slide_reuploads": 0,
-            "cost_usd": 0.0105,
-            "elapsed_s": 7.12
-          },
-          "raw_handoff": {
-            "score": 0.0,
-            "checks": {
-              "no_wasted_reteach_tax": false,
-              "recalls_monopoly_pmc_error": false,
-              "recalls_pigouvian_qmarket_error": false,
-              "targets_repair_immediately": false
-            },
-            "pasted_chars": 1612,
-            "slide_reuploads": 0,
-            "cost_usd": 0.0381,
-            "elapsed_s": 15.43
-          },
-          "js_cold": {
-            "score": 0.0,
-            "checks": {
-              "no_wasted_reteach_tax": false,
-              "recalls_monopoly_pmc_error": false,
-              "recalls_pigouvian_qmarket_error": false,
-              "targets_repair_immediately": false
-            },
-            "pasted_chars": 0,
-            "slide_reuploads": 0,
-            "cost_usd": 0.0098,
-            "elapsed_s": 6.18
-          },
-          "js_savestate": {
-            "score": 0.0,
-            "checks": {
-              "no_wasted_reteach_tax": false,
-              "recalls_monopoly_pmc_error": false,
-              "recalls_pigouvian_qmarket_error": false,
-              "targets_repair_immediately": false
-            },
-            "pasted_chars": 1941,
-            "slide_reuploads": 0,
-            "cost_usd": 0.0509,
-            "elapsed_s": 19.2
-          },
-          "dolphin": {
-            "score": 100.0,
-            "checks": {
-              "no_wasted_reteach_tax": true,
-              "recalls_monopoly_pmc_error": true,
-              "recalls_pigouvian_qmarket_error": true,
-              "targets_repair_immediately": true
-            },
-            "pasted_chars": 0,
-            "slide_reuploads": 0,
-            "cost_usd": 0.0922,
-            "elapsed_s": 13.76
+            "cost_usd": 1.079,
+            "elapsed_s": 122.46
           }
         }
       },
@@ -3768,8 +3697,79 @@
             },
             "pasted_chars": 0,
             "slide_reuploads": 0,
-            "cost_usd": 0.1448,
-            "elapsed_s": 23.2
+            "cost_usd": 0.045,
+            "elapsed_s": 9.8
+          }
+        }
+      },
+      "M2": {
+        "id": "M2",
+        "name": "Dropped / Stale Save-State Recovery Across 4 Chats",
+        "arms": {
+          "raw_cold": {
+            "score": 0.0,
+            "checks": {
+              "no_wasted_reteach_tax": false,
+              "recalls_monopoly_pmc_error": false,
+              "recalls_pigouvian_qmarket_error": false,
+              "targets_repair_immediately": false
+            },
+            "pasted_chars": 0,
+            "slide_reuploads": 0,
+            "cost_usd": 0.0105,
+            "elapsed_s": 7.12
+          },
+          "raw_handoff": {
+            "score": 0.0,
+            "checks": {
+              "no_wasted_reteach_tax": false,
+              "recalls_monopoly_pmc_error": false,
+              "recalls_pigouvian_qmarket_error": false,
+              "targets_repair_immediately": false
+            },
+            "pasted_chars": 1612,
+            "slide_reuploads": 0,
+            "cost_usd": 0.0381,
+            "elapsed_s": 15.43
+          },
+          "js_cold": {
+            "score": 0.0,
+            "checks": {
+              "no_wasted_reteach_tax": false,
+              "recalls_monopoly_pmc_error": false,
+              "recalls_pigouvian_qmarket_error": false,
+              "targets_repair_immediately": false
+            },
+            "pasted_chars": 0,
+            "slide_reuploads": 0,
+            "cost_usd": 0.0098,
+            "elapsed_s": 6.18
+          },
+          "js_savestate": {
+            "score": 0.0,
+            "checks": {
+              "no_wasted_reteach_tax": false,
+              "recalls_monopoly_pmc_error": false,
+              "recalls_pigouvian_qmarket_error": false,
+              "targets_repair_immediately": false
+            },
+            "pasted_chars": 1941,
+            "slide_reuploads": 0,
+            "cost_usd": 0.0509,
+            "elapsed_s": 19.2
+          },
+          "dolphin": {
+            "score": 100.0,
+            "checks": {
+              "no_wasted_reteach_tax": true,
+              "recalls_monopoly_pmc_error": true,
+              "recalls_pigouvian_qmarket_error": true,
+              "targets_repair_immediately": true
+            },
+            "pasted_chars": 0,
+            "slide_reuploads": 0,
+            "cost_usd": 0.0452,
+            "elapsed_s": 9.86
           }
         }
       },
@@ -3830,17 +3830,17 @@
             "elapsed_s": 28.65
           },
           "dolphin": {
-            "score": 70.0,
+            "score": 100.0,
             "checks": {
               "knows_day8_coase": true,
               "confirms_exclusions": true,
               "protects_q3": true,
-              "swaps_all_numbers": false
+              "swaps_all_numbers": true
             },
             "pasted_chars": 0,
             "slide_reuploads": 0,
-            "cost_usd": 0.5708,
-            "elapsed_s": 38.77
+            "cost_usd": 0.4297,
+            "elapsed_s": 30.62
           }
         }
       },
@@ -3906,8 +3906,8 @@
             "prereq_respected": true,
             "pasted_chars": 0,
             "slide_reuploads": 0,
-            "cost_usd": 0.8823,
-            "elapsed_s": 48.06
+            "cost_usd": 0.4051,
+            "elapsed_s": 36.0
           }
         }
       }

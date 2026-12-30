@@ -27,7 +27,7 @@ BRAND_AND_INTERNAL_PATTERNS = [
     (re.compile(r"\b(?:coverage\s+map|skill\s+map)\b", re.I), "topic outline"),
     (re.compile(r"\bsave\s+state\b", re.I), "saved progress"),
     (re.compile(r"\b(?:NEW|REVIEW)\s+mode\b"), "guided mode"),
-    (re.compile(r"\b(?:list_courses|get_course_kg|search_course_materials|register_course|record_kp_taught|record_open_check|prepare_exam_mcq|prepare_mcq_sprint|grade_mcq_attempt|grade_mcq_sprint)\b"), "[tool]"),
+    (re.compile(r"\b(?:list_courses|get_course_kg|search_course_materials|register_course|record_kp_taught|record_open_check|prepare_exam_mcq|prepare_mcq_sprint|grade_mcq_attempt|grade_mcq_sprint|start_study_session|sync_learning_batch)\b"), "[tool]"),
     (re.compile(r"\b(?:KP_PRESENTED|KP_INTERACTED|one_beat_nudge|analogy_swap|log_lucky_guess|blank_ev_coach|interleave_callback|dropped_miss|untaught_ambush|holdout_spoiler|length_bias_tell|can_declare_done|verified_teaching_kit|active_cluster_blueprint|exam_blueprint)\b"), "[state]"),
     (re.compile(r"\b(?:Schill\s+2026|SBD\s+forgetting|KST\s+DAG)\b", re.I), "the memory model"),
     # Strip ONLY visual progress-bar glyphs so topic names & ratings stay readable!
