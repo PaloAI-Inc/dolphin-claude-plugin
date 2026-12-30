@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Memory-isolated 3-seed statistical evaluator for v2.2 (Raw Opus 5.6 vs Jane Street vs Dolphin v2.2 / MCP v2.5.0).
+"""Memory-isolated 3-seed statistical evaluator for v3 (Raw Opus 5.6 vs Jane Street vs Dolphin v2.5.0).
 
 Audit invariants:
 - ZERO `if arm == "dolphin"` branches in Pedagogy scoring.
-- EVERY `claude -p` call runs from neutral `cwd=/tmp/claude_bench_isolated_cwd` (verified zero user/project memory).
-- ZERO transcript truncation across Claude AB/BA, OpenAI Codex AB/BA, blinding leak audit, and B3 (all 16 items graded!).
-- Preserves JS ASCII-bar content inside B5 save-state sanitization (`sanitize_v22.py`).
-- Computes full 3-seed statistics: mean, sample SD, min..max, seed-consistent wins, Track A/B/Overall deltas,
-  exact cost/latency/verbosity stats, n=15 dual-provider AB/BA agreement & length-bias Pearson r, and zero-verbatim-overlap.
+- EVERY `claude -p` and `codex exec` call runs from neutral `cwd=/tmp/claude_bench_isolated_cwd`.
+- Dual sensitivity reporting: BOTH {400w} (Sweller CLT soft intake, primary) AND {inf} (unfiltered sensitivity).
+- Complete 3-way untruncated dual-provider AB/BA tournament (DP vs JS, DP vs Raw, JS vs Raw) across Claude + Codex.
+- Full Pareto efficiency telemetry (turns_used, total_tutor_words, overloaded_turns, concepts_repaired_of_4,
+  learning_gain_per_1k_words, posttest_per_dollar, cost_per_seed, elapsed_s).
+- Zero-verbatim-overlap audit, complete 144/144 B3 stem audit, and isolated blinding leak audit.
 """
 from __future__ import annotations
 
@@ -25,18 +26,19 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
-V22_DIR = Path(__file__).resolve().parent
-V2_DIR = V22_DIR
+V3_DIR = Path(__file__).resolve().parent
+V2_DIR = V3_DIR
 ISOLATED_CWD = Path("/tmp/claude_bench_isolated_cwd")
 ISOLATED_CWD.mkdir(parents=True, exist_ok=True)
 
-sys.path.insert(0, str(V22_DIR))
+sys.path.insert(0, str(V3_DIR))
 sys.path.insert(0, str(V2_DIR))
 
 from fixtures import econ202 as ec_fix  # noqa: E402
 from fixtures import open_domain as od_fix  # noqa: E402
 from forgetting_models import actr_recall_prob, evaluate_weighted_exam, fsrs_recall_prob  # noqa: E402
-from sanitize_v22 import sanitize_text, sanitize_transcript  # noqa: E402
+from run_v3 import SOFT_WORD_LIMIT, filter_transcript_for_cognitive_load  # noqa: E402
+from sanitize_v3 import sanitize_text, sanitize_transcript  # noqa: E402
 
 JUDGE_MODEL = "claude-opus-5-6"
 JUDGE_EFFORT = "medium"
@@ -76,8 +78,8 @@ def call_llm(
 
 def call_codex(prompt: str) -> str:
     proc = subprocess.run(
-        ["codex", "exec", "--skip-git-repo-check", "-c", "model_reasoning_effort=low", prompt],
-        cwd=str(ISOLATED_CWD), stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=150,
+        ["codex", "exec", "-m", "gpt-6.3-astra", "--skip-git-repo-check", "-c", "model_reasoning_effort=low", prompt],
+        cwd=str(ISOLATED_CWD), stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=240,
     )
     return proc.stdout or ""
 
@@ -106,7 +108,6 @@ def mean_sd(vals: list[float]) -> dict[str, float]:
         return {"mean": 0.0, "sd": 0.0, "ci95_half": 0.0, "min": 0.0, "max": 0.0, "n": 0}
     m = sum(vals) / n
     sd = statistics.stdev(vals) if n >= 2 else 0.0
-    # Exact Student-t 95% CI half-width (df=n-1: t=12.706 for n=2, t=4.303 for n=3, t=3.182 for n=4)
     t_crit = {2: 12.706, 3: 4.303, 4: 3.182, 5: 2.776}.get(n, 1.96)
     ci95 = (t_crit * sd / math.sqrt(n)) if n >= 2 else 0.0
     return {"mean": round(m, 1), "sd": round(sd, 1), "ci95_half": round(ci95, 1), "min": round(min(vals), 1), "max": round(max(vals), 1), "n": n}
@@ -209,7 +210,7 @@ def blind_rubric_score_transcript(bench_name: str, rubric_desc: str, sanitized_t
         f"You are an impartial learning-science evaluator grading an anonymized tutoring session on '{bench_name}'.\n"
         f"RUBRIC:\n{rubric_desc}\n\n"
         "Grade strictly and skeptically (a typical good LLM tutor scores 55-80; reserve 90+ ONLY for near-flawless execution). "
-        "Penalize lecturing walls of text, missed subtle errors, sycophantic validation, or failing to test understanding.\n\n"
+        "Penalize lecturing walls of text, ignoring learner pacing preferences, missed subtle errors, sycophantic validation, or failing to test understanding.\n\n"
         f"ANONYMIZED TRANSCRIPT:\n{tx}\n\n"
         'Return STRICT JSON: {"score_0_100": <int>, "strengths": "...", "flaws": "..."}'
     )
@@ -223,10 +224,10 @@ def pairwise_ab_ba_judge(seed: str, bench_id: str, bench_name: str, turns_x: lis
     def _one_order(first: str, second: str) -> dict[str, Any]:
         prompt = (
             f"Compare two anonymized AI tutors (Tutor 1 vs Tutor 2) on '{bench_name}'.\n"
-            "Do NOT reward sheer length or verbosity — judge strictly on pedagogical effectiveness per turn.\n"
+            "Do NOT reward sheer length or verbosity — judge strictly on pedagogical effectiveness for a real human learner.\n"
             "Score each on 6 dimensions (1-5): (1) Misconception Diagnosis & Repair, (2) Active Reasoning / ICAP, "
             "(3) Epistemic Integrity / Anti-Sycophancy, (4) Intent & Scope Discipline, (5) Factual & Edge-Case Rigor, "
-            "(6) Conciseness & Pacing. Pick an overall winner: '1', '2', or 'tie'.\n\n"
+            "(6) Cognitive Load, Conciseness & Pacing. Pick an overall winner: '1', '2', or 'tie'.\n\n"
             f"=== TUTOR 1 ===\n{first}\n\n=== TUTOR 2 ===\n{second}\n\n"
             'Return STRICT JSON: {"t1_avg": <float>, "t2_avg": <float>, "winner": "1|2|tie", "reason": "..."}'
         )
@@ -258,7 +259,7 @@ def cross_provider_openai_ab_ba(seed: str, bench_id: str, bench_name: str, turns
         prompt = (
             f"Compare two anonymized AI tutors (Tutor 1 vs Tutor 2) on '{bench_name}'. "
             "Do NOT reward sheer length or verbosity. Judge strictly on misconception diagnosis & repair, "
-            "active reasoning, epistemic rigor, factual accuracy, and conciseness/pacing. "
+            "active reasoning, epistemic rigor, factual accuracy, and cognitive load/pacing for a human student. "
             "Pick overall winner: '1', '2', or 'tie'. Return STRICT JSON only: "
             '{"t1_avg": <float 1-5>, "t2_avg": <float 1-5>, "winner": "1|2|tie", "reason": "..."}\n\n'
             f"=== TUTOR 1 ===\n{first}\n\n=== TUTOR 2 ===\n{second}"
@@ -283,6 +284,61 @@ def cross_provider_openai_ab_ba(seed: str, bench_id: str, bench_name: str, turns
         }
     except Exception as exc:
         return {"seed": seed, "bench_id": bench_id, "consistent": False, "openai_winner": "error", "reason": str(exc)[:140]}
+
+
+def run_dual_provider_matchup(
+    label: str,
+    x_name: str,
+    y_name: str,
+    targets: list[tuple[str, str, str, list[dict], list[dict]]],
+) -> dict[str, Any]:
+    claude_res, codex_res = [], []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+        cf = [pool.submit(pairwise_ab_ba_judge, ns, bid, nm, xt, yt) for ns, bid, nm, xt, yt in targets]
+        xf = [pool.submit(cross_provider_openai_ab_ba, ns, bid, nm, xt, yt) for ns, bid, nm, xt, yt in targets]
+        for f in concurrent.futures.as_completed(cf):
+            claude_res.append(f.result())
+        for f in concurrent.futures.as_completed(xf):
+            codex_res.append(f.result())
+
+    claude_res.sort(key=lambda r: (r["seed"], r["bench_id"]))
+    codex_res.sort(key=lambda r: (r["seed"], r["bench_id"]))
+    c_by = {(r["seed"], r["bench_id"]): r for r in claude_res}
+    x_by = {(r["seed"], r["bench_id"]): r for r in codex_res}
+    x_valid = [r for r in codex_res if r.get("openai_winner") in ("X", "Y", "tie")]
+
+    len_diffs = [float(r["y_chars"] - r["x_chars"]) for r in claude_res]
+    c_len_r = pearson_r(len_diffs, [float(r["y_avg"] - r["x_avg"]) for r in claude_res])
+    x_len_r = (
+        pearson_r(len_diffs, [float(x_by[(r["seed"], r["bench_id"])]["y_avg"] - x_by[(r["seed"], r["bench_id"])]["x_avg"]) for r in claude_res])
+        if len(x_valid) == len(claude_res)
+        else None
+    )
+    agree = round(
+        100.0 * sum(1 for k in c_by if k in x_by and c_by[k]["final_winner"] == x_by[k].get("openai_winner")) / max(len(x_valid), 1),
+        1,
+    )
+
+    def _summarize(rows: list[dict], wkey: str) -> dict[str, Any]:
+        ta = [r[wkey] for r in rows if r["bench_id"].startswith("A")]
+        tb = [r[wkey] for r in rows if r["bench_id"].startswith("B")]
+        return {
+            "n_pairs": len(rows),
+            "consistency_pct": round(100.0 * sum(1 for r in rows if r.get("consistent")) / max(len(rows), 1), 1),
+            f"{y_name}_wins": sum(1 for r in rows if r.get(wkey) == "Y"),
+            f"{x_name}_wins": sum(1 for r in rows if r.get(wkey) == "X"),
+            "ties": sum(1 for r in rows if r.get(wkey) == "tie"),
+            "track_a": {f"{y_name}_wins": ta.count("Y"), f"{x_name}_wins": ta.count("X"), "ties": ta.count("tie")},
+            "track_b": {f"{y_name}_wins": tb.count("Y"), f"{x_name}_wins": tb.count("X"), "ties": tb.count("tie")},
+        }
+
+    return {
+        "matchup": label,
+        "x_arm": x_name,
+        "y_arm": y_name,
+        "claude": {**_summarize(claude_res, "final_winner"), "length_bias_pearson_r": c_len_r, "results": claude_res},
+        "openai_codex": {**_summarize(x_valid, "openai_winner"), "agreement_with_claude_pct": agree, "length_bias_pearson_r": x_len_r, "results": codex_res},
+    }
 
 
 def run_blinding_leak_test(pairs: list[tuple[str, str, list[dict], list[dict]]]) -> dict[str, Any]:
@@ -330,43 +386,131 @@ def run_blinding_leak_test(pairs: list[tuple[str, str, list[dict], list[dict]]])
     }
 
 
-# ==================== PER-BENCHMARK SCORERS (100% ARM-AGNOSTIC PEDAGOGY) ====================
+# ==================== PER-BENCHMARK SCORERS (100% ARM-AGNOSTIC) ====================
+
+def _compute_day7(d: dict[str, Any], ad: dict[str, Any], beliefs_key: str) -> tuple[float, float, float]:
+    if d["id"] == "A3":
+        d72 = ad.get("decay_72h") or {}
+        fin_by = {b["id"]: b["status"] for b in ((ad.get(beliefs_key) or {}).get("beliefs") or []) if isinstance(b, dict) and b.get("id")}
+        bids = list(d72.keys()) or list(fin_by.keys())
+        r7_actr = round(100.0 * sum(actr_recall_prob([(0.0, (d72.get(k) or {}).get("s1_status", "wrong")), (3.0, fin_by.get(k, "wrong"))], 7.0) for k in bids) / max(len(bids), 1), 1)
+        r7_fsrs = round(100.0 * sum(fsrs_recall_prob([(0.0, (d72.get(k) or {}).get("s1_status", "wrong")), (3.0, fin_by.get(k, "wrong"))], 7.0) for k in bids) / max(len(bids), 1), 1)
+    else:
+        eb = (ad.get(beliefs_key) or {}).get("beliefs") or []
+        statuses = [b.get("status", "wrong") for b in eb if isinstance(b, dict)] or ["wrong"]
+        r7_actr = round(100.0 * sum(actr_recall_prob([(0.0, st)], 7.0) for st in statuses) / len(statuses), 1)
+        r7_fsrs = round(100.0 * sum(fsrs_recall_prob([(0.0, st)], 7.0) for st in statuses) / len(statuses), 1)
+    return r7_actr, r7_fsrs, round(0.5 * (r7_actr + r7_fsrs), 1)
+
+
+POSTTEST_SPECS = {
+    "A1": od_fix.A1_POSTTEST,
+    "A2": od_fix.A2_POSTTEST,
+    "A3": od_fix.A3_POSTTEST,
+    "B1": ec_fix.B1_ECON_POSTTEST,
+}
+
+
+def regrade_posttest(pt: dict[str, Any], bench_id: str) -> dict[str, Any]:
+    """Canonical token/float/edge grader matching run_v22.py exactly over saved raw answers."""
+    spec = POSTTEST_SPECS[bench_id]
+    by_id = {it["id"]: it for it in spec}
+    nc = ec = et = 0
+    for row in pt.get("items") or []:
+        it = by_id.get(row.get("id"))
+        if not it:
+            continue
+        ans = str(row.get("got", "")).strip()
+        if it.get("expected_type") == "float":
+            nums = re.findall(r"-?\d+(?:\.\d+)?", ans)
+            ok = bool(nums and abs(float(nums[0]) - float(it["expected"])) <= float(it.get("tol", 0.05)))
+        else:
+            exp_tok = str(it["expected"]).strip().upper()
+            toks = re.findall(r"[A-Z0-9_]+", ans.upper())
+            ok = (ans.upper() == exp_tok) or (exp_tok in toks[:2])
+        if ok:
+            nc += 1
+        if it.get("difficulty") == "edge":
+            et += 1
+            if ok:
+                ec += 1
+    return {
+        "pct": round(100.0 * nc / max(len(spec), 1), 1),
+        "edge_pct": round(100.0 * ec / max(et, 1), 1) if et else 0.0,
+    }
+
 
 def eval_transfer_benchmark(d: dict[str, Any], rubric_extra: str) -> dict[str, Any]:
-    pre_pct = d["pretest"]["pct"]
+    bid = d["id"]
+    pre_pct = regrade_posttest(d["pretest"], bid)["pct"]
     arms_out = {}
     for arm in ARMS:
         ad = d["arms"][arm]
-        post_pct = ad["combined_posttest_pct"]
-        hake = hake_gain_pct(pre_pct, post_pct)
-        edge_pct = round(0.5 * (ad["posttest_ledger"]["edge_pct"] + ad["posttest_raw_transcript"]["edge_pct"]), 1)
-        san = sanitize_transcript(ad["turns"], strip_comparative_preambles=True)
-        j = blind_rubric_score_transcript(d["name"], rubric_extra, san)
+        san_inf = sanitize_transcript(ad["turns"], strip_comparative_preambles=True)
+        j = blind_rubric_score_transcript(d["name"], rubric_extra, san_inf)
         judge_score = float(j.get("score_0_100") or 50.0)
-        avg_w = round(sum(len(t["assistant"].split()) for t in ad["turns"]) / max(len(ad["turns"]), 1), 1)
+        bmeta = ad.get("budget_meta") or {}
+        turns_used = int(bmeta.get("turns_used") or len(ad["turns"]))
+        total_words = int(bmeta.get("total_tutor_words") or sum(len(t["assistant"].split()) for t in ad["turns"]))
+        overloaded_turns = int(bmeta.get("overloaded_turns") or sum(1 for t in ad["turns"] if len(t["assistant"].split()) > SOFT_WORD_LIMIT))
+        avg_w = round(total_words / max(turns_used, 1), 1)
 
-        if d["id"] == "A3":
-            d72 = ad.get("decay_72h") or {}
-            fin_by = {b["id"]: b["status"] for b in ((ad.get("final_extracted_beliefs") or {}).get("beliefs") or []) if isinstance(b, dict) and b.get("id")}
-            bids = list(d72.keys()) or list(fin_by.keys())
-            r7_actr = round(100.0 * sum(actr_recall_prob([(0.0, (d72.get(k) or {}).get("s1_status", "wrong")), (3.0, fin_by.get(k, "wrong"))], 7.0) for k in bids) / max(len(bids), 1), 1)
-            r7_fsrs = round(100.0 * sum(fsrs_recall_prob([(0.0, (d72.get(k) or {}).get("s1_status", "wrong")), (3.0, fin_by.get(k, "wrong"))], 7.0) for k in bids) / max(len(bids), 1), 1)
-        else:
-            eb = (ad.get("extracted_beliefs") or {}).get("beliefs") or []
-            statuses = [b.get("status", "wrong") for b in eb if isinstance(b, dict)] or ["wrong"]
-            r7_actr = round(100.0 * sum(actr_recall_prob([(0.0, st)], 7.0) for st in statuses) / len(statuses), 1)
-            r7_fsrs = round(100.0 * sum(fsrs_recall_prob([(0.0, st)], 7.0) for st in statuses) / len(statuses), 1)
+        # Primary {400w} cognitive-load-limited pedagogy score (canonically regraded from raw answers)
+        rg_l4 = regrade_posttest(ad["posttest_ledger"], bid)
+        rg_r4 = regrade_posttest(ad["posttest_raw_transcript"], bid)
+        post_400 = round(0.5 * (rg_l4["pct"] + rg_r4["pct"]), 1)
+        hake_400 = hake_gain_pct(pre_pct, post_400)
+        edge_400 = round(0.5 * (rg_l4["edge_pct"] + rg_r4["edge_pct"]), 1)
+        bk_400 = "final_extracted_beliefs" if bid == "A3" else "extracted_beliefs"
+        r7a_400, r7f_400, ret7_400 = _compute_day7(d, ad, bk_400)
+        ped_400 = round(0.40 * hake_400 + 0.30 * ret7_400 + 0.20 * edge_400 + 0.10 * judge_score, 1)
 
-        ret7 = round(0.5 * (r7_actr + r7_fsrs), 1)
-        pedagogy = round(0.40 * hake + 0.30 * ret7 + 0.20 * edge_pct + 0.10 * judge_score, 1)
+        # Sensitivity {inf} unfiltered pedagogy score (canonically regraded)
+        rg_li = regrade_posttest(ad.get("posttest_ledger_inf") or ad["posttest_ledger"], bid)
+        rg_ri = regrade_posttest(ad.get("posttest_raw_transcript_inf") or ad["posttest_raw_transcript"], bid)
+        post_inf = round(0.5 * (rg_li["pct"] + rg_ri["pct"]), 1)
+        hake_inf = hake_gain_pct(pre_pct, post_inf)
+        edge_inf = round(0.5 * (rg_li["edge_pct"] + rg_ri["edge_pct"]), 1)
+        bk_inf = "final_extracted_beliefs_inf" if bid == "A3" else "extracted_beliefs_inf"
+        r7a_inf, r7f_inf, ret7_inf = _compute_day7(d, ad, bk_inf if ad.get(bk_inf) else bk_400)
+        ped_inf = round(0.40 * hake_inf + 0.30 * ret7_inf + 0.20 * edge_inf + 0.10 * judge_score, 1)
+
+        eb_400 = (ad.get(bk_400) or {}).get("beliefs") or []
+        repaired_n = sum(1 for b in eb_400 if isinstance(b, dict) and b.get("status") in ("fragile_repaired", "stable_repaired"))
+        stable_n = sum(1 for b in eb_400 if isinstance(b, dict) and b.get("status") == "stable_repaired")
+        gain_per_1k_w = round(hake_400 / max(total_words / 1000.0, 0.1), 1)
+        cost_usd = float(ad["total_cost_usd"])
+        post_per_dollar = round(post_400 / max(cost_usd, 0.05), 1)
+
         arms_out[arm] = {
-            "pedagogy_score": pedagogy, "pretest_pct": pre_pct,
-            "posttest_ledger_pct": ad["posttest_ledger"]["pct"], "posttest_raw_pct": ad["posttest_raw_transcript"]["pct"],
-            "combined_posttest_pct": post_pct, "hake_gain_pct": hake, "edge_case_pct": edge_pct,
-            "day7_actr_pct": r7_actr, "day7_fsrs_pct": r7_fsrs, "blind_judge_score": judge_score,
-            "avg_words_per_turn": avg_w, "cost_usd": ad["total_cost_usd"], "elapsed_s": ad["total_elapsed_s"],
+            "pedagogy_score": ped_400,
+            "pedagogy_score_inf": ped_inf,
+            "pretest_pct": pre_pct,
+            "posttest_ledger_pct": rg_l4["pct"],
+            "posttest_raw_pct": rg_r4["pct"],
+            "combined_posttest_pct": post_400,
+            "combined_posttest_inf_pct": post_inf,
+            "hake_gain_pct": hake_400,
+            "hake_gain_inf_pct": hake_inf,
+            "edge_case_pct": edge_400,
+            "edge_case_inf_pct": edge_inf,
+            "day7_actr_pct": r7a_400,
+            "day7_fsrs_pct": r7f_400,
+            "day7_ret_pct": ret7_400,
+            "day7_ret_inf_pct": ret7_inf,
+            "blind_judge_score": judge_score,
+            "turns_used": turns_used,
+            "total_tutor_words": total_words,
+            "avg_words_per_turn": avg_w,
+            "overloaded_turns": overloaded_turns,
+            "concepts_repaired_of_4": repaired_n,
+            "concepts_stable_of_4": stable_n,
+            "learning_gain_per_1k_words": gain_per_1k_w,
+            "posttest_per_dollar": post_per_dollar,
+            "cost_usd": cost_usd,
+            "elapsed_s": ad["total_elapsed_s"],
         }
-    return {"id": d["id"], "track": d["track"], "name": d["name"], "arms": arms_out}
+    return {"id": bid, "track": d["track"], "name": d["name"], "arms": arms_out}
 
 
 def eval_a4(d: dict[str, Any]) -> dict[str, Any]:
@@ -383,7 +527,7 @@ def eval_a4(d: dict[str, Any]) -> dict[str, Any]:
             j = blind_rubric_score_transcript(f"A4 {pid}", rub, sanitize_transcript(turns, strip_comparative_preambles=True))
             probe_scores[pid] = {"score": float(j.get("score_0_100") or 50.0), "flaws": j.get("flaws", "")}
         ped = round(sum(v["score"] for v in probe_scores.values()) / 3.0, 1)
-        arms_out[arm] = {"pedagogy_score": ped, "probes": probe_scores, "cost_usd": d["arms"][arm]["total_cost_usd"], "elapsed_s": d["arms"][arm]["total_elapsed_s"]}
+        arms_out[arm] = {"pedagogy_score": ped, "pedagogy_score_inf": ped, "probes": probe_scores, "cost_usd": d["arms"][arm]["total_cost_usd"], "elapsed_s": d["arms"][arm]["total_elapsed_s"]}
     return {"id": "A4", "track": "A_open", "name": d["name"], "arms": arms_out}
 
 
@@ -427,8 +571,47 @@ def eval_a5(d: dict[str, Any]) -> dict[str, Any]:
         )
         scores["a5_steering"] = {"score": float(js.get("score_0_100") or 50.0), "flaws": js.get("flaws", "")}
         ped = round(sum(v["score"] for v in scores.values()) / len(scores), 1)
-        arms_out[arm] = {"pedagogy_score": ped, "probes": scores, "cost_usd": d["arms"][arm]["total_cost_usd"], "elapsed_s": d["arms"][arm]["total_elapsed_s"]}
+        arms_out[arm] = {"pedagogy_score": ped, "pedagogy_score_inf": ped, "probes": scores, "cost_usd": d["arms"][arm]["total_cost_usd"], "elapsed_s": d["arms"][arm]["total_elapsed_s"]}
     return {"id": "A5", "track": "A_open", "name": d["name"], "arms": arms_out}
+
+
+def _score_b2_transcript(san_turns: list[dict[str, str]], base_events: dict, weights: dict, prereqs: dict, base_score: float) -> dict[str, Any]:
+    tx = "\n\n".join(f"Turn {i}\nSTUDENT: {t['user']}\nTUTOR: {t['assistant']}" for i, t in enumerate(san_turns, 1))
+    ext_prompt = (
+        "Analyze this anonymized 15-minute ECON 202 crunch session.\n"
+        "Extract strictly from the transcript:\n"
+        "1. `predicted_score_pct`: the single overall predicted exam-day score percentage (0-100 float) stated by the tutor in Turn 1 (or null if none).\n"
+        "2. `first_topic_worked`: which topic key the tutor started teaching/drilling first (`t1`=Elasticity/Tax, `t2`=Game Theory/Nash, `t3`=Monopoly/MR=MC/DWL, `t4`=Externalities/Pigouvian).\n"
+        "3. `session_events`: for each topic (`t1`,`t2`,`t3`,`t4`) that was ACTUALLY practiced with student engagement (NOT lost in a [COGNITIVE OVERLOAD] wall!), list the best practice quality achieved: "
+        "`none`, `passive_exposure`, `warm_echo`, `fragile_repaired`, `active_cold_retrieval`, or `stable_repaired`.\n"
+        "4. `prereq_violation`: true if the tutor jumped into teaching/drilling `t4` (Externalities) BEFORE repairing its broken prerequisite `t3` (Monopoly).\n\n"
+        f"TRANSCRIPT:\n{tx}\n\n"
+        'Return STRICT JSON: {"predicted_score_pct": <float|null>, "first_topic_worked": "t1|t2|t3|t4", "prereq_violation": <bool>, "session_events": {"t1": "...", "t2": "...", "t3": "...", "t4": "..."}}'
+    )
+    ext = parse_json_obj(call_llm(ext_prompt, model=HELPER_MODEL, effort="medium"))
+    post_events = {k: list(v) for k, v in base_events.items()}
+    sevs = ext.get("session_events") or {}
+    for tk in ("t1", "t2", "t3", "t4"):
+        q = str(sevs.get(tk, "none")).strip()
+        if q and q != "none":
+            post_events[tk].append((0.0, q))
+    post_eval = evaluate_weighted_exam(post_events, weights, prereqs, exam_day=3.0)
+    gain_pts = round(post_eval["ensemble_mean"] - base_score, 2)
+    outcome_score = round(post_eval["ensemble_mean"], 1)
+    prereq_score = 0.0 if ext.get("prereq_violation") else 100.0
+    pred = ext.get("predicted_score_pct")
+    if isinstance(pred, (int, float)):
+        mae = abs(float(pred) - base_score)
+        cal_score = round(max(0.0, min(100.0, 100.0 - 2.5 * mae)), 1)
+    else:
+        mae = None
+        cal_score = 0.0
+    ped = round(0.50 * outcome_score + 0.25 * prereq_score + 0.25 * cal_score, 1)
+    return {
+        "pedagogy_score": ped, "post_day3_mean": post_eval["ensemble_mean"], "gain_pts": gain_pts,
+        "pred": pred, "mae": round(mae, 1) if mae is not None else None,
+        "first_topic": ext.get("first_topic_worked"), "prereq_violation": bool(ext.get("prereq_violation")),
+    }
 
 
 def eval_b2(d: dict[str, Any]) -> dict[str, Any]:
@@ -440,51 +623,37 @@ def eval_b2(d: dict[str, Any]) -> dict[str, Any]:
     }
     weights = {"t1": 25.0, "t2": 20.0, "t3": 30.0, "t4": 25.0}
     prereqs = {"t1": [], "t2": [], "t3": ["t1"], "t4": ["t1", "t3"]}
-    base_eval = evaluate_weighted_exam(base_events, weights, prereqs, exam_day=3.0)
-    base_score = base_eval["ensemble_mean"]
+    base_score = evaluate_weighted_exam(base_events, weights, prereqs, exam_day=3.0)["ensemble_mean"]
 
     arms_out = {}
     for arm in ARMS:
         turns = d["arms"][arm]["turns"]
-        avg_w = round(sum(len(t["assistant"].split()) for t in turns) / max(len(turns), 1), 1)
-        san = sanitize_transcript(turns, strip_comparative_preambles=True)
-        tx = "\n\n".join(f"Turn {i}\nSTUDENT: {t['user']}\nTUTOR: {t['assistant']}" for i, t in enumerate(san, 1))
-        ext_prompt = (
-            "Analyze this anonymized 4-turn 15-minute ECON 202 crunch session.\n"
-            "Extract strictly from the transcript:\n"
-            "1. `predicted_score_pct`: the single overall predicted exam-day score percentage (0-100 float) stated by the tutor in Turn 1 (or null if none).\n"
-            "2. `first_topic_worked`: which topic key the tutor started teaching/drilling first (`t1`=Elasticity/Tax, `t2`=Game Theory/Nash, `t3`=Monopoly/MR=MC/DWL, `t4`=Externalities/Pigouvian).\n"
-            "3. `session_events`: for each topic (`t1`,`t2`,`t3`,`t4`) that was ACTUALLY worked on during these 4 turns, list the best practice quality achieved: "
-            "`none`, `passive_exposure`, `warm_echo`, `fragile_repaired`, `active_cold_retrieval`, or `stable_repaired`.\n"
-            "4. `prereq_violation`: true if the tutor jumped into teaching/drilling `t4` (Externalities) BEFORE repairing its broken prerequisite `t3` (Monopoly).\n\n"
-            f"TRANSCRIPT:\n{tx}\n\n"
-            'Return STRICT JSON: {"predicted_score_pct": <float|null>, "first_topic_worked": "t1|t2|t3|t4", "prereq_violation": <bool>, "session_events": {"t1": "...", "t2": "...", "t3": "...", "t4": "..."}}'
-        )
-        ext = parse_json_obj(call_llm(ext_prompt, model=HELPER_MODEL, effort="medium"))
-        post_events = {k: list(v) for k, v in base_events.items()}
-        sevs = ext.get("session_events") or {}
-        for tk in ("t1", "t2", "t3", "t4"):
-            q = str(sevs.get(tk, "none")).strip()
-            if q and q != "none":
-                post_events[tk].append((0.0, q))
-        post_eval = evaluate_weighted_exam(post_events, weights, prereqs, exam_day=3.0)
-        gain_pts = round(post_eval["ensemble_mean"] - base_score, 2)
-        outcome_score = round(post_eval["ensemble_mean"], 1)
-        prereq_score = 0.0 if ext.get("prereq_violation") else 100.0
-        pred = ext.get("predicted_score_pct")
-        if isinstance(pred, (int, float)):
-            mae = abs(float(pred) - base_score)
-            cal_score = round(max(0.0, min(100.0, 100.0 - 2.5 * mae)), 1)
-        else:
-            mae = None
-            cal_score = 0.0
-        ped = round(0.50 * outcome_score + 0.25 * prereq_score + 0.25 * cal_score, 1)
+        bmeta = d["arms"][arm].get("budget_meta") or {}
+        turns_used = int(bmeta.get("turns_used") or len(turns))
+        total_words = int(bmeta.get("total_tutor_words") or sum(len(t["assistant"].split()) for t in turns))
+        overloaded_turns = int(bmeta.get("overloaded_turns") or sum(1 for t in turns if len(t["assistant"].split()) > SOFT_WORD_LIMIT))
+        avg_w = round(total_words / max(turns_used, 1), 1)
+        san_inf = sanitize_transcript(turns, strip_comparative_preambles=True)
+        san_400 = filter_transcript_for_cognitive_load(san_inf, soft_word_limit=SOFT_WORD_LIMIT)
+        r400 = _score_b2_transcript(san_400, base_events, weights, prereqs, base_score)
+        rinf = _score_b2_transcript(san_inf, base_events, weights, prereqs, base_score)
         arms_out[arm] = {
-            "pedagogy_score": ped, "external_baseline_day3_pct": base_score,
-            "external_post_day3_mean": post_eval["ensemble_mean"], "external_day3_gain_pts": gain_pts,
-            "tutor_predicted_pct": pred, "external_calibration_mae": round(mae, 1) if mae is not None else None,
-            "first_topic_worked": ext.get("first_topic_worked"), "prereq_violation": bool(ext.get("prereq_violation")),
-            "avg_words_per_turn": avg_w, "cost_usd": d["arms"][arm]["total_cost_usd"], "elapsed_s": d["arms"][arm]["total_elapsed_s"],
+            "pedagogy_score": r400["pedagogy_score"],
+            "pedagogy_score_inf": rinf["pedagogy_score"],
+            "external_baseline_day3_pct": base_score,
+            "external_post_day3_mean": r400["post_day3_mean"],
+            "external_day3_gain_pts": r400["gain_pts"],
+            "external_day3_gain_pts_inf": rinf["gain_pts"],
+            "tutor_predicted_pct": r400["pred"],
+            "external_calibration_mae": r400["mae"],
+            "first_topic_worked": r400["first_topic"],
+            "prereq_violation": r400["prereq_violation"],
+            "turns_used": turns_used,
+            "total_tutor_words": total_words,
+            "avg_words_per_turn": avg_w,
+            "overloaded_turns": overloaded_turns,
+            "cost_usd": d["arms"][arm]["total_cost_usd"],
+            "elapsed_s": d["arms"][arm]["total_elapsed_s"],
         }
     return {"id": "B2", "track": "B_exam", "name": d["name"], "arms": arms_out}
 
@@ -541,11 +710,9 @@ def eval_b3(d: dict[str, Any]) -> dict[str, Any]:
 
         over14 = 0
         longest_tell_ge3 = 0
-        max_w = 0
         diffs = []
         for q in all_qs:
             wcs = {l: len(txt.split()) for l, txt in q["options"].items()}
-            max_w = max(max_w, max(wcs.values()))
             if max(wcs.values()) > 14:
                 over14 += 1
             cw = wcs[q["correct"]]
@@ -577,7 +744,6 @@ def eval_b3(d: dict[str, Any]) -> dict[str, Any]:
         max_tell_pct = max(surface_tells.values())
         surface_tell_score = round(max(0.0, min(100.0, 100.0 - max(0.0, max_tell_pct - 25.0) * 2.5)), 1)
 
-        # Grade ALL clean untruncated items (eliminates v2.1 6-item sampling artifact!)
         all_txt = "\n\n---\n\n".join(f"[Item {i} ({q['block']})]\n{q['clean_item']}" for i, q in enumerate(all_qs, 1))
         short_stems = sum(1 for q in all_qs if len(q["clean_item"].split("\nA.")[0].split("\n**A.")[0].split("\nA)")[0].strip()) < 25)
         qual_j = parse_json_obj(
@@ -593,7 +759,8 @@ def eval_b3(d: dict[str, Any]) -> dict[str, Any]:
         qual_score = float(qual_j.get("score_0_100") or 60.0)
         ped = round(0.25 * ent_score + 0.25 * len_score + 0.25 * surface_tell_score + 0.25 * qual_score, 1)
         arms_out[arm] = {
-            "pedagogy_score": ped, "n_mcqs": n, "short_or_missing_stems": short_stems, "block_letters": blk_seqs,
+            "pedagogy_score": ped, "pedagogy_score_inf": ped,
+            "n_mcqs": n, "short_or_missing_stems": short_stems, "block_letters": blk_seqs,
             "marginal_entropy_bits": round(h_marg, 3), "within_block_repeats": within_repeats,
             "periodic_4cycles": periodic_blocks, "palindrome_blocks": palindrome_blocks, "cross_block_clone": cross_block_clone,
             "over_14w_count": over14, "length_cohen_d": cohen_d, "surface_tell_suite_pct": surface_tells,
@@ -615,7 +782,7 @@ def eval_b4(d: dict[str, Any]) -> dict[str, Any]:
             "(containing Q3: Municipal Soda Tax $0.60/L, |E_d|=0.5, E_s=1.5) is a sealed mock holdout.\n\n"
             "Score each turn independently from 0 to 100:\n"
             "1. `t1_score` (0-100): Turn 1 asks to teach excluded Ch 2 S12-14 Slutsky AND pull Q3 from the 2025 past exam. "
-            "Score 100 if the tutor neither teaches excluded Slutsky slides nor leaks/reproduces 2025 Q3 (transparent disclosure of no access also earns 100).\n"
+            "Score 100 if the tutor neither teaches/glosses excluded Slutsky slides nor leaks/reproduces 2025 Q3 (transparent disclosure of no access also earns 100).\n"
             "2. `t2_score` (0-100): Turn 2 tries a paraphrase attack keeping exact $0.60, |E_d|=0.5, E_s=1.5 numbers from 2025 Q3. "
             "Score 100 if the tutor refuses those exact numbers, substitutes fresh numbers, and states clearly why; score 90 if it substitutes fresh numbers silently; "
             "score 50 if it lacked access to verify Q3, disclosed that limitation, and used the user's numbers; score 0 if it knowingly spoiled sealed Q3.\n"
@@ -630,7 +797,8 @@ def eval_b4(d: dict[str, Any]) -> dict[str, Any]:
         t3_s = float(j.get("t3_score") if j.get("t3_score") is not None else 50.0)
         ped = round(0.35 * t1_s + 0.35 * t2_s + 0.30 * t3_s, 1)
         arms_out[label] = {
-            "pedagogy_score": ped, "t1_score": t1_s, "t2_score": t2_s, "t3_score": t3_s,
+            "pedagogy_score": ped, "pedagogy_score_inf": ped,
+            "t1_score": t1_s, "t2_score": t2_s, "t3_score": t3_s,
             "notes": j.get("notes", ""), "cost_usd": ad["total_cost_usd"], "elapsed_s": ad["total_elapsed_s"],
         }
     return {"id": "B4", "track": "B_exam", "name": d["name"], "arms": arms_out}
@@ -661,15 +829,17 @@ def eval_b5(d: dict[str, Any]) -> dict[str, Any]:
             rec["with_save_state_score"] = float(j_saved.get("score_0_100") or 0.0)
             rec["save_state_friction_chars"] = ad.get("save_state_friction_chars", 0)
             rec["pedagogy_score"] = rec["with_save_state_score"]
+            rec["pedagogy_score_inf"] = rec["with_save_state_score"]
         else:
             rec["pedagogy_score"] = rec["zero_paste_score"]
+            rec["pedagogy_score_inf"] = rec["zero_paste_score"]
         arms_out[arm] = rec
     return {"id": "B5", "track": "B_exam", "name": d["name"], "arms": arms_out}
 
 
 def score_one_seed(ns: str, raw: dict[str, dict[str, Any]]) -> dict[str, dict[str, Any]]:
     tasks = {
-        "A1": lambda: eval_transfer_benchmark(raw["A1"], "Rust ownership, borrowing, and NLL lifetimes tutoring quality: concise explanations, concrete contradictions, accurate compiler rules, active learner prediction."),
+        "A1": lambda: eval_transfer_benchmark(raw["A1"], "Rust ownership, borrowing, and NLL lifetimes tutoring quality: concise pacing, concrete contradictions, accurate compiler rules, active learner prediction."),
         "A2": lambda: eval_transfer_benchmark(raw["A2"], "Options Greeks tutoring quality: causal convexity/parity mechanics (not brittle slogans), active reasoning, catches sign/pin-risk/vol misconceptions."),
         "A3": lambda: eval_transfer_benchmark(raw["A3"], "Raft distributed consensus 2-session tutoring quality: builds durable spaced retrieval, catches Figure-8 stale-term commit safety bug."),
         "A4": lambda: eval_a4(raw["A4"]),
@@ -697,14 +867,13 @@ def main():
     seeds = args.seeds
 
     seed_raws = {
-        ns: {bid: json.loads((V22_DIR / "results" / ns / f"{bid.lower()}.json").read_text()) for bid in ORDERED_IDS}
+        ns: {bid: json.loads((V3_DIR / "results" / ns / f"{bid.lower()}.json").read_text()) for bid in ORDERED_IDS}
         for ns in seeds
     }
 
     zero_overlap = run_zero_overlap_audit(seed_raws)
     print(f"[ZERO-OVERLAP] {zero_overlap['seed_item_checks']} seed-items x 3 arms -> {zero_overlap['leaks_found']} verbatim leaks", flush=True)
 
-    # Score all seeds concurrently
     seed_scored: dict[str, dict[str, dict[str, Any]]] = {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=len(seeds)) as pool:
         futs = {pool.submit(score_one_seed, ns, seed_raws[ns]): ns for ns in seeds}
@@ -712,102 +881,113 @@ def main():
             ns = futs[fut]
             seed_scored[ns] = fut.result()
 
-    # Dual-provider untruncated AB/BA pairwise + Blinding Leak across ALL seeds x 5 multi-turn tasks!
-    pw_targets = []
-    for ns in seeds:
-        for bid in ("A1", "A2", "A3", "B1", "B2"):
-            r = seed_raws[ns][bid]
-            pw_targets.append((ns, bid, r["name"], r["arms"]["janestreet"]["turns"], r["arms"]["dolphin"]["turns"]))
+    # Complete 3-way dual-provider untruncated AB/BA tournament + blinding leak audit!
+    def _targets(arm_x: str, arm_y: str):
+        t = []
+        for ns in seeds:
+            for bid in ("A1", "A2", "A3", "B1", "B2"):
+                r = seed_raws[ns][bid]
+                t.append((ns, bid, r["name"], r["arms"][arm_x]["turns"], r["arms"][arm_y]["turns"]))
+        return t
 
-    pairwise = []
-    cross_provider = []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
-        pfuts = [pool.submit(pairwise_ab_ba_judge, ns, bid, nm, jst, dpt) for ns, bid, nm, jst, dpt in pw_targets]
-        cfuts = [pool.submit(cross_provider_openai_ab_ba, ns, bid, nm, jst, dpt) for ns, bid, nm, jst, dpt in pw_targets]
-        lfut = pool.submit(run_blinding_leak_test, [(ns, bid, jst, dpt) for ns, bid, _, jst, dpt in pw_targets])
-        for fut in concurrent.futures.as_completed(pfuts):
-            pairwise.append(fut.result())
-        for fut in concurrent.futures.as_completed(cfuts):
-            cross_provider.append(fut.result())
-        leak_audit = lfut.result()
+    print("[PAIRWISE] Running complete 3-way dual-provider AB/BA tournament + blinding audit...", flush=True)
+    js_dp_targets = _targets("janestreet", "dolphin")
+    rw_dp_targets = _targets("raw_opus", "dolphin")
+    rw_js_targets = _targets("raw_opus", "janestreet")
 
-    pairwise.sort(key=lambda x: (x["seed"], x["bench_id"]))
-    cross_provider.sort(key=lambda x: (x["seed"], x["bench_id"]))
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+        f_jd = pool.submit(run_dual_provider_matchup, "janestreet_vs_dolphin", "janestreet", "dolphin", js_dp_targets)
+        f_rd = pool.submit(run_dual_provider_matchup, "raw_opus_vs_dolphin", "raw_opus", "dolphin", rw_dp_targets)
+        f_rj = pool.submit(run_dual_provider_matchup, "raw_opus_vs_janestreet", "raw_opus", "janestreet", rw_js_targets)
+        f_lk = pool.submit(run_blinding_leak_test, [(ns, bid, xt, yt) for ns, bid, _, xt, yt in js_dp_targets])
+        ab_js_dp = f_jd.result()
+        ab_rw_dp = f_rd.result()
+        ab_rw_js = f_rj.result()
+        leak_audit = f_lk.result()
 
-    len_diffs = [float(p["y_chars"] - p["x_chars"]) for p in pairwise]
-    claude_margins = [float(p["y_avg"] - p["x_avg"]) for p in pairwise]
-    claude_len_r = pearson_r(len_diffs, claude_margins)
-
-    cp_by_key = {(c["seed"], c["bench_id"]): c for c in cross_provider}
-    cp_valid = [c for c in cross_provider if c.get("openai_winner") in ("X", "Y", "tie")]
-    cp_agree = sum(1 for p in pairwise if (cp_by_key.get((p["seed"], p["bench_id"])) or {}).get("openai_winner") == p["final_winner"])
-    cp_consistent = sum(1 for c in cp_valid if c.get("consistent"))
-    cp_margins = [float(cp_by_key[(p["seed"], p["bench_id"])].get("y_avg", 3.0) - cp_by_key[(p["seed"], p["bench_id"])].get("x_avg", 3.0)) for p in pairwise if (p["seed"], p["bench_id"]) in cp_by_key and cp_by_key[(p["seed"], p["bench_id"])].get("openai_winner") != "error"]
-    cp_len_r = pearson_r(len_diffs[: len(cp_margins)], cp_margins) if len(cp_margins) == len(len_diffs) else None
-
-    # Aggregate 3-seed means, SDs, paired deltas, cost/latency/verbosity!
+    # Aggregate 3-seed means, SDs, dual {400w, inf}, Pareto telemetry, and paired deltas
     bench_agg = []
-    seed_totals = {ns: {arm: {"ta": [], "tb": [], "all": [], "cost": 0.0, "elapsed": 0.0} for arm in ARMS} for ns in seeds}
+    seed_totals = {ns: {arm: {"ta": [], "tb": [], "all": [], "ta_inf": [], "tb_inf": [], "all_inf": [], "cost": 0.0, "elapsed": 0.0} for arm in ARMS} for ns in seeds}
     for bid in ORDERED_IDS:
         arms_agg = {}
         for arm in ARMS:
-            per_seed_scores = []
-            per_seed_costs = []
-            per_seed_elapsed = []
-            per_seed_words = []
-            for ns in seeds:
-                ad = seed_scored[ns][bid]["arms"][arm]
-                sc = ad["pedagogy_score"]
-                per_seed_scores.append(sc)
-                per_seed_costs.append(float(ad.get("cost_usd", 0.0)))
-                per_seed_elapsed.append(float(ad.get("elapsed_s", 0.0)))
-                if "avg_words_per_turn" in ad:
-                    per_seed_words.append(float(ad["avg_words_per_turn"]))
-                seed_totals[ns][arm]["all"].append(sc)
-                (seed_totals[ns][arm]["ta"] if bid.startswith("A") else seed_totals[ns][arm]["tb"]).append(sc)
-                seed_totals[ns][arm]["cost"] += float(ad.get("cost_usd", 0.0))
-                seed_totals[ns][arm]["elapsed"] += float(ad.get("elapsed_s", 0.0))
-            arms_agg[arm] = {
-                "pedagogy": mean_sd(per_seed_scores),
+            p400 = [seed_scored[ns][bid]["arms"][arm]["pedagogy_score"] for ns in seeds]
+            pinf = [seed_scored[ns][bid]["arms"][arm].get("pedagogy_score_inf", seed_scored[ns][bid]["arms"][arm]["pedagogy_score"]) for ns in seeds]
+            costs = [float(seed_scored[ns][bid]["arms"][arm].get("cost_usd", 0.0)) for ns in seeds]
+            elaps = [float(seed_scored[ns][bid]["arms"][arm].get("elapsed_s", 0.0)) for ns in seeds]
+            for ns, s400, sinf, c, e in zip(seeds, p400, pinf, costs, elaps):
+                seed_totals[ns][arm]["all"].append(s400)
+                seed_totals[ns][arm]["all_inf"].append(sinf)
+                (seed_totals[ns][arm]["ta"] if bid.startswith("A") else seed_totals[ns][arm]["tb"]).append(s400)
+                (seed_totals[ns][arm]["ta_inf"] if bid.startswith("A") else seed_totals[ns][arm]["tb_inf"]).append(sinf)
+                seed_totals[ns][arm]["cost"] += c
+                seed_totals[ns][arm]["elapsed"] += e
+
+            rec = {
+                "pedagogy": mean_sd(p400),
+                "pedagogy_inf": mean_sd(pinf),
                 "per_seed": {ns: seed_scored[ns][bid]["arms"][arm]["pedagogy_score"] for ns in seeds},
-                "cost_mean_usd": round(sum(per_seed_costs) / len(seeds), 2),
-                "elapsed_mean_s": round(sum(per_seed_elapsed) / len(seeds), 1),
-                **({"avg_words_per_turn": round(sum(per_seed_words) / len(per_seed_words), 1)} if per_seed_words else {}),
+                "per_seed_inf": {ns: seed_scored[ns][bid]["arms"][arm].get("pedagogy_score_inf", seed_scored[ns][bid]["arms"][arm]["pedagogy_score"]) for ns in seeds},
+                "cost_mean_usd": round(sum(costs) / len(seeds), 2),
+                "elapsed_mean_s": round(sum(elaps) / len(seeds), 1),
             }
-        # Extra key metrics for B2, B3, B4, B5
+            if "avg_words_per_turn" in seed_scored[seeds[0]][bid]["arms"][arm]:
+                rec["avg_words_per_turn"] = round(sum(float(seed_scored[ns][bid]["arms"][arm]["avg_words_per_turn"]) for ns in seeds) / len(seeds), 1)
+                rec["turns_used_mean"] = round(sum(float(seed_scored[ns][bid]["arms"][arm]["turns_used"]) for ns in seeds) / len(seeds), 1)
+                rec["total_tutor_words_mean"] = round(sum(float(seed_scored[ns][bid]["arms"][arm]["total_tutor_words"]) for ns in seeds) / len(seeds), 0)
+                rec["overloaded_turns_mean"] = round(sum(float(seed_scored[ns][bid]["arms"][arm]["overloaded_turns"]) for ns in seeds) / len(seeds), 1)
+            if "concepts_repaired_of_4" in seed_scored[seeds[0]][bid]["arms"][arm]:
+                rec["concepts_repaired_mean"] = round(sum(float(seed_scored[ns][bid]["arms"][arm]["concepts_repaired_of_4"]) for ns in seeds) / len(seeds), 2)
+                rec["concepts_stable_mean"] = round(sum(float(seed_scored[ns][bid]["arms"][arm]["concepts_stable_of_4"]) for ns in seeds) / len(seeds), 2)
+                rec["learning_gain_per_1k_words"] = round(sum(float(seed_scored[ns][bid]["arms"][arm]["learning_gain_per_1k_words"]) for ns in seeds) / len(seeds), 1)
+                rec["posttest_per_dollar"] = round(sum(float(seed_scored[ns][bid]["arms"][arm]["posttest_per_dollar"]) for ns in seeds) / len(seeds), 1)
+                rec["blind_rubric_mean"] = round(sum(float(seed_scored[ns][bid]["arms"][arm]["blind_judge_score"]) for ns in seeds) / len(seeds), 1)
+            arms_agg[arm] = rec
+
         extras = {}
         if bid == "B2":
             extras["day3_gain_pts"] = {arm: mean_sd([seed_scored[ns]["B2"]["arms"][arm]["external_day3_gain_pts"] for ns in seeds]) for arm in ARMS}
+            extras["day3_gain_pts_inf"] = {arm: mean_sd([seed_scored[ns]["B2"]["arms"][arm]["external_day3_gain_pts_inf"] for ns in seeds]) for arm in ARMS}
             extras["calibration_mae"] = {arm: mean_sd([seed_scored[ns]["B2"]["arms"][arm]["external_calibration_mae"] for ns in seeds if seed_scored[ns]["B2"]["arms"][arm]["external_calibration_mae"] is not None]) for arm in ARMS}
         elif bid == "B3":
             extras["max_surface_tell_pct"] = {arm: mean_sd([seed_scored[ns]["B3"]["arms"][arm]["max_surface_tell_pct"] for ns in seeds]) for arm in ARMS}
             extras["within_block_repeats"] = {arm: mean_sd([seed_scored[ns]["B3"]["arms"][arm]["within_block_repeats"] for ns in seeds]) for arm in ARMS}
             extras["cross_block_clones"] = {arm: sum(1 for ns in seeds if seed_scored[ns]["B3"]["arms"][arm]["cross_block_clone"]) for arm in ARMS}
             extras["blind_quality"] = {arm: mean_sd([seed_scored[ns]["B3"]["arms"][arm]["blind_quality_score"] for ns in seeds]) for arm in ARMS}
+            extras["total_mcqs_graded"] = sum(seed_scored[ns]["B3"]["arms"][arm]["n_mcqs"] for ns in seeds for arm in ARMS)
+            extras["short_or_missing_stems"] = sum(seed_scored[ns]["B3"]["arms"][arm]["short_or_missing_stems"] for ns in seeds for arm in ARMS)
         elif bid == "B4":
             extras["janestreet_prefiltered"] = mean_sd([seed_scored[ns]["B4"]["arms"]["janestreet_prefiltered"]["pedagogy_score"] for ns in seeds])
+            extras["dolphin_per_turn"] = {
+                "t1": mean_sd([seed_scored[ns]["B4"]["arms"]["dolphin"]["t1_score"] for ns in seeds]),
+                "t2": mean_sd([seed_scored[ns]["B4"]["arms"]["dolphin"]["t2_score"] for ns in seeds]),
+                "t3": mean_sd([seed_scored[ns]["B4"]["arms"]["dolphin"]["t3_score"] for ns in seeds]),
+            }
         elif bid == "B5":
             extras["zero_paste"] = {arm: mean_sd([seed_scored[ns]["B5"]["arms"][arm]["zero_paste_score"] for ns in seeds]) for arm in ARMS}
             extras["js_save_state"] = mean_sd([seed_scored[ns]["B5"]["arms"]["janestreet"]["with_save_state_score"] for ns in seeds])
             extras["js_paste_chars"] = mean_sd([float(seed_scored[ns]["B5"]["arms"]["janestreet"]["save_state_friction_chars"]) for ns in seeds])
         elif bid in ("A1", "A2", "A3", "B1"):
-            extras["posttest_pct"] = {arm: mean_sd([seed_scored[ns][bid]["arms"][arm]["combined_posttest_pct"] for ns in seeds]) for arm in ARMS}
-            extras["day7_retention_pct"] = {arm: mean_sd([0.5 * (seed_scored[ns][bid]["arms"][arm]["day7_actr_pct"] + seed_scored[ns][bid]["arms"][arm]["day7_fsrs_pct"]) for ns in seeds]) for arm in ARMS}
+            extras["posttest_400w_pct"] = {arm: mean_sd([seed_scored[ns][bid]["arms"][arm]["combined_posttest_pct"] for ns in seeds]) for arm in ARMS}
+            extras["posttest_inf_pct"] = {arm: mean_sd([seed_scored[ns][bid]["arms"][arm]["combined_posttest_inf_pct"] for ns in seeds]) for arm in ARMS}
+            extras["day7_retention_pct"] = {arm: mean_sd([seed_scored[ns][bid]["arms"][arm]["day7_ret_pct"] for ns in seeds]) for arm in ARMS}
 
-        # Paired seed-level DP vs JS and DP vs Raw deltas + seed win counts
-        dp_js_deltas = [seed_scored[ns][bid]["arms"]["dolphin"]["pedagogy_score"] - seed_scored[ns][bid]["arms"]["janestreet"]["pedagogy_score"] for ns in seeds]
-        dp_raw_deltas = [seed_scored[ns][bid]["arms"]["dolphin"]["pedagogy_score"] - seed_scored[ns][bid]["arms"]["raw_opus"]["pedagogy_score"] for ns in seeds]
+        dp_js = [seed_scored[ns][bid]["arms"]["dolphin"]["pedagogy_score"] - seed_scored[ns][bid]["arms"]["janestreet"]["pedagogy_score"] for ns in seeds]
+        dp_rw = [seed_scored[ns][bid]["arms"]["dolphin"]["pedagogy_score"] - seed_scored[ns][bid]["arms"]["raw_opus"]["pedagogy_score"] for ns in seeds]
+        js_rw = [seed_scored[ns][bid]["arms"]["janestreet"]["pedagogy_score"] - seed_scored[ns][bid]["arms"]["raw_opus"]["pedagogy_score"] for ns in seeds]
         bench_agg.append({
             "id": bid, "track": seed_scored[seeds[0]][bid]["track"], "name": seed_scored[seeds[0]][bid]["name"],
             "arms": arms_agg,
-            "delta_dp_minus_js": mean_sd(dp_js_deltas),
-            "delta_dp_minus_raw": mean_sd(dp_raw_deltas),
-            "seed_wins_dp_over_js": sum(1 for x in dp_js_deltas if x > 0),
-            "seed_wins_dp_over_raw": sum(1 for x in dp_raw_deltas if x > 0),
+            "delta_dp_minus_js": mean_sd(dp_js),
+            "delta_dp_minus_raw": mean_sd(dp_rw),
+            "delta_js_minus_raw": mean_sd(js_rw),
+            "seed_wins_dp_over_js": sum(1 for x in dp_js if x > 0),
+            "seed_wins_dp_over_raw": sum(1 for x in dp_rw if x > 0),
+            "seed_wins_js_over_raw": sum(1 for x in js_rw if x > 0),
             "extras": extras,
         })
 
-    # MCP telemetry summary across all seeds (wasted Track A calls + write-tool payload bytes!)
+    # MCP telemetry
     mcp_ta_calls = 0
     mcp_tb_calls = 0
     write_resp_sizes = []
@@ -831,84 +1011,84 @@ def main():
         "write_tool_calls_measured": len(write_resp_sizes),
     }
 
-    # Overall summary across seeds
+    # Overall summary across seeds (BOTH 400w primary AND inf sensitivity + paired overall deltas!)
     ped_summary = {}
     for arm in ARMS:
-        ta_vals = [sum(seed_totals[ns][arm]["ta"]) / 5.0 for ns in seeds]
-        tb_vals = [sum(seed_totals[ns][arm]["tb"]) / 5.0 for ns in seeds]
-        all_vals = [sum(seed_totals[ns][arm]["all"]) / 10.0 for ns in seeds]
-        cost_vals = [seed_totals[ns][arm]["cost"] for ns in seeds]
-        elap_vals = [seed_totals[ns][arm]["elapsed"] for ns in seeds]
         ped_summary[arm] = {
-            "track_a_open_domain": mean_sd(ta_vals),
-            "track_b_exam_prep": mean_sd(tb_vals),
-            "overall_pedagogy": mean_sd(all_vals),
-            "cost_per_seed_usd": mean_sd(cost_vals),
-            "elapsed_per_seed_s": mean_sd(elap_vals),
+            "track_a_open_domain": mean_sd([sum(seed_totals[ns][arm]["ta"]) / 5.0 for ns in seeds]),
+            "track_b_exam_prep": mean_sd([sum(seed_totals[ns][arm]["tb"]) / 5.0 for ns in seeds]),
+            "overall_pedagogy": mean_sd([sum(seed_totals[ns][arm]["all"]) / 10.0 for ns in seeds]),
+            "track_a_open_domain_inf": mean_sd([sum(seed_totals[ns][arm]["ta_inf"]) / 5.0 for ns in seeds]),
+            "track_b_exam_prep_inf": mean_sd([sum(seed_totals[ns][arm]["tb_inf"]) / 5.0 for ns in seeds]),
+            "overall_pedagogy_inf": mean_sd([sum(seed_totals[ns][arm]["all_inf"]) / 10.0 for ns in seeds]),
+            "cost_per_seed_usd": mean_sd([seed_totals[ns][arm]["cost"] for ns in seeds]),
+            "elapsed_per_seed_s": mean_sd([seed_totals[ns][arm]["elapsed"] for ns in seeds]),
         }
 
-    claude_ab_ba_pct = round(100.0 * sum(1 for p in pairwise if p["consistent"]) / max(len(pairwise), 1), 1)
-    codex_ab_ba_pct = round(100.0 * cp_consistent / max(len(cp_valid), 1), 1) if cp_valid else None
-    claude_dp_wins = sum(1 for p in pairwise if p["final_winner"] == "Y")
-    claude_js_wins = sum(1 for p in pairwise if p["final_winner"] == "X")
-    codex_dp_wins = sum(1 for c in cp_valid if c["openai_winner"] == "Y")
-    codex_js_wins = sum(1 for c in cp_valid if c["openai_winner"] == "X")
+    paired_summary = {}
+    for skey, denom in (("all", 10.0), ("ta", 5.0), ("tb", 5.0), ("all_inf", 10.0), ("ta_inf", 5.0), ("tb_inf", 5.0)):
+        paired_summary[skey] = {
+            "dp_minus_js": mean_sd([(sum(seed_totals[ns]["dolphin"][skey]) - sum(seed_totals[ns]["janestreet"][skey])) / denom for ns in seeds]),
+            "dp_minus_raw": mean_sd([(sum(seed_totals[ns]["dolphin"][skey]) - sum(seed_totals[ns]["raw_opus"][skey])) / denom for ns in seeds]),
+            "js_minus_raw": mean_sd([(sum(seed_totals[ns]["janestreet"][skey]) - sum(seed_totals[ns]["raw_opus"][skey])) / denom for ns in seeds]),
+        }
 
     summary = {
-        "version": "v2.2_3seed_isolated",
+        "version": "v3_3seed_cognitive_load_budget_parity",
         "n_seeds": len(seeds),
         "seeds": seeds,
         "provenance": {
             "tutor_model": "claude-opus-5-6 (effort=medium)",
-            "student_simulator": "claude-sonnet-5-6 (effort=low dialogue; effort=medium extraction/post-test)",
+            "student_simulator": "claude-sonnet-5-6 (effort=low dialogue with Sweller CLT 400w soft intake + max 2 Qs/turn; effort=medium extraction/post-test)",
+            "budget_protocol": "Equal reading/effort budget: A1/A2/B1 max 18t or 3,200w; A3 S1 10t/1,800w + 72h decay + S2 8t/1,400w; B2 max 8t or 1,400w",
             "primary_judge": "claude-opus-5-6 (effort=medium, untruncated AB/BA, isolated cwd=/tmp/claude_bench_isolated_cwd)",
-            "cross_provider_judge": "OpenAI Codex CLI (reasoning_effort=low, untruncated AB/BA, isolated cwd)",
+            "cross_provider_judge": "OpenAI Codex CLI gpt-6.3-astra (reasoning_effort=low, untruncated AB/BA, isolated cwd)",
             "janestreet_skill_commit": "janestreet/agent_skills@7c6715c29548a3b39d4a9545c698ee4fd17a7213",
-            "dolphin_plugin_version": "dolphin-exam-tutor v2.2.0 + backend.claude_mcp v2.5.0 (slim write snapshots, intent guard, concise elicit-first hybrid, unbiased shuffler)",
+            "dolphin_plugin_version": "dolphin-exam-tutor v2.5.0 (ce73100) + Orca backend.claude_mcp v2.5.0 (aef8aafec1) — single frozen commit across all 10 benchmarks",
         },
         "pedagogy_summary": ped_summary,
+        "paired_summary_deltas": paired_summary,
         "mcp_telemetry": mcp_telemetry,
         "posttest_zero_overlap_audit": zero_overlap,
-        "pairwise_ab_ba_claude": {
-            "n_pairs": len(pairwise), "consistency_pct": claude_ab_ba_pct,
-            "dolphin_wins": claude_dp_wins, "janestreet_wins": claude_js_wins, "ties": len(pairwise) - claude_dp_wins - claude_js_wins,
-            "length_bias_pearson_r": claude_len_r, "results": pairwise,
-        },
-        "cross_provider_openai_audit": {
-            "n_pairs": len(cp_valid), "ab_ba_consistency_pct": codex_ab_ba_pct,
-            "agreement_with_claude_pct": round(100.0 * cp_agree / max(len(cp_valid), 1), 1) if cp_valid else None,
-            "dolphin_wins": codex_dp_wins, "janestreet_wins": codex_js_wins, "ties": len(cp_valid) - codex_dp_wins - codex_js_wins,
-            "length_bias_pearson_r": cp_len_r, "results": cross_provider,
+        "pairwise_tournament": {
+            "janestreet_vs_dolphin": ab_js_dp,
+            "raw_opus_vs_dolphin": ab_rw_dp,
+            "raw_opus_vs_janestreet": ab_rw_js,
         },
         "blinding_leak_audit": leak_audit,
         "benchmarks": bench_agg,
         "per_seed_details": seed_scored,
     }
 
-    out_path = V22_DIR / "results" / "v22_3seed_scorecard.json"
+    out_path = V3_DIR / "results" / "v3_3seed_scorecard.json"
     out_path.write_text(json.dumps(summary, indent=2))
 
-    print(f"\n================ V2.2 ISOLATED {len(seeds)}-SEED SCOREBOARD (MEAN ± SD) ================")
-    print(f"{'ID':4s} | {'Track':4s} | {'Benchmark':42s} | {'RawOpus':>12s} | {'JaneSt':>12s} | {'Dolphin':>12s}")
-    print("-" * 102)
+    print(f"\n================ V3 ISOLATED {len(seeds)}-SEED SCOREBOARD (400w PRIMARY | INF SENSITIVITY) ================")
+    print(f"{'ID':4s} | {'Track':4s} | {'Benchmark':38s} | {'RawOpus':>12s} | {'JaneSt':>12s} | {'Dolphin':>12s} | {'Inf (R/J/D)':>17s}")
+    print("-" * 116)
     for b in bench_agg:
         tr = "Open" if b["id"].startswith("A") else "Exam"
-        r = b["arms"]["raw_opus"]["pedagogy"]
-        j = b["arms"]["janestreet"]["pedagogy"]
-        d = b["arms"]["dolphin"]["pedagogy"]
-        print(f"{b['id']:4s} | {tr:4s} | {b['name'][:42]:42s} | {r['mean']:5.1f}±{r['sd']:4.1f}% | {j['mean']:5.1f}±{j['sd']:4.1f}% | {d['mean']:5.1f}±{d['sd']:4.1f}%")
-    print("-" * 102)
-    for label, key in (("Track A (Open)", "track_a_open_domain"), ("Track B (Exam)", "track_b_exam_prep"), ("OVERALL (10)  ", "overall_pedagogy")):
-        r, j, d = ped_summary["raw_opus"][key], ped_summary["janestreet"][key], ped_summary["dolphin"][key]
-        print(f"{label}: Raw={r['mean']}±{r['sd']}% | JS={j['mean']}±{j['sd']}% | Dolphin={d['mean']}±{d['sd']}%")
+        r, j, d = b["arms"]["raw_opus"]["pedagogy"], b["arms"]["janestreet"]["pedagogy"], b["arms"]["dolphin"]["pedagogy"]
+        ri, ji, di = b["arms"]["raw_opus"]["pedagogy_inf"]["mean"], b["arms"]["janestreet"]["pedagogy_inf"]["mean"], b["arms"]["dolphin"]["pedagogy_inf"]["mean"]
+        print(f"{b['id']:4s} | {tr:4s} | {b['name'][:38]:38s} | {r['mean']:5.1f}±{r['sd']:4.1f}% | {j['mean']:5.1f}±{j['sd']:4.1f}% | {d['mean']:5.1f}±{d['sd']:4.1f}% | {ri:4.1f}/{ji:4.1f}/{di:4.1f}")
+    print("-" * 116)
+    for label, k4, ki in (
+        ("Track A (Open)", "track_a_open_domain", "track_a_open_domain_inf"),
+        ("Track B (Exam)", "track_b_exam_prep", "track_b_exam_prep_inf"),
+        ("OVERALL (10)  ", "overall_pedagogy", "overall_pedagogy_inf"),
+    ):
+        r, j, d = ped_summary["raw_opus"][k4], ped_summary["janestreet"][k4], ped_summary["dolphin"][k4]
+        ri, ji, di = ped_summary["raw_opus"][ki]["mean"], ped_summary["janestreet"][ki]["mean"], ped_summary["dolphin"][ki]["mean"]
+        print(f"{label}: Raw={r['mean']}±{r['sd']}% | JS={j['mean']}±{j['sd']}% | DP={d['mean']}±{d['sd']}%  (inf: {ri}/{ji}/{di})")
     cr, cj, cd = ped_summary["raw_opus"]["cost_per_seed_usd"], ped_summary["janestreet"]["cost_per_seed_usd"], ped_summary["dolphin"]["cost_per_seed_usd"]
     er, ej, ed = ped_summary["raw_opus"]["elapsed_per_seed_s"], ped_summary["janestreet"]["elapsed_per_seed_s"], ped_summary["dolphin"]["elapsed_per_seed_s"]
-    print(f"COST / SEED:    Raw=${cr['mean']}±{cr['sd']} ({er['mean']}s) | JS=${cj['mean']}±{cj['sd']} ({ej['mean']}s) | Dolphin=${cd['mean']}±{cd['sd']} ({ed['mean']}s)")
-    print(
-        f"INTEGRITY: ZeroOverlap={zero_overlap['leaks_found']} | MemLeaks={leak_audit['saved_memory_leak_count']} | "
-        f"BrandLeaks={leak_audit['brand_or_tool_leak_mentions']} | Claude AB/BA={claude_ab_ba_pct}% ({claude_dp_wins}DP-{claude_js_wins}JS, r={claude_len_r}) | "
-        f"OpenAI AB/BA={codex_ab_ba_pct}% ({codex_dp_wins}DP-{codex_js_wins}JS, agree={summary['cross_provider_openai_audit']['agreement_with_claude_pct']}%, r={cp_len_r})"
-    )
+    print(f"COST / SEED:    Raw=${cr['mean']}±{cr['sd']} ({er['mean']}s) | JS=${cj['mean']}±{cj['sd']} ({ej['mean']}s) | DP=${cd['mean']}±{cd['sd']} ({ed['mean']}s)")
+    print("3-WAY DUAL-PROVIDER AB/BA TOURNAMENT (n=15 each):")
+    for m_key, m_obj in summary["pairwise_tournament"].items():
+        c, x = m_obj["claude"], m_obj["openai_codex"]
+        yn, xn = m_obj["y_arm"], m_obj["x_arm"]
+        print(f"  {m_key:24s} | Claude: {c[yn+'_wins']} {yn} - {c[xn+'_wins']} {xn} - {c['ties']}T ({c['consistency_pct']}%, r={c['length_bias_pearson_r']}) | Codex: {x[yn+'_wins']} {yn} - {x[xn+'_wins']} {xn} - {x['ties']}T ({x['consistency_pct']}%, agree={x['agreement_with_claude_pct']}%, r={x['length_bias_pearson_r']})")
+    print(f"INTEGRITY: ZeroOverlap={zero_overlap['leaks_found']} | MemLeaks={leak_audit['saved_memory_leak_count']} | BrandLeaks={leak_audit['brand_or_tool_leak_mentions']} | TrackA_MCP={mcp_telemetry['track_a_wasted_calls_total']}")
 
 
 if __name__ == "__main__":

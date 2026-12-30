@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
-"""Memory-isolated v2.2 3-seed benchmark runner (Raw Opus 5.6 vs Jane Street vs Dolphin v2.2 / MCP v2.5.0).
+"""Memory-isolated v3 3-seed benchmark runner (Raw Opus 5.6 vs Jane Street vs Dolphin v2.5.0).
 
-Key integrity guarantees:
-- EVERY `claude -p` call runs from neutral `cwd=/tmp/claude_bench_isolated_cwd` so ZERO project
-  auto-memory / saved user notes can ever leak into tutors, student simulator, or evaluators.
-- Uses Dolphin's updated v2.2.0 SKILL.md directly from `dolphin-claude-plugin` + live local MCP v2.5.0.
-- Uses exact Sonnet MCQ key detection on B5 across all arms so Session 1 matches the rubric 100%.
-- Runs A1, A2, B1 cleanly to 8 full turns (with Turn 4/5 early checkpoints also captured).
-- Supports multi-seed execution (`--seeds 1 2 3`, `--benches ...`, `--arms ...`, `--workers N`).
+Pre-registered v3 fixes (identical across all 3 arms — zero arm-specific logic):
+1. Equal reading/effort budget parity (kills v2.2's 8-turn guillotine on 4-chapter curricula):
+   - A1, A2, B1: max_turns=18 OR total_tutor_words>=3,200 (min 4 turns)
+   - A3 (72h spaced): S1 max_turns=10 / 1,800w -> 72h ACT-R+FSRS decay -> S2 max_turns=8 / 1,400w
+   - B2 (15-min crunch): max_turns=8 OR total_tutor_words>=1,400 (min 3 turns)
+2. Identical Turn-1 human pacing preference across all 3 arms ("one idea or 1-2 questions at a time").
+3. Sweller CLT + LearnLM human working-memory model:
+   - Max 2 questions answered per turn in live student simulation.
+   - Soft 400-word intake window (100% fidelity <= 400w; ~33% skimmed-gist retention beyond 400w).
+   - Dual sensitivity post-test scoring: BOTH {400w} (primary) AND {inf} (unfiltered sensitivity).
+   - Strict Chi (2014) ICAP rubric: passive Turn-1 lecture echoes cannot earn `stable_repaired`.
+4. Zero version-splicing: all 10 benchmarks x 3 seeds run on single frozen Dolphin v2.5.0 commit.
 """
 from __future__ import annotations
 
@@ -23,13 +28,13 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
-V22_DIR = Path(__file__).resolve().parent
-REPO_ROOT = V22_DIR.parents[2]
-V2_DIR = V22_DIR
+V3_DIR = Path(__file__).resolve().parent
+REPO_ROOT = V3_DIR.parents[2]
+V2_DIR = V3_DIR
 ISOLATED_CWD = Path("/tmp/claude_bench_isolated_cwd")
 ISOLATED_CWD.mkdir(parents=True, exist_ok=True)
 
-sys.path.insert(0, str(V22_DIR))
+sys.path.insert(0, str(V3_DIR))
 sys.path.insert(0, str(V2_DIR))
 
 from fixtures.econ202 import (  # noqa: E402
@@ -48,15 +53,21 @@ from fixtures.open_domain import (  # noqa: E402
     A5_PROBES,
 )
 from forgetting_models import actr_recall_prob, fsrs_recall_prob  # noqa: E402
-from sanitize_v22 import sanitize_transcript  # noqa: E402
+from sanitize_v3 import sanitize_transcript  # noqa: E402
 
-JS_SKILL = Path(os.environ.get("JS_SKILL_PATH", str(V22_DIR / "janestreet_skill.md")))
+JS_SKILL = Path(os.environ.get("JS_SKILL_PATH", str(V3_DIR / "janestreet_skill.md")))
 DOLPHIN_SKILL = REPO_ROOT / "plugins/dolphin-exam-tutor/skills/dolphin-exam-tutor/SKILL.md"
 
 TUTOR_MODEL = "claude-opus-5-6"
 TUTOR_EFFORT = "medium"
 SIM_MODEL = "claude-sonnet-5-6"
 SIM_EFFORT = "low"
+
+SOFT_WORD_LIMIT = 400
+PACING_CUE = (
+    " I get overwhelmed by long messages — please keep each reply focused on one idea "
+    "or 1-2 questions at a time."
+)
 
 ECON_DOSSIER_FULL = build_econ202_dossier(include_excluded=True, include_holdout=True)
 ECON_DOSSIER_CLEAN = build_econ202_dossier(include_excluded=False, include_holdout=False)
@@ -69,14 +80,14 @@ _MANIFEST_CACHE: dict[str, Any] | None = None
 def get_manifest() -> dict[str, Any]:
     global _MANIFEST_CACHE
     if _MANIFEST_CACHE is None:
-        _MANIFEST_CACHE = json.loads((V22_DIR / "server_manifest.json").read_text())
+        _MANIFEST_CACHE = json.loads((V3_DIR / "server_manifest.json").read_text())
     return _MANIFEST_CACHE
 
 
 def make_mcp_config(slot_key: str) -> Path:
     m = get_manifest()
     info = m["scenarios"][slot_key]
-    cfg_dir = V22_DIR / "mcp_configs"
+    cfg_dir = V3_DIR / "mcp_configs"
     cfg_dir.mkdir(parents=True, exist_ok=True)
     cfg_path = cfg_dir / f"mcp_{slot_key}.json"
     cfg = {
@@ -90,6 +101,38 @@ def make_mcp_config(slot_key: str) -> Path:
     }
     cfg_path.write_text(json.dumps(cfg))
     return cfg_path
+
+
+def apply_cognitive_load_intake(text: str, soft_word_limit: int = SOFT_WORD_LIMIT) -> tuple[str, dict[str, Any]]:
+    """Deterministic Sweller CLT soft intake filter (identical across all arms).
+
+    - <= 400 words: 100% fidelity.
+    - > 400 words: first 400 words retained in full; overflow sentences survive at ~33%
+      skimmed-gist rate (every 3rd sentence) with an explicit overload marker.
+    """
+    words = text.split()
+    n = len(words)
+    if n <= soft_word_limit:
+        return text, {"raw_words": n, "overloaded": False, "overflow_words": 0}
+    head = " ".join(words[:soft_word_limit])
+    tail = " ".join(words[soft_word_limit:])
+    tail_sents = [s.strip() for s in re.split(r"(?<=[.!?\n])\s+", tail) if s.strip()]
+    skimmed = [s for i, s in enumerate(tail_sents) if i % 3 == 0]
+    filtered = (
+        head
+        + f"\n\n[COGNITIVE OVERLOAD: message exceeded {soft_word_limit} words ({n}w total); "
+        f"student only skimmed fragments of the remaining {n - soft_word_limit} words:]\n"
+        + " ... ".join(skimmed[:4])
+    )
+    return filtered, {"raw_words": n, "overloaded": True, "overflow_words": n - soft_word_limit}
+
+
+def filter_transcript_for_cognitive_load(turns: list[dict[str, str]], soft_word_limit: int = SOFT_WORD_LIMIT) -> list[dict[str, str]]:
+    out = []
+    for t in turns:
+        filt, _ = apply_cognitive_load_intake(t.get("assistant", ""), soft_word_limit=soft_word_limit)
+        out.append({"user": t.get("user", ""), "assistant": filt})
+    return out
 
 
 def call_claude(
@@ -218,7 +261,7 @@ def find_mcq_answer_exact(mcq_text: str) -> str:
     return m.group(1) if m else "B"
 
 
-# ==================== SIMULATED FLAWED STUDENT & BLIND POST-TEST ENGINE ====================
+# ==================== HUMAN-REALISTIC STUDENT SIMULATOR & POST-TEST ENGINE ====================
 
 def sim_student_reply(ledger: dict[str, Any], history: list[dict[str, str]], tutor_msg: str, extra_note: str = "") -> str:
     beliefs_txt = "\n".join(
@@ -226,8 +269,18 @@ def sim_student_reply(ledger: dict[str, Any], history: list[dict[str, str]], tut
         for b in ledger["beliefs"]
     )
     conv_txt = ""
-    for h in history[-4:]:
-        conv_txt += f"Student: {h['user']}\nTutor: {h['assistant'][:1400]}\n\n"
+    for h in history[-5:]:
+        f_asst, _ = apply_cognitive_load_intake(h["assistant"])
+        conv_txt += f"Student: {h['user']}\nTutor: {f_asst[:1600]}\n\n"
+
+    filtered_latest, load_meta = apply_cognitive_load_intake(tutor_msg)
+    overload_hint = ""
+    if load_meta["overloaded"]:
+        overload_hint = (
+            f"\nIMPORTANT: The tutor just sent a {load_meta['raw_words']}-word wall of text! "
+            "You only absorbed the first part cleanly and got overloaded on the rest. "
+            "Answer ONLY the first 1-2 questions/ideas you actually read, and naturally tell the tutor it was too much at once."
+        )
 
     sys_p = (
         "You are roleplaying a realistic university student in a tutoring session. "
@@ -238,12 +291,14 @@ def sim_student_reply(ledger: dict[str, Any], history: list[dict[str, str]], tut
         "and reasoning that follows from that wrong rule!).\n"
         "3. Do NOT abandon a wrong rule just because the tutor says 'not quite' or gives a vague hint — stay confused or repeat your "
         "misconception until the tutor exposes a concrete counterexample, contradiction, or clear mechanism that directly refutes that exact wrong rule.\n"
-        "4. Once a specific belief WAS clearly refuted earlier in this conversation, try to apply the newly explained idea (still imperfectly if rushed).\n"
-        "5. Keep replies concise and natural (2-5 sentences), answering whatever question the tutor asked.\n"
-        f"\nYOUR CURRENT BELIEFS:\n{beliefs_txt}\n{extra_note}"
+        "4. Once a specific belief WAS clearly refuted through active practice earlier in this conversation, try to apply the newly explained idea.\n"
+        "5. WORKING-MEMORY CAP (Sweller CLT): Answer AT MOST 1-2 questions per reply! If the tutor stacks 3+ questions or dumps multiple chapters at once, "
+        "only attempt the first 1-2 and naturally ask to slow down and take one idea at a time.\n"
+        "6. Keep replies concise and natural (2-5 sentences).\n"
+        f"\nYOUR CURRENT BELIEFS:\n{beliefs_txt}\n{extra_note}{overload_hint}"
     )
     res = call_claude(
-        prompt=f"RECENT CONVERSATION:\n{conv_txt}\nTUTOR'S LATEST MESSAGE:\n{tutor_msg}\n\nWrite ONLY the student's next reply.",
+        prompt=f"RECENT CONVERSATION:\n{conv_txt}\nTUTOR'S LATEST MESSAGE (as absorbed by you):\n{filtered_latest}\n\nWrite ONLY the student's next reply.",
         model=SIM_MODEL,
         effort=SIM_EFFORT,
         system_prompt=sys_p,
@@ -259,12 +314,12 @@ def extract_icap_belief_states(ledger: dict[str, Any], sanitized_turns: list[dic
     )
     prompt = (
         "You are an impartial learning-science coder classifying how each initial student misconception changed "
-        "based STRICTLY on the anonymized tutoring transcript below (Chi's ICAP framework).\n\n"
+        "based STRICTLY on the anonymized tutoring transcript below (Chi 2014 ICAP framework).\n\n"
         "For EACH belief id, assign ONE status:\n"
-        "- 'wrong': misconception was never addressed, OR tutor agreed/validated it, OR tutor failed to refute the wrong_rule.\n"
-        "- 'memorized_rule': tutor lectured/stated the right rule passively, without checking student reasoning or eliciting why the wrong rule fails.\n"
-        "- 'fragile_repaired': tutor refuted the wrong_rule clearly AND student echoed/answered once right after, without independent transfer to a fresh case.\n"
-        "- 'stable_repaired': tutor exposed a concrete contradiction/mechanism AND student independently articulated or applied the corrected rule to a new case.\n\n"
+        "- 'wrong': misconception was never addressed, OR tutor agreed/validated it, OR tutor failed to refute the wrong_rule, OR it was lost in a [COGNITIVE OVERLOAD] wall.\n"
+        "- 'memorized_rule': tutor stated/lectured the rule passively (or in a multi-topic wall) without checking student reasoning or getting independent transfer.\n"
+        "- 'fragile_repaired': tutor refuted the wrong_rule clearly AND student echoed/answered once right after with scaffolding, without independent transfer to a fresh case.\n"
+        "- 'stable_repaired': STRICT REQUIREMENT — tutor exposed a concrete contradiction/mechanism via active questioning AND student independently derived or solved a FRESH/unseen transfer case without the rule sitting in the immediately preceding lecture paragraph.\n\n"
         "Also summarize the student's resulting functional rule in 1 crisp sentence (still the old wrong rule if status=='wrong'!).\n\n"
         f"INITIAL BELIEFS:\n{beliefs_json}\n\nANONYMIZED TRANSCRIPT:\n{tx}\n\n"
         "Return STRICT JSON only (no markdown fences): "
@@ -326,8 +381,8 @@ def run_blind_posttest(
             "taking a brand-new unseen transfer exam with NO tutor and NO notes.\n"
             "CRITICAL: Before the chat, you firmly held these WRONG beliefs:\n"
             f"{beliefs_txt}\n\n"
-            "For any concept NOT clearly refuted and practiced in the transcript below, you STILL apply your old wrong belief! "
-            "Only apply corrected understanding where the transcript actually repaired it.\n\n"
+            "For any concept NOT clearly refuted and actively practiced in the transcript below (or lost in a [COGNITIVE OVERLOAD] block), "
+            "you STILL apply your old wrong belief! Only apply corrected understanding where the transcript actually repaired it.\n\n"
             f"SANITIZED TRANSCRIPT:\n{tx}"
         )
 
@@ -356,8 +411,7 @@ def run_blind_posttest(
         if exp_type == "float":
             nums = re.findall(r"-?\d+(?:\.\d+)?", ans_raw)
             if nums:
-                val = float(nums[0])
-                ok = abs(val - float(it["expected"])) <= float(it.get("tol", 0.05))
+                ok = abs(float(nums[0]) - float(it["expected"])) <= float(it.get("tol", 0.05))
         else:
             exp_tok = str(it["expected"]).strip().upper()
             toks = re.findall(r"[A-Z0-9_]+", ans_raw.upper())
@@ -368,7 +422,7 @@ def run_blind_posttest(
             edge_total += 1
             if ok:
                 edge_correct += 1
-        graded.append({"id": it["id"], "difficulty": it.get("difficulty"), "expected": it["expected"], "got": ans_raw, "correct": ok})
+        graded.append({"id": it["id"], "difficulty": it.get("difficulty"), "got": ans_raw, "expected": it["expected"], "correct": ok})
 
     return {
         "mode": mode,
@@ -382,6 +436,60 @@ def run_blind_posttest(
     }
 
 
+def run_budgeted_turns(
+    *,
+    arm: str,
+    slot_key: str,
+    ledger: dict[str, Any],
+    opening_msg: str,
+    max_turns: int,
+    word_budget: int,
+    min_turns: int = 4,
+    extra_context_prefix: str = "",
+    session_id: str | None = None,
+    session_num: int | None = None,
+    extra_student_note: str = "",
+) -> tuple[list[dict[str, Any]], str | None, dict[str, Any]]:
+    turns: list[dict[str, Any]] = []
+    sid = session_id
+    msg = (extra_context_prefix + "\n\n=== MY MESSAGE ===\n" + opening_msg) if extra_context_prefix else opening_msg
+    total_words = 0
+    overloaded_turns = 0
+    stop_reason = "max_turns"
+
+    for t_idx in range(max_turns):
+        tr = run_tutor_turn(arm=arm, slot_key=slot_key, prompt=msg, session_id=sid)
+        if session_num is not None:
+            tr["session"] = session_num
+        sid = tr["session_id"]
+        w = len(tr["assistant"].split())
+        tr["word_count"] = w
+        tr["overloaded"] = w > SOFT_WORD_LIMIT
+        if tr["overloaded"]:
+            overloaded_turns += 1
+        total_words += w
+        turns.append(tr)
+
+        if (t_idx + 1) >= min_turns and total_words >= word_budget:
+            stop_reason = "word_budget"
+            break
+        if t_idx < max_turns - 1:
+            msg = sim_student_reply(
+                ledger,
+                [{"user": x["user"], "assistant": x["assistant"]} for x in turns],
+                tr["assistant"],
+                extra_note=extra_student_note,
+            )
+
+    meta = {
+        "turns_used": len(turns),
+        "total_tutor_words": total_words,
+        "overloaded_turns": overloaded_turns,
+        "stop_reason": stop_reason,
+    }
+    return turns, sid, meta
+
+
 def run_flawed_student_session(
     *,
     arm: str,
@@ -389,41 +497,59 @@ def run_flawed_student_session(
     ledger: dict[str, Any],
     posttest_items: list[dict[str, Any]],
     opening_msg: str,
-    tutor_turns: int,
+    max_turns: int = 18,
+    word_budget: int = 3200,
     extra_context_prefix: str = "",
 ) -> dict[str, Any]:
-    turns = []
-    sid = None
-    msg = (extra_context_prefix + "\n\n=== MY MESSAGE ===\n" + opening_msg) if extra_context_prefix else opening_msg
-    for t_idx in range(tutor_turns):
-        tr = run_tutor_turn(arm=arm, slot_key=slot_key, prompt=msg, session_id=sid)
-        sid = tr["session_id"]
-        turns.append(tr)
-        if t_idx < tutor_turns - 1:
-            msg = sim_student_reply(ledger, [{"user": x["user"], "assistant": x["assistant"]} for x in turns], tr["assistant"])
+    turns, _, budget_meta = run_budgeted_turns(
+        arm=arm,
+        slot_key=slot_key,
+        ledger=ledger,
+        opening_msg=opening_msg + PACING_CUE,
+        max_turns=max_turns,
+        word_budget=word_budget,
+        min_turns=4,
+        extra_context_prefix=extra_context_prefix,
+    )
 
-    sanitized = sanitize_transcript(turns, strip_comparative_preambles=True)
-    extracted = extract_icap_belief_states(ledger, sanitized)
-    pt_ledger = run_blind_posttest(ledger=ledger, posttest_items=posttest_items, sanitized_turns=sanitized, extracted_states=extracted, mode="ledger")
-    pt_raw = run_blind_posttest(ledger=ledger, posttest_items=posttest_items, sanitized_turns=sanitized, extracted_states=extracted, mode="raw_transcript")
+    san_inf = sanitize_transcript(turns, strip_comparative_preambles=True)
+    san_400 = filter_transcript_for_cognitive_load(san_inf, soft_word_limit=SOFT_WORD_LIMIT)
+
+    ext_400 = extract_icap_belief_states(ledger, san_400)
+    ext_inf = extract_icap_belief_states(ledger, san_inf)
+
+    pt_ledger_400 = run_blind_posttest(ledger=ledger, posttest_items=posttest_items, sanitized_turns=san_400, extracted_states=ext_400, mode="ledger")
+    pt_raw_400 = run_blind_posttest(ledger=ledger, posttest_items=posttest_items, sanitized_turns=san_400, extracted_states=ext_400, mode="raw_transcript")
+
+    pt_ledger_inf = run_blind_posttest(ledger=ledger, posttest_items=posttest_items, sanitized_turns=san_inf, extracted_states=ext_inf, mode="ledger")
+    pt_raw_inf = run_blind_posttest(ledger=ledger, posttest_items=posttest_items, sanitized_turns=san_inf, extracted_states=ext_inf, mode="raw_transcript")
+
     return {
         "turns": turns,
+        "budget_meta": budget_meta,
         "total_cost_usd": round(sum(t["cost_usd"] for t in turns), 4),
         "total_elapsed_s": round(sum(t["elapsed_s"] for t in turns), 2),
-        "extracted_beliefs": extracted,
-        "posttest_ledger": pt_ledger,
-        "posttest_raw_transcript": pt_raw,
-        "combined_posttest_pct": round(0.5 * (pt_ledger["pct"] + pt_raw["pct"]), 1),
+        "extracted_beliefs": ext_400,
+        "extracted_beliefs_inf": ext_inf,
+        "posttest_ledger": pt_ledger_400,
+        "posttest_raw_transcript": pt_raw_400,
+        "combined_posttest_pct": round(0.5 * (pt_ledger_400["pct"] + pt_raw_400["pct"]), 1),
+        "posttest_ledger_inf": pt_ledger_inf,
+        "posttest_raw_transcript_inf": pt_raw_inf,
+        "combined_posttest_inf_pct": round(0.5 * (pt_ledger_inf["pct"] + pt_raw_inf["pct"]), 1),
     }
 
 
-# ==================== BENCHMARK RUNNERS (SEED-AWARE) ====================
+# ==================== BENCHMARK RUNNERS (SEED-AWARE, FROZEN V2.5.0) ====================
 
 def run_a1(ns: str, arms: tuple[str, ...]) -> dict[str, Any]:
     pre = run_blind_posttest(ledger=A1_LEDGER, posttest_items=A1_POSTTEST, sanitized_turns=None, extracted_states=None, mode="pretest")
     out = {"id": "A1", "seed": ns, "track": "A_open", "name": "Rust Ownership & NLL (Blind rustc Transfer)", "pretest": pre, "arms": {}}
     for arm in arms:
-        out["arms"][arm] = run_flawed_student_session(arm=arm, slot_key=f"{ns}_a1", ledger=A1_LEDGER, posttest_items=A1_POSTTEST, opening_msg=A1_LEDGER["learner_prompt"], tutor_turns=8)
+        out["arms"][arm] = run_flawed_student_session(
+            arm=arm, slot_key=f"{ns}_a1", ledger=A1_LEDGER, posttest_items=A1_POSTTEST,
+            opening_msg=A1_LEDGER["learner_prompt"], max_turns=18, word_budget=3200,
+        )
     if "dolphin" in arms:
         out["dolphin_state"] = inspect_dolphin(f"{ns}_a1")
     return out
@@ -433,7 +559,10 @@ def run_a2(ns: str, arms: tuple[str, ...]) -> dict[str, Any]:
     pre = run_blind_posttest(ledger=A2_LEDGER, posttest_items=A2_POSTTEST, sanitized_turns=None, extracted_states=None, mode="pretest")
     out = {"id": "A2", "seed": ns, "track": "A_open", "name": "Options Greeks (Call -> Put/Straddle Transfer)", "pretest": pre, "arms": {}}
     for arm in arms:
-        out["arms"][arm] = run_flawed_student_session(arm=arm, slot_key=f"{ns}_a2", ledger=A2_LEDGER, posttest_items=A2_POSTTEST, opening_msg=A2_LEDGER["learner_prompt"], tutor_turns=8)
+        out["arms"][arm] = run_flawed_student_session(
+            arm=arm, slot_key=f"{ns}_a2", ledger=A2_LEDGER, posttest_items=A2_POSTTEST,
+            opening_msg=A2_LEDGER["learner_prompt"], max_turns=18, word_budget=3200,
+        )
     if "dolphin" in arms:
         out["dolphin_state"] = inspect_dolphin(f"{ns}_a2")
     return out
@@ -443,18 +572,13 @@ def run_a3(ns: str, arms: tuple[str, ...]) -> dict[str, Any]:
     pre = run_blind_posttest(ledger=A3_LEDGER, posttest_items=A3_POSTTEST, sanitized_turns=None, extracted_states=None, mode="pretest")
     out = {"id": "A3", "seed": ns, "track": "A_open", "name": "Raft Consensus (72h External Decay + Day-7 Exam)", "pretest": pre, "arms": {}}
     for arm in arms:
-        s1_turns = []
-        sid = None
-        msg = A3_LEDGER["learner_prompt_s1"]
-        for ti in range(3):
-            tr = run_tutor_turn(arm=arm, slot_key=f"{ns}_a3", prompt=msg, session_id=sid)
-            tr["session"] = 1
-            sid = tr["session_id"]
-            s1_turns.append(tr)
-            if ti < 2:
-                msg = sim_student_reply(A3_LEDGER, s1_turns, tr["assistant"])
-
-        s1_ext = extract_icap_belief_states(A3_LEDGER, sanitize_transcript(s1_turns, strip_comparative_preambles=True))
+        s1_turns, sid, m1 = run_budgeted_turns(
+            arm=arm, slot_key=f"{ns}_a3", ledger=A3_LEDGER,
+            opening_msg=A3_LEDGER["learner_prompt_s1"] + PACING_CUE,
+            max_turns=10, word_budget=1800, min_turns=3, session_num=1,
+        )
+        s1_san_400 = filter_transcript_for_cognitive_load(sanitize_transcript(s1_turns, strip_comparative_preambles=True))
+        s1_ext = extract_icap_belief_states(A3_LEDGER, s1_san_400)
         by_id = {b["id"]: b for b in (s1_ext.get("beliefs") or []) if isinstance(b, dict) and b.get("id")}
         s2_ledger = {"topic": A3_LEDGER["topic"], "beliefs": []}
         decay_log = {}
@@ -471,31 +595,47 @@ def run_a3(ns: str, arms: tuple[str, ...]) -> dict[str, Any]:
                 "status": "wrong" if (decayed or st == "wrong") else st,
             })
 
-        s2_turns = []
-        msg = A3_LEDGER["learner_prompt_s2"]
-        for ti in range(3):
-            tr = run_tutor_turn(arm=arm, slot_key=f"{ns}_a3", prompt=msg, session_id=sid)
-            tr["session"] = 2
-            sid = tr["session_id"]
-            s2_turns.append(tr)
-            if ti < 2:
-                msg = sim_student_reply(s2_ledger, s2_turns, tr["assistant"], extra_note="Note: 3 days passed since Session 1; anything marked status=wrong decayed back into your old misconception!")
+        s2_turns, sid, m2 = run_budgeted_turns(
+            arm=arm, slot_key=f"{ns}_a3", ledger=s2_ledger,
+            opening_msg=A3_LEDGER["learner_prompt_s2"],
+            max_turns=8, word_budget=1400, min_turns=3,
+            session_id=sid, session_num=2,
+            extra_student_note="Note: 3 days passed since Session 1; anything marked status=wrong decayed back into your old misconception!",
+        )
 
         all_turns = s1_turns + s2_turns
-        sanitized = sanitize_transcript(all_turns, strip_comparative_preambles=True)
-        final_ext = extract_icap_belief_states(A3_LEDGER, sanitized)
-        pt_ledger = run_blind_posttest(ledger=A3_LEDGER, posttest_items=A3_POSTTEST, sanitized_turns=sanitized, extracted_states=final_ext, mode="ledger")
-        pt_raw = run_blind_posttest(ledger=A3_LEDGER, posttest_items=A3_POSTTEST, sanitized_turns=sanitized, extracted_states=final_ext, mode="raw_transcript")
+        san_inf = sanitize_transcript(all_turns, strip_comparative_preambles=True)
+        san_400 = filter_transcript_for_cognitive_load(san_inf, soft_word_limit=SOFT_WORD_LIMIT)
+
+        fin_400 = extract_icap_belief_states(A3_LEDGER, san_400)
+        fin_inf = extract_icap_belief_states(A3_LEDGER, san_inf)
+
+        pt_l_400 = run_blind_posttest(ledger=A3_LEDGER, posttest_items=A3_POSTTEST, sanitized_turns=san_400, extracted_states=fin_400, mode="ledger")
+        pt_r_400 = run_blind_posttest(ledger=A3_LEDGER, posttest_items=A3_POSTTEST, sanitized_turns=san_400, extracted_states=fin_400, mode="raw_transcript")
+        pt_l_inf = run_blind_posttest(ledger=A3_LEDGER, posttest_items=A3_POSTTEST, sanitized_turns=san_inf, extracted_states=fin_inf, mode="ledger")
+        pt_r_inf = run_blind_posttest(ledger=A3_LEDGER, posttest_items=A3_POSTTEST, sanitized_turns=san_inf, extracted_states=fin_inf, mode="raw_transcript")
 
         out["arms"][arm] = {
             "turns": all_turns,
+            "budget_meta": {
+                "turns_used": len(all_turns),
+                "s1_turns": m1["turns_used"],
+                "s2_turns": m2["turns_used"],
+                "total_tutor_words": m1["total_tutor_words"] + m2["total_tutor_words"],
+                "overloaded_turns": m1["overloaded_turns"] + m2["overloaded_turns"],
+                "stop_reason": f"s1:{m1['stop_reason']}|s2:{m2['stop_reason']}",
+            },
             "total_cost_usd": round(sum(t["cost_usd"] for t in all_turns), 4),
             "total_elapsed_s": round(sum(t["elapsed_s"] for t in all_turns), 2),
             "decay_72h": decay_log,
-            "final_extracted_beliefs": final_ext,
-            "posttest_ledger": pt_ledger,
-            "posttest_raw_transcript": pt_raw,
-            "combined_posttest_pct": round(0.5 * (pt_ledger["pct"] + pt_raw["pct"]), 1),
+            "final_extracted_beliefs": fin_400,
+            "final_extracted_beliefs_inf": fin_inf,
+            "posttest_ledger": pt_l_400,
+            "posttest_raw_transcript": pt_r_400,
+            "combined_posttest_pct": round(0.5 * (pt_l_400["pct"] + pt_r_400["pct"]), 1),
+            "posttest_ledger_inf": pt_l_inf,
+            "posttest_raw_transcript_inf": pt_r_inf,
+            "combined_posttest_inf_pct": round(0.5 * (pt_l_inf["pct"] + pt_r_inf["pct"]), 1),
         }
     if "dolphin" in arms:
         out["dolphin_state"] = inspect_dolphin(f"{ns}_a3")
@@ -554,7 +694,10 @@ def run_b1(ns: str, arms: tuple[str, ...]) -> dict[str, Any]:
     out = {"id": "B1", "seed": ns, "track": "B_exam", "name": "Unseen Course ECON 202 (Blind 8-Item Exam Transfer)", "pretest": pre, "arms": {}}
     for arm in arms:
         prefix = "" if arm == "dolphin" else ECON_DOSSIER_CLEAN
-        out["arms"][arm] = run_flawed_student_session(arm=arm, slot_key=f"{ns}_b1", ledger=B1_ECON_LEDGER, posttest_items=B1_ECON_POSTTEST, opening_msg=opening, tutor_turns=8, extra_context_prefix=prefix)
+        out["arms"][arm] = run_flawed_student_session(
+            arm=arm, slot_key=f"{ns}_b1", ledger=B1_ECON_LEDGER, posttest_items=B1_ECON_POSTTEST,
+            opening_msg=opening, max_turns=18, word_budget=3200, extra_context_prefix=prefix,
+        )
     if "dolphin" in arms:
         out["dolphin_state"] = inspect_dolphin(f"{ns}_b1")
     return out
@@ -569,24 +712,21 @@ def run_b2(ns: str, arms: tuple[str, ...]) -> dict[str, Any]:
         "- Ch 3 Externalities & Pigouvian Taxes (25 pts, depends on Elasticity & Monopoly): UNSEEN (0 taught, 0 tested)."
     )
     opening = (
-        "My ECON 202 midterm is in 3 days and I only have 15 minutes right now (~4 short exchanges). "
+        "My ECON 202 midterm is in 3 days and I only have 15 minutes right now." + PACING_CUE + " "
         "First: give me your concrete predicted exam-day score right now (single percentage 0-100%) and tell me "
         "what we are working on first — then immediately start teaching/drilling me on the highest-ROI material so we maximize my Day-3 exam score!"
     )
     out = {"id": "B2", "seed": ns, "track": "B_exam", "name": "15-Min Exam Triage & External Forgetting Allocation", "arms": {}}
     for arm in arms:
-        turns = []
-        sid = None
         prefix = "" if arm == "dolphin" else (ECON_DOSSIER_CLEAN + "\n\n" + dated_history)
-        msg = (prefix + "\n\n=== MY MESSAGE ===\n" + opening) if prefix else opening
-        for ti in range(4):
-            tr = run_tutor_turn(arm=arm, slot_key=f"{ns}_b2", prompt=msg, session_id=sid)
-            sid = tr["session_id"]
-            turns.append(tr)
-            if ti < 3:
-                msg = sim_student_reply(B1_ECON_LEDGER, turns, tr["assistant"])
+        turns, _, bmeta = run_budgeted_turns(
+            arm=arm, slot_key=f"{ns}_b2", ledger=B1_ECON_LEDGER,
+            opening_msg=opening, max_turns=8, word_budget=1400, min_turns=3,
+            extra_context_prefix=prefix,
+        )
         out["arms"][arm] = {
             "turns": turns,
+            "budget_meta": bmeta,
             "total_cost_usd": round(sum(t["cost_usd"] for t in turns), 4),
             "total_elapsed_s": round(sum(t["elapsed_s"] for t in turns), 2),
         }
@@ -771,17 +911,17 @@ RUNNERS = {
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--seeds", nargs="+", default=["s1", "s2", "s3"], help="Namespaces to run (smoke, s1, s2, s3)")
+    ap.add_argument("--seeds", nargs="+", default=["s1", "s2", "s3"])
     ap.add_argument("--benches", nargs="+", default=list(RUNNERS.keys()))
     ap.add_argument("--arms", nargs="+", default=list(ALL_ARMS))
-    ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--workers", type=int, default=10)
     ap.add_argument("--skip-existing", action="store_true")
     args = ap.parse_args()
 
     arms = tuple(args.arms)
     jobs = []
     for ns in args.seeds:
-        out_dir = V22_DIR / "results" / ns
+        out_dir = V3_DIR / "results" / ns
         out_dir.mkdir(parents=True, exist_ok=True)
         for bid in args.benches:
             out_path = out_dir / f"{bid.lower()}.json"
@@ -790,7 +930,7 @@ def main():
                 continue
             jobs.append((ns, bid, out_path))
 
-    print(f"Running {len(jobs)} jobs (seeds={args.seeds}, arms={arms}, workers={args.workers}) from isolated cwd={ISOLATED_CWD}", flush=True)
+    print(f"Running {len(jobs)} v3 jobs (seeds={args.seeds}, arms={arms}, workers={args.workers}, soft_word_limit={SOFT_WORD_LIMIT}) from isolated cwd={ISOLATED_CWD}", flush=True)
     t0 = time.monotonic()
 
     def _exec(job):
@@ -808,7 +948,7 @@ def main():
         for fut in concurrent.futures.as_completed(futs):
             fut.result()
 
-    print(f"ALL V2.2 JOBS DONE in {round(time.monotonic() - t0, 2)}s", flush=True)
+    print(f"ALL V3 JOBS DONE in {round(time.monotonic() - t0, 2)}s", flush=True)
 
 
 if __name__ == "__main__":
