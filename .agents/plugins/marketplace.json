@@ -1,0 +1,20 @@
+{
+  "name": "dolphin",
+  "interface": {
+    "displayName": "Dolphin Study Plugins"
+  },
+  "plugins": [
+    {
+      "name": "dolphin-exam-tutor",
+      "source": {
+        "source": "local",
+        "path": "./plugins/dolphin-exam-tutor"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Education & Research"
+    }
+  ]
+}

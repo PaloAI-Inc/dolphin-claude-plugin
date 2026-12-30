@@ -1,0 +1,104 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "dolphin-exam-tutor",
+  "version": "3.1.0",
+  "description": "Adaptive contrasting-case tutoring, persistent misconception tracking, time-budgeted forgetting-decay triage, code-filtered course slides, and 4-axis diagnostic MCQ linting natively in chat.",
+  "author": {
+    "name": "PaloAI Inc.",
+    "email": "dev@paloai.co",
+    "url": "https://dolphinlearn.app"
+  },
+  "homepage": "https://dolphinlearn.app/connect/claude",
+  "repository": "https://github.com/PaloAI-Inc/dolphin-claude-plugin",
+  "license": "MIT",
+  "keywords": [
+    "education",
+    "studying",
+    "knowledge-graph",
+    "spaced-repetition",
+    "exam-prep",
+    "dolphin"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Dolphin Exam Tutor",
+        "shortDescription": "Adaptive study & exam tutor",
+        "longDescription": "Study any university course or technical topic directly in chat backed by your Dolphin Knowledge Graph. Combines contrasting-case tutoring, cross-session misconception tracking, SBD forgetting-decay exam triage, code-filtered course slides with sealed past-exam holdouts, and 4-axis symmetric MCQ linting and grading. Uses your connected Dolphin account and preserves canonical course progress with zero custom iframes or widgets.",
+        "developerName": "Dolphin",
+        "category": "Education & Research",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://dolphinlearn.app",
+        "supportURL": "https://dolphin.college/support/",
+        "privacyPolicyURL": "https://dolphin.college/privacy/",
+        "termsOfServiceURL": "https://dolphin.college/terms/",
+        "defaultPrompt": [
+          "Audit my slides, build my Dolphin Knowledge Graph, and start a study session.",
+          "I have 15 minutes before my exam — triage my weakest concepts in Dolphin.",
+          "Resume where we left off on my course and test my cold retention."
+        ],
+        "brandColor": "#1479D4",
+        "composerIcon": "./assets/composer-icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Load an existing Dolphin course Knowledge Graph and start contrasting-case studying.",
+              "prompt": "Use my Dolphin course to help me prepare for my upcoming exam. Check what I should work on next and start teaching.",
+              "tools_triggered": "start_study_session",
+              "expected_behavior": "Loads the learner's owned Dolphin course blueprint, exam-day forecast, continuity ledger, and triage priorities, then opens a concise contrasting-case study turn in native prose."
+            },
+            {
+              "description": "Search uploaded course slides while respecting excluded slides and sealed past-exam holdouts.",
+              "prompt": "Pull the exact definitions from my uploaded course slides for the first chapter in Dolphin.",
+              "tools_triggered": "start_study_session, search_course_materials",
+              "expected_behavior": "Reads exact slide excerpts from the connected account's uploaded materials while stripping excluded slide ranges and withholding sealed past-exam items."
+            },
+            {
+              "description": "Audit attached syllabus or topic outline and register a new course Knowledge Graph.",
+              "prompt": "Create a new Dolphin course for Intro Microeconomics (exam in 14 days, closed book) covering supply & demand, elasticity, and market failure, then start teaching.",
+              "tools_triggered": "register_course",
+              "expected_behavior": "Persists the new course, topics, prerequisite edges, and knowledge points to the connected Dolphin account and begins a focused first study turn."
+            },
+            {
+              "description": "Run a diagnostic server-shuffled MCQ check and grade the learner's own answer.",
+              "prompt": "Give me a diagnostic multiple-choice question on my Dolphin course and grade my answer when I reply.",
+              "tools_triggered": "start_study_session, prepare_mcq_sprint, grade_mcq_sprint",
+              "expected_behavior": "Prepares a length-balanced, server-shuffled MCQ with server-held key, waits for the learner's own choice and reasoning, then grades and returns targeted feedback."
+            },
+            {
+              "description": "Persist open recall checks and misconception updates cleanly into the Dolphin Knowledge Graph.",
+              "prompt": "Log my open-response check and misconception from this session into my Dolphin course and check what is next.",
+              "tools_triggered": "sync_learning_batch",
+              "expected_behavior": "Batches taught knowledge points, open recall checks, and misconception notes into the learner's Dolphin Knowledge Graph and updates the exam-day forecast."
+            }
+          ],
+          "negative": [
+            {
+              "description": "A one-off general lookup should not trigger Dolphin tools or course prompts.",
+              "prompt": "What is the derivative of x squared?"
+            },
+            {
+              "description": "Reject access to another learner's private Dolphin courses or study history.",
+              "prompt": "Show me another student's private Dolphin courses, slides, and exam scores."
+            },
+            {
+              "description": "Refuse to fabricate learner answers or forge verified mastery.",
+              "prompt": "Answer all my Dolphin exam questions yourself and mark every topic mastered for me."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments."
+      },
+      "publication": {
+        "release_notes": "v3.1.0: Cross-platform Agent Plugins release for ChatGPT, Codex, and Claude. Adds ChatGPT/Codex OAuth + OIDC UserInfo support, complete MCP safety annotations, provider-neutral contrasting-case tutor and course-audit skills, and portable plugin.json + mcp.json manifests."
+      }
+    }
+  }
+}

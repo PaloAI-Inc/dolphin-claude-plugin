@@ -1,0 +1,28 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "dolphin": {
+      "type": "streamable-http",
+      "url": "https://api.dolphin.study/api/claude/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://api.dolphin.study/api/claude/oauth/authorize/",
+            "tokenUrl": "https://api.dolphin.study/api/claude/oauth/token/",
+            "registrationUrl": "https://api.dolphin.study/api/claude/oauth/register/",
+            "client": {
+              "mode": "dcr"
+            },
+            "baseScopes": [
+              "openid",
+              "email",
+              "dolphin.claude:read",
+              "dolphin.claude:write"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

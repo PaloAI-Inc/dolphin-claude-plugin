@@ -1,27 +1,40 @@
-# Dolphin Exam Tutor for Claude (`v3.0.0`)
+# Dolphin Exam Tutor for ChatGPT, Codex & Claude (`v3.1.0`)
 
-Connect your real Dolphin courses, uploaded slides, Knowledge Graph, forgetting-decay forecast, persistent misconception tracking, and learning-science arbiter directly into native Claude chats — with zero custom UI imposed on Claude.
+Connect your real Dolphin courses, uploaded slides, Knowledge Graph, forgetting-decay forecast, persistent misconception tracking, and learning-science arbiter directly into native **ChatGPT**, **Codex**, and **Claude** chats — with zero custom UI imposed on chat.
 
 ## Connect in 30 seconds
 
-### Option 1: Claude Custom Connector (fastest — works on web & desktop)
-1. Open [dolphinlearn.app/connect/claude](https://dolphinlearn.app/connect/claude) or go to **Claude → Settings → Connectors → Add custom connector**.
-2. Paste `https://api.dolphin.study/api/claude/mcp` and click **Connect**.
-3. Sign in or create a free Dolphin account right in the popup, then drop your slides or syllabus into any Claude chat and say **"Study with Dolphin"**.
+### ChatGPT & Codex (Web, Desktop & CLI)
+1. **ChatGPT Custom Connector:** Open [dolphinlearn.app/connect/claude?client=chatgpt](https://dolphinlearn.app/connect/claude?client=chatgpt) or go to **ChatGPT → Plugins → + → Add custom MCP server**, paste `https://api.dolphin.study/api/claude/mcp`, choose **OAuth**, and sign in or create a free Dolphin account.
+2. **Codex / ChatGPT Desktop Plugin Marketplace (includes tutor & audit skills):**
 
-### Option 2: Claude Plugin Marketplace (includes tutor & audit skills)
-1. Open **Plugins → Add → Add marketplace → Add from a repository** in Claude.
-2. Paste `https://github.com/PaloAI-Inc/dolphin-claude-plugin` and click **Sync**.
-3. Add **Dolphin exam tutor**, click **Connect**, and sign in or create a free Dolphin account.
+```bash
+codex plugin marketplace add https://github.com/PaloAI-Inc/dolphin-claude-plugin
+codex plugin add dolphin-exam-tutor@dolphin
+```
 
-### Option 3: Claude Code CLI
+### Claude (Web, Desktop & Claude Code)
+1. **Claude Custom Connector:** Open [dolphinlearn.app/connect/claude](https://dolphinlearn.app/connect/claude) or go to **Claude → Settings → Connectors → Add custom connector**, paste `https://api.dolphin.study/api/claude/mcp`, and click **Connect**.
+2. **Claude Plugin Marketplace (includes tutor & audit skills):** Open **Plugins → Add → Add marketplace → Add from a repository** in Claude, paste `https://github.com/PaloAI-Inc/dolphin-claude-plugin`, sync, and install **Dolphin exam tutor**.
+3. **Claude Code CLI:**
 
 ```bash
 /plugin install dolphin-exam-tutor --marketplace PaloAI-Inc/dolphin-claude-plugin
 ```
 
 ## First chat (new students)
-No course pre-setup required: start learning any general subject right away, or attach your syllabus, slides, or notes in Claude and say **"Audit my course and start studying with Dolphin."** Dolphin builds and saves your Knowledge Graph automatically via `register_course`.
+No course pre-setup required: start learning any general subject right away, or attach your syllabus, slides, or notes in ChatGPT, Codex, or Claude and say **"Audit my course and start studying with Dolphin."** Dolphin builds and saves your Knowledge Graph automatically via `register_course`.
+
+## `v3.1.0` ChatGPT (`gpt-6.3-astra`) Benchmark (Frozen v3, 3 Seeds, 90 Runs)
+
+Using the exact SHA256-locked Frozen v3 fixtures ([`LOCK_V3_CHATGPT.json`](./benchmarks/v3.1-chatgpt/LOCK_V3_CHATGPT.json)) with cross-provider student simulation (Claude Sonnet 5.6) and untouched dual-provider AB/BA blind judging (`0` leaks, `0` judge errors, `0` wasted Track A MCP calls):
+
+- **Overall & Track Scores (`400w` CLT primary):** **`83.8 ± 2.7%`** (`#1` on `3/3` seeds: `[81.7, 86.8, 82.8]`, `#1` on `8/10` tasks) vs Raw ChatGPT **`77.8 ± 1.3%`** (`+5.9 [-3.8, +15.6]`) and Jane Street `socratic-tutor` **`72.4 ± 1.4%`** (**`+11.4 [+2.5, +20.3]`**, 95% CI strictly `> 0`). On **Track B (Unseen Exam)**, Dolphin on ChatGPT reached **`88.9 ± 2.2%`** (slightly ahead of Dolphin on Claude `88.1%`, with **both 95% CIs strictly `> 0`**: `+8.8 [+2.6, +15.0]` vs Raw, `+10.5 [+0.5, +20.5]` vs JS).
+- **Dual-Provider Blind AB/BA Judging (`n = 15` pairs each, `80.0%` cross-provider agreement):** Beat Raw ChatGPT **`11–3–1T`** (Claude) / **`12–2–1T`** (OpenAI) while writing `25.7%` fewer words per turn (`99.0w` vs `133.3w`, `0` overloads vs `6`), and swept Jane Street **`12–2–1T`** (Claude) / **`13–0–2T`** (OpenAI, undefeated).
+- **Unique ChatGPT (`gpt-6.3-astra`) Systems Findings:** Eliminated GPT-6.3 Astra's **`12/12` (`100%`)** deterministic `C, A, D` opening answer-key bias via server-side `prepare_mcq_sprint` shuffling (`0/6`, `6/6` unique blocks, `26.4%` max surface tell), delivered **`81.3%`** zero-paste continuity (`0` chars vs Raw `37.3%`, JS zero-paste `48.0%`, and JS manual save-state `78.0%` after `1,635` pasted chars), and avoided any hidden-thinking tax (`-12.5%` fewer reasoning tokens than Raw, `-45.8%` fewer than JS, `#1` `89.1%` prompt cache hit rate, faster wall clock).
+- **Honest misses & caveats:** Skipped `raft3_split_vote` in `A3` (`79.9%` vs Raw `94.7%`, despite `9/9` `stable_repaired` on the 3 taught Raft concepts), dipped on 1 seed of `B4` Turn 1 (`84.2%`, `s1=100.0`, `s2=98.6`, `T2/T3=100.0` `3/3`) when improvising a freehand warm-up outside MCP, and left upside in `B2` Day-3 gain despite `#1` overall (`87.6%`, `4.1×` better calibration MAE `2.7` vs `11.2`). Simulated learners rather than a human RCT.
+
+Read the full ChatGPT vs Claude scorecard, comparison chart, and locked reproducibility bundle in [`benchmarks/v3.1-chatgpt/`](./benchmarks/v3.1-chatgpt/README.md).
 
 ## `v3.0.0` Benchmarks (Sealed Unseen v4 + Frozen v3 Regression)
 
