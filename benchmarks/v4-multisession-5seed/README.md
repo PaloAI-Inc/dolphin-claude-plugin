@@ -18,7 +18,7 @@ We separate **Information-Parity Tasks (`M1, M3, M5`)** — where manual-paste a
 | **Information-Parity Subgroup (`M1, M3, M5`)** | 58.2 ± 7.5% | **86.1 ± 4.4%** | 39.8 ± 1.7% | 74.8 ± 6.4% | 82.8 ± 2.0% | **CI-exclusive (`5/5`) vs RawCold (`+24.6`), JSCold (`+43.0`), and JS+Paste (`+8.0 [+2.1, +13.9]`)**; statistical tie vs Raw+Paste (`-3.3 [-9.9, +3.3]`) |
 | **Stateful Persistence & Live Sync (`M2, M4`)** | 7.5 ± 0.0% | 7.5 ± 0.0% | 7.5 ± 0.0% | 7.5 ± 0.0% | **97.0 ± 6.7%** | **CI-exclusive (`5/5`):** `+89.5 [+81.2, +97.8]` across dropped saves (`M2`), Day-8 syllabus updates (`M4` C1), and server-side paraphrase holdout blocking (`M4` T3) |
 | **Manual Paste / Seed (5 tasks)** | 6,022c *(1× slides)* | 33,520c *(4× slides + handoffs)* | 6,022c *(1× slides)* | 38,285c *(4× slides + saves)* | **0c (0 re-uploads)** | Note: a **Claude.ai Project** eliminates static Day-1 slide re-uploads (`24,088c` in `M5`), leaving `3.7k–6.3k` handoff chars/arc and zero mutable KG/decay/Day-8 sync |
-| **API Cost / Seed (5 tasks)** | **$0.50 ± $0.10** | $1.20 ± $0.00 | **$0.50 ± $0.10** | $1.40 ± $0.00 | $3.90 ± $0.60 | Real API premium for live MCP tool calls & persistent state: `2.8×` JS+Paste, `3.3×` Raw+Paste, `7.8×` cold chats |
+| **API Cost / Seed (5 tasks, summed means)** | **$0.53** *($0.5 ± 0.1)* | $1.20 *($1.2 ± 0.0)* | **$0.46** *($0.5 ± 0.1)* | $1.36 *($1.4 ± 0.0)* | $3.90 *($3.9 ± 0.6)* | Real API premium for live MCP tool calls & persistent state: `2.9×` JS+Paste, `3.3×` Raw+Paste, `7.4×–8.5×` cold chats |
 
 ## Full 5-Benchmark Table (`Mean ± SD`, `n = 5`)
 
