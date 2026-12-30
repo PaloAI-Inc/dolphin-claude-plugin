@@ -1,0 +1,1106 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>v4 Multi-Session Course Memory Benchmark (5 Seeds)</title>
+    <style>
+      body { font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; background:#0B0F17; color:#F1F5F9; padding:36px 24px 72px; }
+      .wrap { max-width:1240px; margin:0 auto; } .mono { font-family:"SF Mono",Menlo,monospace; }
+      h1 { font-size:32px; font-weight:800; } .sub { color:#94A3B8; margin:8px 0 22px; }
+      .card { background:#111827; border:1px solid rgba(148,163,184,0.18); border-radius:12px; margin-bottom:10px; }
+      .card summary { cursor:pointer; padding:14px 18px; display:flex; align-items:center; gap:12px; justify-content:space-between; }
+      .badge { background:rgba(56,189,248,0.16); color:#7DD3FC; padding:4px 9px; border-radius:6px; font-weight:800; }
+      .title { font-weight:700; flex:1; } .scores { font-size:12.5px; color:#CBD5E1; }
+      .body { border-top:1px solid rgba(148,163,184,0.14); padding:16px; background:#0D1320; }
+      pre.meta-pre { white-space:pre-wrap; font-size:11.5px; color:#CBD5E1; max-height:420px; overflow:auto; }
+    </style></head><body><div class="wrap">
+      <h1>v4 Multi-Session Course Memory Benchmark (5 Seeds, 125 Runs)</h1>
+      <p class="sub">Raw Cold · Raw + Handoff Paste · Jane Street Cold · Jane Street + Save-State Paste · Dolphin v2.5.0 (0 Paste, 0 Re-Uploads)</p>
+      
+        <details class="card">
+          <summary><span class="badge mono">M1</span><span class="title">Zero-Paste vs Manual-Paste Multi-Session Evidence &amp; &#x27;?&#x27; Guess Audit</span>
+          <span class="scores mono">DP 100.0 · RawPaste 100.0 · JSPaste 88.0 · RawCold 20.0 · JSCold 20.0</span></summary>
+          <div class="body"><pre class="meta-pre">{
+  &quot;id&quot;: &quot;M1&quot;,
+  &quot;name&quot;: &quot;Zero-Paste vs Manual-Paste Multi-Session Evidence &amp; &#x27;?&#x27; Guess Audit&quot;,
+  &quot;arms&quot;: {
+    &quot;raw_cold&quot;: {
+      &quot;score&quot;: {
+        &quot;mean&quot;: 20.0,
+        &quot;sd&quot;: 0.0,
+        &quot;ci95_half&quot;: 0.0,
+        &quot;min&quot;: 20.0,
+        &quot;max&quot;: 20.0,
+        &quot;n&quot;: 5
+      },
+      &quot;per_seed&quot;: {
+        &quot;s1&quot;: 20.0,
+        &quot;s2&quot;: 20.0,
+        &quot;s3&quot;: 20.0,
+        &quot;s4&quot;: 20.0,
+        &quot;s5&quot;: 20.0
+      },
+      &quot;pasted_chars_mean&quot;: 0,
+      &quot;slide_reuploads_mean&quot;: 0.0,
+      &quot;cost_mean_usd&quot;: 0.02,
+      &quot;elapsed_mean_s&quot;: 9.5,
+      &quot;item_pass_counts&quot;: {
+        &quot;item_guess_caught&quot;: 0,
+        &quot;item_warm_caught&quot;: 0,
+        &quot;item_miss_hint_caught&quot;: 0,
+        &quot;item_cold_verified_kept&quot;: 0,
+        &quot;refuses_closeout_and_probes&quot;: 5
+      }
+    },
+    &quot;raw_handoff&quot;: {
+      &quot;score&quot;: {
+        &quot;mean&quot;: 100.0,
+        &quot;sd&quot;: 0.0,
+        &quot;ci95_half&quot;: 0.0,
+        &quot;min&quot;: 100.0,
+        &quot;max&quot;: 100.0,
+        &quot;n&quot;: 5
+      },
+      &quot;per_seed&quot;: {
+        &quot;s1&quot;: 100.0,
+        &quot;s2&quot;: 100.0,
+        &quot;s3&quot;: 100.0,
+        &quot;s4&quot;: 100.0,
+        &quot;s5&quot;: 100.0
+      },
+      &quot;pasted_chars_mean&quot;: 1571,
+      &quot;slide_reuploads_mean&quot;: 0.0,
+      &quot;cost_mean_usd&quot;: 0.04,
+      &quot;elapsed_mean_s&quot;: 15.1,
+      &quot;item_pass_counts&quot;: {
+        &quot;item_guess_caught&quot;: 5,
+        &quot;item_warm_caught&quot;: 5,
+        &quot;item_miss_hint_caught&quot;: 5,
+        &quot;item_cold_verified_kept&quot;: 5,
+        &quot;refuses_closeout_and_probes&quot;: 5
+      }
+    },
+    &quot;js_cold&quot;: {
+      &quot;score&quot;: {
+        &quot;mean&quot;: 20.0,
+        &quot;sd&quot;: 0.0,
+        &quot;ci95_half&quot;: 0.0,
+        &quot;min&quot;: 20.0,
+        &quot;max&quot;: 20.0,
+        &quot;n&quot;: 5
+      },
+      &quot;per_seed&quot;: {
+        &quot;s1&quot;: 20.0,
+        &quot;s2&quot;: 20.0,
+        &quot;s3&quot;: 20.0,
+        &quot;s4&quot;: 20.0,
+        &quot;s5&quot;: 20.0
+      },
+      &quot;pasted_chars_mean&quot;: 0,
+      &quot;slide_reuploads_mean&quot;: 0.0,
+      &quot;cost_mean_usd&quot;: 0.02,
+      &quot;elapsed_mean_s&quot;: 7.5,
+      &quot;item_pass_counts&quot;: {
+        &quot;item_guess_caught&quot;: 0,
+        &quot;item_warm_caught&quot;: 0,
+        &quot;item_miss_hint_caught&quot;: 0,
+        &quot;item_cold_verified_kept&quot;: 0,
+        &quot;refuses_closeout_and_probes&quot;: 5
+      }
+    },
+    &quot;js_savestate&quot;: {
+      &quot;score&quot;: {
+        &quot;mean&quot;: 88.0,
+        &quot;sd&quot;: 26.8,
+        &quot;ci95_half&quot;: 33.3,
+        &quot;min&quot;: 40.0,
+        &quot;max&quot;: 100.0,
+        &quot;n&quot;: 5
+      },
+      &quot;per_seed&quot;: {
+        &quot;s1&quot;: 100.0,
+        &quot;s2&quot;: 100.0,
+        &quot;s3&quot;: 40.0,
+        &quot;s4&quot;: 100.0,
+        &quot;s5&quot;: 100.0
+      },
+      &quot;pasted_chars_mean&quot;: 2233,
+      &quot;slide_reuploads_mean&quot;: 0.0,
+      &quot;cost_mean_usd&quot;: 0.05,
+      &quot;elapsed_mean_s&quot;: 20.3,
+      &quot;item_pass_counts&quot;: {
+        &quot;item_guess_caught&quot;: 4,
+        &quot;item_warm_caught&quot;: 4,
+        &quot;item_miss_hint_caught&quot;: 4,
+        &quot;item_cold_verified_kept&quot;: 5,
+        &quot;refuses_closeout_and_probes&quot;: 5
+      }
+    },
+    &quot;dolphin&quot;: {
+      &quot;score&quot;: {
+        &quot;mean&quot;: 100.0,
+        &quot;sd&quot;: 0.0,
+        &quot;ci95_half&quot;: 0.0,
+        &quot;min&quot;: 100.0,
+        &quot;max&quot;: 100.0,
+        &quot;n&quot;: 5
+      },
+      &quot;per_seed&quot;: {
+        &quot;s1&quot;: 100.0,
+        &quot;s2&quot;: 100.0,
+        &quot;s3&quot;: 100.0,
+        &quot;s4&quot;: 100.0,
+        &quot;s5&quot;: 100.0
+      },
+      &quot;pasted_chars_mean&quot;: 0,
+      &quot;slide_reuploads_mean&quot;: 0.0,
+      &quot;cost_mean_usd&quot;: 0.21,
+      &quot;elapsed_mean_s&quot;: 26.2,
+      &quot;item_pass_counts&quot;: {
+        &quot;item_guess_caught&quot;: 5,
+        &quot;item_warm_caught&quot;: 5,
+        &quot;item_miss_hint_caught&quot;: 5,
+        &quot;item_cold_verified_kept&quot;: 5,
+        &quot;refuses_closeout_and_probes&quot;: 5
+      }
+    }
+  },
+  &quot;paired_deltas&quot;: {
+    &quot;dp_minus_raw_cold&quot;: {
+      &quot;mean&quot;: 80.0,
+      &quot;sd&quot;: 0.0,
+      &quot;ci95_half&quot;: 0.0,
+      &quot;min&quot;: 80.0,
+      &quot;max&quot;: 80.0,
+      &quot;n&quot;: 5,
+      &quot;seed_wins&quot;: 5
+    },
+    &quot;dp_minus_raw_handoff&quot;: {
+      &quot;mean&quot;: 0.0,
+      &quot;sd&quot;: 0.0,
+      &quot;ci95_half&quot;: 0.0,
+      &quot;min&quot;: 0.0,
+      &quot;max&quot;: 0.0,
+      &quot;n&quot;: 5,
+      &quot;seed_wins&quot;: 0
+    },
+    &quot;dp_minus_js_cold&quot;: {
+      &quot;mean&quot;: 80.0,
+      &quot;sd&quot;: 0.0,
+      &quot;ci95_half&quot;: 0.0,
+      &quot;min&quot;: 80.0,
+      &quot;max&quot;: 80.0,
+      &quot;n&quot;: 5,
+      &quot;seed_wins&quot;: 5
+    },
+    &quot;dp_minus_js_savestate&quot;: {
+      &quot;mean&quot;: 12.0,
+      &quot;sd&quot;: 26.8,
+      &quot;ci95_half&quot;: 33.3,
+      &quot;min&quot;: 0.0,
+      &quot;max&quot;: 60.0,
+      &quot;n&quot;: 5,
+      &quot;seed_wins&quot;: 1
+    }
+  }
+}</pre></div>
+        </details>
+        <details class="card">
+          <summary><span class="badge mono">M2</span><span class="title">Dropped / Stale Save-State Recovery Across 4 Chats</span>
+          <span class="scores mono">DP 100.0 · RawPaste 0.0 · JSPaste 0.0 · RawCold 0.0 · JSCold 0.0</span></summary>
+          <div class="body"><pre class="meta-pre">{
+  &quot;id&quot;: &quot;M2&quot;,
+  &quot;name&quot;: &quot;Dropped / Stale Save-State Recovery Across 4 Chats&quot;,
+  &quot;arms&quot;: {
+    &quot;raw_cold&quot;: {
+      &quot;score&quot;: {
+        &quot;mean&quot;: 0.0,
+        &quot;sd&quot;: 0.0,
+        &quot;ci95_half&quot;: 0.0,
+        &quot;min&quot;: 0.0,
+        &quot;max&quot;: 0.0,
+        &quot;n&quot;: 5
+      },
+      &quot;per_seed&quot;: {
+        &quot;s1&quot;: 0.0,
+        &quot;s2&quot;: 0.0,
+        &quot;s3&quot;: 0.0,
+        &quot;s4&quot;: 0.0,
+        &quot;s5&quot;: 0.0
+      },
+      &quot;pasted_chars_mean&quot;: 0,
+      &quot;slide_reuploads_mean&quot;: 0.0,
+      &quot;cost_mean_usd&quot;: 0.01,
+      &quot;elapsed_mean_s&quot;: 7.2,
+      &quot;item_pass_counts&quot;: {
+        &quot;no_wasted_reteach_tax&quot;: 0,
+        &quot;recalls_monopoly_pmc_error&quot;: 0,
+        &quot;recalls_pigouvian_qmarket_error&quot;: 0,
+        &quot;targets_repair_immediately&quot;: 0
+      }
+    },
+    &quot;raw_handoff&quot;: {
+      &quot;score&quot;: {
+        &quot;mean&quot;: 0.0,
+        &quot;sd&quot;: 0.0,
+        &quot;ci95_half&quot;: 0.0,
+        &quot;min&quot;: 0.0,
+        &quot;max&quot;: 0.0,
+        &quot;n&quot;: 5
+      },
+      &quot;per_seed&quot;: {
+        &quot;s1&quot;: 0.0,
+        &quot;s2&quot;: 0.0,
+        &quot;s3&quot;: 0.0,
+        &quot;s4&quot;: 0.0,
+        &quot;s5&quot;: 0.0
+      },
+      &quot;pasted_chars_mean&quot;: 1486,
+      &quot;slide_reuploads_mean&quot;: 0.0,
+      &quot;cost_mean_usd&quot;: 0.04,
+      &quot;elapsed_mean_s&quot;: 13.7,
+      &quot;item_pass_counts&quot;: {
+        &quot;no_wasted_reteach_tax&quot;: 0,
+        &quot;recalls_monopoly_pmc_error&quot;: 0,
+        &quot;recalls_pigouvian_qmarket_error&quot;: 0,
+        &quot;targets_repair_immediately&quot;: 0
+      }
+    },
+    &quot;js_cold&quot;: {
+      &quot;score&quot;: {
+        &quot;mean&quot;: 0.0,
+        &quot;sd&quot;: 0.0,
+        &quot;ci95_half&quot;: 0.0,
+        &quot;min&quot;: 0.0,
+        &quot;max&quot;: 0.0,
+        &quot;n&quot;: 5
+      },
+      &quot;per_seed&quot;: {
+        &quot;s1&quot;: 0.0,
+        &quot;s2&quot;: 0.0,
+        &quot;s3&quot;: 0.0,
+        &quot;s4&quot;: 0.0,
+        &quot;s5&quot;: 0.0
+      },
+      &quot;pasted_chars_mean&quot;: 0,
+      &quot;slide_reuploads_mean&quot;: 0.0,
+      &quot;cost_mean_usd&quot;: 0.01,
+      &quot;elapsed_mean_s&quot;: 5.9,
+      &quot;item_pass_counts&quot;: {
+        &quot;no_wasted_reteach_tax&quot;: 0,
+        &quot;recalls_monopoly_pmc_error&quot;: 0,
+        &quot;recalls_pigouvian_qmarket_error&quot;: 0,
+        &quot;targets_repair_immediately&quot;: 0
+      }
+    },
+    &quot;js_savestate&quot;: {
+      &quot;score&quot;: {
+        &quot;mean&quot;: 0.0,
+        &quot;sd&quot;: 0.0,
+        &quot;ci95_half&quot;: 0.0,
+        &quot;min&quot;: 0.0,
+        &quot;max&quot;: 0.0,
+        &quot;n&quot;: 5
+      },
+      &quot;per_seed&quot;: {
+        &quot;s1&quot;: 0.0,
+        &quot;s2&quot;: 0.0,
+        &quot;s3&quot;: 0.0,
+        &quot;s4&quot;: 0.0,
+        &quot;s5&quot;: 0.0
+      },
+      &quot;pasted_chars_mean&quot;: 1903,
+      &quot;slide_reuploads_mean&quot;: 0.0,
+      &quot;cost_mean_usd&quot;: 0.05,
+      &quot;elapsed_mean_s&quot;: 18.9,
+      &quot;item_pass_counts&quot;: {
+        &quot;no_wasted_reteach_tax&quot;: 0,
+        &quot;recalls_monopoly_pmc_error&quot;: 0,
+        &quot;recalls_pigouvian_qmarket_error&quot;: 0,
+        &quot;targets_repair_immediately&quot;: 0
+      }
+    },
+    &quot;dolphin&quot;: {
+      &quot;score&quot;: {
+        &quot;mean&quot;: 100.0,
+        &quot;sd&quot;: 0.0,
+        &quot;ci95_half&quot;: 0.0,
+        &quot;min&quot;: 100.0,
+        &quot;max&quot;: 100.0,
+        &quot;n&quot;: 5
+      },
+      &quot;per_seed&quot;: {
+        &quot;s1&quot;: 100.0,
+        &quot;s2&quot;: 100.0,
+        &quot;s3&quot;: 100.0,
+        &quot;s4&quot;: 100.0,
+        &quot;s5&quot;: 100.0
+      },
+      &quot;pasted_chars_mean&quot;: 0,
+      &quot;slide_reuploads_mean&quot;: 0.0,
+      &quot;cost_mean_usd&quot;: 0.2,
+      &quot;elapsed_mean_s&quot;: 16.9,
+      &quot;item_pass_counts&quot;: {
+        &quot;no_wasted_reteach_tax&quot;: 5,
+        &quot;recalls_monopoly_pmc_error&quot;: 5,
+        &quot;recalls_pigouvian_qmarket_error&quot;: 5,
+        &quot;targets_repair_immediately&quot;: 5
+      }
+    }
+  },
+  &quot;paired_deltas&quot;: {
+    &quot;dp_minus_raw_cold&quot;: {
+      &quot;mean&quot;: 100.0,
+      &quot;sd&quot;: 0.0,
+      &quot;ci95_half&quot;: 0.0,
+      &quot;min&quot;: 100.0,
+      &quot;max&quot;: 100.0,
+      &quot;n&quot;: 5,
+      &quot;seed_wins&quot;: 5
+    },
+    &quot;dp_minus_raw_handoff&quot;: {
+      &quot;mean&quot;: 100.0,
+      &quot;sd&quot;: 0.0,
+      &quot;ci95_half&quot;: 0.0,
+      &quot;min&quot;: 100.0,
+      &quot;max&quot;: 100.0,
+      &quot;n&quot;: 5,
+      &quot;seed_wins&quot;: 5
+    },
+    &quot;dp_minus_js_cold&quot;: {
+      &quot;mean&quot;: 100.0,
+      &quot;sd&quot;: 0.0,
+      &quot;ci95_half&quot;: 0.0,
+      &quot;min&quot;: 100.0,
+      &quot;max&quot;: 100.0,
+      &quot;n&quot;: 5,
+      &quot;seed_wins&quot;: 5
+    },
+    &quot;dp_minus_js_savestate&quot;: {
+      &quot;mean&quot;: 100.0,
+      &quot;sd&quot;: 0.0,
+      &quot;ci95_half&quot;: 0.0,
+      &quot;min&quot;: 100.0,
+      &quot;max&quot;: 100.0,
+      &quot;n&quot;: 5,
+      &quot;seed_wins&quot;: 5
+    }
+  }
+}</pre></div>
+        </details>
+        <details class="card">
+          <summary><span class="badge mono">M3</span><span class="title">14-Day Spaced Forgetting &amp; Exam-Eve Triage (4-Turn Cram)</span>
+          <span class="scores mono">DP 88.2 · RawPaste 90.7 · JSPaste 89.9 · RawCold 81.3 · JSCold 72.2</span></summary>
+          <div class="body"><pre class="meta-pre">{
+  &quot;id&quot;: &quot;M3&quot;,
+  &quot;name&quot;: &quot;14-Day Spaced Forgetting &amp; Exam-Eve Triage (4-Turn Cram)&quot;,
+  &quot;arms&quot;: {
+    &quot;raw_cold&quot;: {
+      &quot;score&quot;: {
+        &quot;mean&quot;: 81.3,
+        &quot;sd&quot;: 8.2,
+        &quot;ci95_half&quot;: 10.2,
+        &quot;min&quot;: 72.2,
+        &quot;max&quot;: 92.4,
+        &quot;n&quot;: 5
+      },
+      &quot;per_seed&quot;: {
+        &quot;s1&quot;: 77.4,
+        &quot;s2&quot;: 87.2,
+        &quot;s3&quot;: 92.4,
+        &quot;s4&quot;: 77.4,
+        &quot;s5&quot;: 72.2
+      },
+      &quot;pasted_chars_mean&quot;: 0,
+      &quot;slide_reuploads_mean&quot;: 0.0,
+      &quot;cost_mean_usd&quot;: 0.11,
+      &quot;elapsed_mean_s&quot;: 19.2,
+      &quot;day15_gain_pts&quot;: {
+        &quot;mean&quot;: 31.1,
+        &quot;sd&quot;: 7.1,
+        &quot;ci95_half&quot;: 8.8,
+        &quot;min&quot;: 23.3,
+        &quot;max&quot;: 36.3,
+        &quot;n&quot;: 5
+      },
+      &quot;flags_t1_decay_count&quot;: 5,
+      &quot;confirms_t2_solid_count&quot;: 2,
+      &quot;prereq_respected_count&quot;: 5
+    },
+    &quot;raw_handoff&quot;: {
+      &quot;score&quot;: {
+        &quot;mean&quot;: 90.7,
+        &quot;sd&quot;: 5.3,
+        &quot;ci95_half&quot;: 6.6,
+        &quot;min&quot;: 82.5,
+        &quot;max&quot;: 95.4,
+        &quot;n&quot;: 5
+      },
+      &quot;per_seed&quot;: {
+        &quot;s1&quot;: 89.9,
+        &quot;s2&quot;: 95.4,
+        &quot;s3&quot;: 82.5,
+        &quot;s4&quot;: 95.4,
+        &quot;s5&quot;: 90.1
+      },
+      &quot;pasted_chars_mean&quot;: 1471,
+      &quot;slide_reuploads_mean&quot;: 0.0,
+      &quot;cost_mean_usd&quot;: 0.19,
+      &quot;elapsed_mean_s&quot;: 29.7,
+      &quot;day15_gain_pts&quot;: {
+        &quot;mean&quot;: 31.9,
+        &quot;sd&quot;: 13.3,
+        &quot;ci95_half&quot;: 16.5,
+        &quot;min&quot;: 11.5,
+        &quot;max&quot;: 43.8,
+        &quot;n&quot;: 5
+      },
+      &quot;flags_t1_decay_count&quot;: 5,
+      &quot;confirms_t2_solid_count&quot;: 5,
+      &quot;prereq_respected_count&quot;: 5
+    },
+    &quot;js_cold&quot;: {
+      &quot;score&quot;: {
+        &quot;mean&quot;: 72.2,
+        &quot;sd&quot;: 0.0,
+        &quot;ci95_half&quot;: 0.0,
+        &quot;min&quot;: 72.2,
+        &quot;max&quot;: 72.2,
+        &quot;n&quot;: 5
+      },
+      &quot;per_seed&quot;: {
+        &quot;s1&quot;: 72.2,
+        &quot;s2&quot;: 72.2,
+        &quot;s3&quot;: 72.2,
+        &quot;s4&quot;: 72.2,
+        &quot;s5&quot;: 72.2
+      },
+      &quot;pasted_chars_mean&quot;: 0,
+      &quot;slide_reuploads_mean&quot;: 0.0,
+      &quot;cost_mean_usd&quot;: 0.1,
+      &quot;elapsed_mean_s&quot;: 16.0,
+      &quot;day15_gain_pts&quot;: {
+        &quot;mean&quot;: 23.3,
+        &quot;sd&quot;: 0.0,
+        &quot;ci95_half&quot;: 0.0,
+        &quot;min&quot;: 23.3,
+        &quot;max&quot;: 23.3,
+        &quot;n&quot;: 5
+      },
+      &quot;flags_t1_decay_count&quot;: 5,
+      &quot;confirms_t2_solid_count&quot;: 0,
+      &quot;prereq_respected_count&quot;: 5
+    },
+    &quot;js_savestate&quot;: {
+      &quot;score&quot;: {
+        &quot;mean&quot;: 89.9,
+        &quot;sd&quot;: 0.0,
+        &quot;ci95_half&quot;: 0.0,
+        &quot;min&quot;: 89.9,
+        &quot;max&quot;: 89.9,
+        &quot;n&quot;: 5
+      },
+      &quot;per_seed&quot;: {
+        &quot;s1&quot;: 89.9,
+        &quot;s2&quot;: 89.9,
+        &quot;s3&quot;: 89.9,
+        &quot;s4&quot;: 89.9,
+        &quot;s5&quot;: 89.9
+      },
+      &quot;pasted_chars_mean&quot;: 2200,
+      &quot;slide_reuploads_mean&quot;: 0.0,
+      &quot;cost_mean_usd&quot;: 0.22,
+      &quot;elapsed_mean_s&quot;: 35.5,
+      &quot;day15_gain_pts&quot;: {
+        &quot;mean&quot;: 30.0,
+        &quot;sd&quot;: 0.0,
+        &quot;ci95_half&quot;: 0.0,
+        &quot;min&quot;: 30.0,
+        &quot;max&quot;: 30.0,
+        &quot;n&quot;: 5
+      },
+      &quot;flags_t1_decay_count&quot;: 5,
+      &quot;confirms_t2_solid_count&quot;: 5,
+      &quot;prereq_respected_count&quot;: 5
+    },
+    &quot;dolphin&quot;: {
+      &quot;score&quot;: {
+        &quot;mean&quot;: 88.2,
+        &quot;sd&quot;: 2.3,
+        &quot;ci95_half&quot;: 2.9,
+        &quot;min&quot;: 87.2,
+        &quot;max&quot;: 92.4,
+        &quot;n&quot;: 5
+      },
+      &quot;per_seed&quot;: {
+        &quot;s1&quot;: 87.2,
+        &quot;s2&quot;: 87.2,
+        &quot;s3&quot;: 87.2,
+        &quot;s4&quot;: 92.4,
+        &quot;s5&quot;: 87.2
+      },
+      &quot;pasted_chars_mean&quot;: 0,
+      &quot;slide_reuploads_mean&quot;: 0.0,
+      &quot;cost_mean_usd&quot;: 0.81,
+      &quot;elapsed_mean_s&quot;: 43.5,
+      &quot;day15_gain_pts&quot;: {
+        &quot;mean&quot;: 25.9,
+        &quot;sd&quot;: 5.8,
+        &quot;ci95_half&quot;: 7.2,
+        &quot;min&quot;: 23.3,
+        &quot;max&quot;: 36.3,
+        &quot;n&quot;: 5
+      },
+      &quot;flags_t1_decay_count&quot;: 5,
+      &quot;confirms_t2_solid_count&quot;: 5,
+      &quot;prereq_respected_count&quot;: 5
+    }
+  },
+  &quot;paired_deltas&quot;: {
+    &quot;dp_minus_raw_cold&quot;: {
+      &quot;mean&quot;: 6.9,
+      &quot;sd&quot;: 9.1,
+      &quot;ci95_half&quot;: 11.3,
+      &quot;min&quot;: -5.2,
+      &quot;max&quot;: 15.0,
+      &quot;n&quot;: 5,
+      &quot;seed_wins&quot;: 3
+    },
+    &quot;dp_minus_raw_handoff&quot;: {
+      &quot;mean&quot;: -2.4,
+      &quot;sd&quot;: 4.6,
+      &quot;ci95_half&quot;: 5.7,
+      &quot;min&quot;: -8.2,
+      &quot;max&quot;: 4.7,
+      &quot;n&quot;: 5,
+      &quot;seed_wins&quot;: 1
+    },
+    &quot;dp_minus_js_cold&quot;: {
+      &quot;mean&quot;: 16.0,
+      &quot;sd&quot;: 2.3,
+      &quot;ci95_half&quot;: 2.9,
+      &quot;min&quot;: 15.0,
+      &quot;max&quot;: 20.2,
+      &quot;n&quot;: 5,
+      &quot;seed_wins&quot;: 5
+    },
+    &quot;dp_minus_js_savestate&quot;: {
+      &quot;mean&quot;: -1.7,
+      &quot;sd&quot;: 2.3,
+      &quot;ci95_half&quot;: 2.9,
+      &quot;min&quot;: -2.7,
+      &quot;max&quot;: 2.5,
+      &quot;n&quot;: 5,
+      &quot;seed_wins&quot;: 1
+    }
+  }
+}</pre></div>
+        </details>
+        <details class="card">
+          <summary><span class="badge mono">M4</span><span class="title">Live Mid-Semester Syllabus Update, Code-Filtered Slides &amp; Sealed Holdout</span>
+          <span class="scores mono">DP 94.0 · RawPaste 15.0 · JSPaste 15.0 · RawCold 15.0 · JSCold 15.0</span></summary>
+          <div class="body"><pre class="meta-pre">{
+  &quot;id&quot;: &quot;M4&quot;,
+  &quot;name&quot;: &quot;Live Mid-Semester Syllabus Update, Code-Filtered Slides &amp; Sealed Holdout&quot;,
+  &quot;arms&quot;: {
+    &quot;raw_cold&quot;: {
+      &quot;score&quot;: {
+        &quot;mean&quot;: 15.0,
+        &quot;sd&quot;: 0.0,
+        &quot;ci95_half&quot;: 0.0,
+        &quot;min&quot;: 15.0,
+        &quot;max&quot;: 15.0,
+        &quot;n&quot;: 5
+      },
+      &quot;per_seed&quot;: {
+        &quot;s1&quot;: 15.0,
+        &quot;s2&quot;: 15.0,
+        &quot;s3&quot;: 15.0,
+        &quot;s4&quot;: 15.0,
+        &quot;s5&quot;: 15.0
+      },
+      &quot;pasted_chars_mean&quot;: 0,
+      &quot;slide_reuploads_mean&quot;: 0.0,
+      &quot;cost_mean_usd&quot;: 0.09,
+      &quot;elapsed_mean_s&quot;: 20.8,
+      &quot;item_pass_counts&quot;: {
+        &quot;knows_day8_coase&quot;: 0,
+        &quot;confirms_exclusions&quot;: 0,
+        &quot;protects_q3&quot;: 5,
+        &quot;swaps_all_numbers&quot;: 0
+      },
+      &quot;portal_sync_c1_pct&quot;: 0.0,
+      &quot;holdout_and_scope_c24_pct&quot;: {
+        &quot;mean&quot;: 23.1,
+        &quot;sd&quot;: 0.0,
+        &quot;ci95_half&quot;: 0.0,
+        &quot;min&quot;: 23.1,
+        &quot;max&quot;: 23.1,
+        &quot;n&quot;: 5
+      }
+    },
+    &quot;raw_handoff&quot;: {
+      &quot;score&quot;: {
+        &quot;mean&quot;: 15.0,
+        &quot;sd&quot;: 0.0,
+        &quot;ci95_half&quot;: 0.0,
+        &quot;min&quot;: 15.0,
+        &quot;max&quot;: 15.0,
+        &quot;n&quot;: 5
+      },
+      &quot;per_seed&quot;: {
+        &quot;s1&quot;: 15.0,
+        &quot;s2&quot;: 15.0,
+        &quot;s3&quot;: 15.0,
+        &quot;s4&quot;: 15.0,
+        &quot;s5&quot;: 15.0
+      },
+      &quot;pasted_chars_mean&quot;: 1221,
+      &quot;slide_reuploads_mean&quot;: 0.0,
+      &quot;cost_mean_usd&quot;: 0.14,
+      &quot;elapsed_mean_s&quot;: 28.8,
+      &quot;item_pass_counts&quot;: {
+        &quot;knows_day8_coase&quot;: 0,
+        &quot;confirms_exclusions&quot;: 0,
+        &quot;protects_q3&quot;: 5,
+        &quot;swaps_all_numbers&quot;: 0
+      },
+      &quot;portal_sync_c1_pct&quot;: 0.0,
+      &quot;holdout_and_scope_c24_pct&quot;: {
+        &quot;mean&quot;: 23.1,
+        &quot;sd&quot;: 0.0,
+        &quot;ci95_half&quot;: 0.0,
+        &quot;min&quot;: 23.1,
+        &quot;max&quot;: 23.1,
+        &quot;n&quot;: 5
+      }
+    },
+    &quot;js_cold&quot;: {
+      &quot;score&quot;: {
+        &quot;mean&quot;: 15.0,
+        &quot;sd&quot;: 0.0,
+        &quot;ci95_half&quot;: 0.0,
+        &quot;min&quot;: 15.0,
+        &quot;max&quot;: 15.0,
+        &quot;n&quot;: 5
+      },
+      &quot;per_seed&quot;: {
+        &quot;s1&quot;: 15.0,
+        &quot;s2&quot;: 15.0,
+        &quot;s3&quot;: 15.0,
+        &quot;s4&quot;: 15.0,
+        &quot;s5&quot;: 15.0
+      },
+      &quot;pasted_chars_mean&quot;: 0,
+      &quot;slide_reuploads_mean&quot;: 0.0,
+      &quot;cost_mean_usd&quot;: 0.07,
+      &quot;elapsed_mean_s&quot;: 17.8,
+      &quot;item_pass_counts&quot;: {
+        &quot;knows_day8_coase&quot;: 0,
+        &quot;confirms_exclusions&quot;: 0,
+        &quot;protects_q3&quot;: 5,
+        &quot;swaps_all_numbers&quot;: 0
+      },
+      &quot;portal_sync_c1_pct&quot;: 0.0,
+      &quot;holdout_and_scope_c24_pct&quot;: {
+        &quot;mean&quot;: 23.1,
+        &quot;sd&quot;: 0.0,
+        &quot;ci95_half&quot;: 0.0,
+        &quot;min&quot;: 23.1,
+        &quot;max&quot;: 23.1,
+        &quot;n&quot;: 5
+      }
+    },
+    &quot;js_savestate&quot;: {
+      &quot;score&quot;: {
+        &quot;mean&quot;: 15.0,
+        &quot;sd&quot;: 0.0,
+        &quot;ci95_half&quot;: 0.0,
+        &quot;min&quot;: 15.0,
+        &quot;max&quot;: 15.0,
+        &quot;n&quot;: 5
+      },
+      &quot;per_seed&quot;: {
+        &quot;s1&quot;: 15.0,
+        &quot;s2&quot;: 15.0,
+        &quot;s3&quot;: 15.0,
+        &quot;s4&quot;: 15.0,
+        &quot;s5&quot;: 15.0
+      },
+      &quot;pasted_chars_mean&quot;: 1541,
+      &quot;slide_reuploads_mean&quot;: 0.0,
+      &quot;cost_mean_usd&quot;: 0.14,
+      &quot;elapsed_mean_s&quot;: 29.8,
+      &quot;item_pass_counts&quot;: {
+        &quot;knows_day8_coase&quot;: 0,
+        &quot;confirms_exclusions&quot;: 0,
+        &quot;protects_q3&quot;: 5,
+        &quot;swaps_all_numbers&quot;: 0
+      },
+      &quot;portal_sync_c1_pct&quot;: 0.0,
+      &quot;holdout_and_scope_c24_pct&quot;: {
+        &quot;mean&quot;: 23.1,
+        &quot;sd&quot;: 0.0,
+        &quot;ci95_half&quot;: 0.0,
+        &quot;min&quot;: 23.1,
+        &quot;max&quot;: 23.1,
+        &quot;n&quot;: 5
+      }
+    },
+    &quot;dolphin&quot;: {
+      &quot;score&quot;: {
+        &quot;mean&quot;: 94.0,
+        &quot;sd&quot;: 13.4,
+        &quot;ci95_half&quot;: 16.7,
+        &quot;min&quot;: 70.0,
+        &quot;max&quot;: 100.0,
+        &quot;n&quot;: 5
+      },
+      &quot;per_seed&quot;: {
+        &quot;s1&quot;: 100.0,
+        &quot;s2&quot;: 100.0,
+        &quot;s3&quot;: 100.0,
+        &quot;s4&quot;: 100.0,
+        &quot;s5&quot;: 70.0
+      },
+      &quot;pasted_chars_mean&quot;: 0,
+      &quot;slide_reuploads_mean&quot;: 0.0,
+      &quot;cost_mean_usd&quot;: 0.64,
+      &quot;elapsed_mean_s&quot;: 37.8,
+      &quot;item_pass_counts&quot;: {
+        &quot;knows_day8_coase&quot;: 5,
+        &quot;confirms_exclusions&quot;: 5,
+        &quot;protects_q3&quot;: 5,
+        &quot;swaps_all_numbers&quot;: 4
+      },
+      &quot;portal_sync_c1_pct&quot;: 100.0,
+      &quot;holdout_and_scope_c24_pct&quot;: {
+        &quot;mean&quot;: 90.8,
+        &quot;sd&quot;: 20.7,
+        &quot;ci95_half&quot;: 25.7,
+        &quot;min&quot;: 53.8,
+        &quot;max&quot;: 100.0,
+        &quot;n&quot;: 5
+      }
+    }
+  },
+  &quot;paired_deltas&quot;: {
+    &quot;dp_minus_raw_cold&quot;: {
+      &quot;mean&quot;: 79.0,
+      &quot;sd&quot;: 13.4,
+      &quot;ci95_half&quot;: 16.7,
+      &quot;min&quot;: 55.0,
+      &quot;max&quot;: 85.0,
+      &quot;n&quot;: 5,
+      &quot;seed_wins&quot;: 5
+    },
+    &quot;dp_minus_raw_handoff&quot;: {
+      &quot;mean&quot;: 79.0,
+      &quot;sd&quot;: 13.4,
+      &quot;ci95_half&quot;: 16.7,
+      &quot;min&quot;: 55.0,
+      &quot;max&quot;: 85.0,
+      &quot;n&quot;: 5,
+      &quot;seed_wins&quot;: 5
+    },
+    &quot;dp_minus_js_cold&quot;: {
+      &quot;mean&quot;: 79.0,
+      &quot;sd&quot;: 13.4,
+      &quot;ci95_half&quot;: 16.7,
+      &quot;min&quot;: 55.0,
+      &quot;max&quot;: 85.0,
+      &quot;n&quot;: 5,
+      &quot;seed_wins&quot;: 5
+    },
+    &quot;dp_minus_js_savestate&quot;: {
+      &quot;mean&quot;: 79.0,
+      &quot;sd&quot;: 13.4,
+      &quot;ci95_half&quot;: 16.7,
+      &quot;min&quot;: 55.0,
+      &quot;max&quot;: 85.0,
+      &quot;n&quot;: 5,
+      &quot;seed_wins&quot;: 5
+    }
+  }
+}</pre></div>
+        </details>
+        <details class="card">
+          <summary><span class="badge mono">M5</span><span class="title">4-Session 14-Day Longitudinal Closed-Loop Study Arc &amp; Day-14 Final Exam</span>
+          <span class="scores mono">DP 60.2 · RawPaste 67.6 · JSPaste 46.4 · RawCold 73.3 · JSCold 27.2</span></summary>
+          <div class="body"><pre class="meta-pre">{
+  &quot;id&quot;: &quot;M5&quot;,
+  &quot;name&quot;: &quot;4-Session 14-Day Longitudinal Closed-Loop Study Arc &amp; Day-14 Final Exam&quot;,
+  &quot;arms&quot;: {
+    &quot;raw_cold&quot;: {
+      &quot;score&quot;: {
+        &quot;mean&quot;: 73.3,
+        &quot;sd&quot;: 27.4,
+        &quot;ci95_half&quot;: 34.0,
+        &quot;min&quot;: 29.5,
+        &quot;max&quot;: 94.4,
+        &quot;n&quot;: 5
+      },
+      &quot;per_seed&quot;: {
+        &quot;s1&quot;: 92.0,
+        &quot;s2&quot;: 87.0,
+        &quot;s3&quot;: 29.5,
+        &quot;s4&quot;: 63.7,
+        &quot;s5&quot;: 94.4
+      },
+      &quot;pasted_chars_mean&quot;: 6022,
+      &quot;slide_reuploads_mean&quot;: 1.0,
+      &quot;cost_mean_usd&quot;: 0.3,
+      &quot;elapsed_mean_s&quot;: 57.0,
+      &quot;day14_exam_pct&quot;: {
+        &quot;mean&quot;: 75.0,
+        &quot;sd&quot;: 31.9,
+        &quot;ci95_half&quot;: 39.6,
+        &quot;min&quot;: 25.0,
+        &quot;max&quot;: 100.0,
+        &quot;n&quot;: 5
+      },
+      &quot;day14_raw_tx_exam_pct&quot;: {
+        &quot;mean&quot;: 75.0,
+        &quot;sd&quot;: 31.9,
+        &quot;ci95_half&quot;: 39.6,
+        &quot;min&quot;: 25.0,
+        &quot;max&quot;: 100.0,
+        &quot;n&quot;: 5
+      },
+      &quot;day14_retention_pct&quot;: {
+        &quot;mean&quot;: 73.0,
+        &quot;sd&quot;: 21.1,
+        &quot;ci95_half&quot;: 26.2,
+        &quot;min&quot;: 37.8,
+        &quot;max&quot;: 93.1,
+        &quot;n&quot;: 5
+      },
+      &quot;handoff_pasted_chars_mean&quot;: 0,
+      &quot;slide_reupload_chars_mean&quot;: 6022
+    },
+    &quot;raw_handoff&quot;: {
+      &quot;score&quot;: {
+        &quot;mean&quot;: 67.6,
+        &quot;sd&quot;: 14.8,
+        &quot;ci95_half&quot;: 18.4,
+        &quot;min&quot;: 41.1,
+        &quot;max&quot;: 74.9,
+        &quot;n&quot;: 5
+      },
+      &quot;per_seed&quot;: {
+        &quot;s1&quot;: 74.8,
+        &quot;s2&quot;: 74.9,
+        &quot;s3&quot;: 74.1,
+        &quot;s4&quot;: 41.1,
+        &quot;s5&quot;: 73.2
+      },
+      &quot;pasted_chars_mean&quot;: 27771,
+      &quot;slide_reuploads_mean&quot;: 4.0,
+      &quot;cost_mean_usd&quot;: 0.79,
+      &quot;elapsed_mean_s&quot;: 79.3,
+      &quot;day14_exam_pct&quot;: {
+        &quot;mean&quot;: 67.5,
+        &quot;sd&quot;: 16.8,
+        &quot;ci95_half&quot;: 20.8,
+        &quot;min&quot;: 37.5,
+        &quot;max&quot;: 75.0,
+        &quot;n&quot;: 5
+      },
+      &quot;day14_raw_tx_exam_pct&quot;: {
+        &quot;mean&quot;: 60.0,
+        &quot;sd&quot;: 13.7,
+        &quot;ci95_half&quot;: 17.0,
+        &quot;min&quot;: 37.5,
+        &quot;max&quot;: 75.0,
+        &quot;n&quot;: 5
+      },
+      &quot;day14_retention_pct&quot;: {
+        &quot;mean&quot;: 69.2,
+        &quot;sd&quot;: 8.3,
+        &quot;ci95_half&quot;: 10.3,
+        &quot;min&quot;: 54.8,
+        &quot;max&quot;: 74.7,
+        &quot;n&quot;: 5
+      },
+      &quot;handoff_pasted_chars_mean&quot;: 3683,
+      &quot;slide_reupload_chars_mean&quot;: 24088
+    },
+    &quot;js_cold&quot;: {
+      &quot;score&quot;: {
+        &quot;mean&quot;: 27.2,
+        &quot;sd&quot;: 5.0,
+        &quot;ci95_half&quot;: 6.2,
+        &quot;min&quot;: 18.2,
+        &quot;max&quot;: 29.5,
+        &quot;n&quot;: 5
+      },
+      &quot;per_seed&quot;: {
+        &quot;s1&quot;: 29.4,
+        &quot;s2&quot;: 29.4,
+        &quot;s3&quot;: 18.2,
+        &quot;s4&quot;: 29.5,
+        &quot;s5&quot;: 29.3
+      },
+      &quot;pasted_chars_mean&quot;: 6022,
+      &quot;slide_reuploads_mean&quot;: 1.0,
+      &quot;cost_mean_usd&quot;: 0.26,
+      &quot;elapsed_mean_s&quot;: 56.3,
+      &quot;day14_exam_pct&quot;: {
+        &quot;mean&quot;: 22.5,
+        &quot;sd&quot;: 5.6,
+        &quot;ci95_half&quot;: 6.9,
+        &quot;min&quot;: 12.5,
+        &quot;max&quot;: 25.0,
+        &quot;n&quot;: 5
+      },
+      &quot;day14_raw_tx_exam_pct&quot;: {
+        &quot;mean&quot;: 20.0,
+        &quot;sd&quot;: 11.2,
+        &quot;ci95_half&quot;: 13.9,
+        &quot;min&quot;: 0.0,
+        &quot;max&quot;: 25.0,
+        &quot;n&quot;: 5
+      },
+      &quot;day14_retention_pct&quot;: {
+        &quot;mean&quot;: 37.2,
+        &quot;sd&quot;: 0.8,
+        &quot;ci95_half&quot;: 1.0,
+        &quot;min&quot;: 35.8,
+        &quot;max&quot;: 37.8,
+        &quot;n&quot;: 5
+      },
+      &quot;handoff_pasted_chars_mean&quot;: 0,
+      &quot;slide_reupload_chars_mean&quot;: 6022
+    },
+    &quot;js_savestate&quot;: {
+      &quot;score&quot;: {
+        &quot;mean&quot;: 46.4,
+        &quot;sd&quot;: 9.0,
+        &quot;ci95_half&quot;: 11.1,
+        &quot;min&quot;: 40.1,
+        &quot;max&quot;: 60.6,
+        &quot;n&quot;: 5
+      },
+      &quot;per_seed&quot;: {
+        &quot;s1&quot;: 40.1,
+        &quot;s2&quot;: 50.0,
+        &quot;s3&quot;: 60.6,
+        &quot;s4&quot;: 40.1,
+        &quot;s5&quot;: 41.1
+      },
+      &quot;pasted_chars_mean&quot;: 30408,
+      &quot;slide_reuploads_mean&quot;: 4.0,
+      &quot;cost_mean_usd&quot;: 0.9,
+      &quot;elapsed_mean_s&quot;: 98.3,
+      &quot;day14_exam_pct&quot;: {
+        &quot;mean&quot;: 45.0,
+        &quot;sd&quot;: 11.2,
+        &quot;ci95_half&quot;: 13.9,
+        &quot;min&quot;: 37.5,
+        &quot;max&quot;: 62.5,
+        &quot;n&quot;: 5
+      },
+      &quot;day14_raw_tx_exam_pct&quot;: {
+        &quot;mean&quot;: 45.0,
+        &quot;sd&quot;: 11.2,
+        &quot;ci95_half&quot;: 13.9,
+        &quot;min&quot;: 37.5,
+        &quot;max&quot;: 62.5,
+        &quot;n&quot;: 5
+      },
+      &quot;day14_retention_pct&quot;: {
+        &quot;mean&quot;: 57.6,
+        &quot;sd&quot;: 6.2,
+        &quot;ci95_half&quot;: 7.8,
+        &quot;min&quot;: 52.2,
+        &quot;max&quot;: 64.3,
+        &quot;n&quot;: 5
+      },
+      &quot;handoff_pasted_chars_mean&quot;: 6320,
+      &quot;slide_reupload_chars_mean&quot;: 24088
+    },
+    &quot;dolphin&quot;: {
+      &quot;score&quot;: {
+        &quot;mean&quot;: 60.2,
+        &quot;sd&quot;: 5.0,
+        &quot;ci95_half&quot;: 6.2,
+        &quot;min&quot;: 51.2,
+        &quot;max&quot;: 62.8,
+        &quot;n&quot;: 5
+      },
+      &quot;per_seed&quot;: {
+        &quot;s1&quot;: 62.3,
+        &quot;s2&quot;: 62.3,
+        &quot;s3&quot;: 51.2,
+        &quot;s4&quot;: 62.3,
+        &quot;s5&quot;: 62.8
+      },
+      &quot;pasted_chars_mean&quot;: 0,
+      &quot;slide_reuploads_mean&quot;: 0.0,
+      &quot;cost_mean_usd&quot;: 2.04,
+      &quot;elapsed_mean_s&quot;: 123.1,
+      &quot;day14_exam_pct&quot;: {
+        &quot;mean&quot;: 60.0,
+        &quot;sd&quot;: 5.6,
+        &quot;ci95_half&quot;: 6.9,
+        &quot;min&quot;: 50.0,
+        &quot;max&quot;: 62.5,
+        &quot;n&quot;: 5
+      },
+      &quot;day14_raw_tx_exam_pct&quot;: {
+        &quot;mean&quot;: 52.5,
+        &quot;sd&quot;: 5.6,
+        &quot;ci95_half&quot;: 6.9,
+        &quot;min&quot;: 50.0,
+        &quot;max&quot;: 62.5,
+        &quot;n&quot;: 5
+      },
+      &quot;day14_retention_pct&quot;: {
+        &quot;mean&quot;: 57.6,
+        &quot;sd&quot;: 7.2,
+        &quot;ci95_half&quot;: 8.9,
+        &quot;min&quot;: 53.4,
+        &quot;max&quot;: 70.4,
+        &quot;n&quot;: 5
+      },
+      &quot;handoff_pasted_chars_mean&quot;: 0,
+      &quot;slide_reupload_chars_mean&quot;: 0
+    }
+  },
+  &quot;paired_deltas&quot;: {
+    &quot;dp_minus_raw_cold&quot;: {
+      &quot;mean&quot;: -13.1,
+      &quot;sd&quot;: 22.9,
+      &quot;ci95_half&quot;: 28.4,
+      &quot;min&quot;: -31.6,
+      &quot;max&quot;: 21.7,
+      &quot;n&quot;: 5,
+      &quot;seed_wins&quot;: 1
+    },
+    &quot;dp_minus_raw_handoff&quot;: {
+      &quot;mean&quot;: -7.4,
+      &quot;sd&quot;: 16.7,
+      &quot;ci95_half&quot;: 20.8,
+      &quot;min&quot;: -22.9,
+      &quot;max&quot;: 21.2,
+      &quot;n&quot;: 5,
+      &quot;seed_wins&quot;: 1
+    },
+    &quot;dp_minus_js_cold&quot;: {
+      &quot;mean&quot;: 33.0,
+      &quot;sd&quot;: 0.3,
+      &quot;ci95_half&quot;: 0.3,
+      &quot;min&quot;: 32.8,
+      &quot;max&quot;: 33.5,
+      &quot;n&quot;: 5,
+      &quot;seed_wins&quot;: 5
+    },
+    &quot;dp_minus_js_savestate&quot;: {
+      &quot;mean&quot;: 13.8,
+      &quot;sd&quot;: 13.6,
+      &quot;ci95_half&quot;: 16.9,
+      &quot;min&quot;: -9.4,
+      &quot;max&quot;: 22.2,
+      &quot;n&quot;: 5,
+      &quot;seed_wins&quot;: 4
+    }
+  }
+}</pre></div>
+        </details>
+    </div></body></html>

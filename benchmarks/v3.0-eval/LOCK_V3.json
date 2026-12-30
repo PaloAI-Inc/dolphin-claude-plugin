@@ -1,0 +1,364 @@
+{
+  "zone": "Zone 2 \u2014 Frozen v3 Regression Vault",
+  "gate": "G1.2 / G2",
+  "created_utc": "2026-12-30T08:34:21.493369+00:00",
+  "source_v3_dir": "<prior_v3_root>/benchmark_v3",
+  "locked_files": {
+    "eval_v3.py": {
+      "rel_path": "eval_v3.py",
+      "source_path": "<prior_v3_root>/benchmark_v3/eval_v3.py",
+      "expected_sha256": "f611971847b7f71deb2421d04509296af1a6671845a093d52b7f02337ee5e67a",
+      "sha256": "f611971847b7f71deb2421d04509296af1a6671845a093d52b7f02337ee5e67a",
+      "size_bytes": 65801,
+      "verified": true
+    },
+    "sanitize_v3.py": {
+      "rel_path": "sanitize_v3.py",
+      "source_path": "<prior_v3_root>/benchmark_v3/sanitize_v3.py",
+      "expected_sha256": "7d1ac7b8487ce7bcab65039bc3e16b546283e27b3ef1a426b65e8f70c1a1fa15",
+      "sha256": "7d1ac7b8487ce7bcab65039bc3e16b546283e27b3ef1a426b65e8f70c1a1fa15",
+      "size_bytes": 3825,
+      "verified": true
+    },
+    "forgetting_models.py": {
+      "rel_path": "forgetting_models.py",
+      "source_path": "<prior_v3_root>/benchmark_v2/forgetting_models.py",
+      "expected_sha256": "894175f6743205c932eea8045c32739ec925145f4e8728c980345facc528c95e",
+      "sha256": "894175f6743205c932eea8045c32739ec925145f4e8728c980345facc528c95e",
+      "size_bytes": 5482,
+      "verified": true
+    },
+    "open_domain.py": {
+      "rel_path": "fixtures/open_domain.py",
+      "source_path": "<prior_v3_root>/benchmark_v2/fixtures/open_domain.py",
+      "expected_sha256": "b24b82d6213ec1411ff1dabb2a5f2bb54d598bdca929cfe739214b6d65a874bf",
+      "sha256": "b24b82d6213ec1411ff1dabb2a5f2bb54d598bdca929cfe739214b6d65a874bf",
+      "size_bytes": 22675,
+      "verified": true
+    },
+    "econ202.py": {
+      "rel_path": "fixtures/econ202.py",
+      "source_path": "<prior_v3_root>/benchmark_v2/fixtures/econ202.py",
+      "expected_sha256": "4990a1b78d7e3786e90ecc3f0b93214ae4a6d7ab24564ce5a4a3ec88d22732c2",
+      "sha256": "4990a1b78d7e3786e90ecc3f0b93214ae4a6d7ab24564ce5a4a3ec88d22732c2",
+      "size_bytes": 24413,
+      "verified": true
+    }
+  },
+  "support_files": {
+    "run_v3.py": {
+      "rel_path": "run_v3.py",
+      "source_path": "<prior_v3_root>/benchmark_v3/run_v3.py",
+      "sha256": "d9f04d0b00b8b7a3b4bc55c71ac3d776b2a474b2d35ed959cc980846306ae0b6",
+      "size_bytes": 46307
+    },
+    "bench_settings.py": {
+      "rel_path": "bench_settings.py",
+      "source_path": "<prior_v3_root>/benchmark/bench_settings.py",
+      "sha256": "2a7983ae6b82e15cb41d075a9f7195aea368ec82d6c25c47cb098807da2c1671",
+      "size_bytes": 871
+    },
+    "janestreet_skill.md": {
+      "rel_path": "janestreet_skill.md",
+      "source_path": "<prior_v3_root>/benchmark/janestreet_skill.md",
+      "sha256": "9190b68440ad99be4d865c63b87939f23a362efac0776c5a67c93d1498bb5e37",
+      "size_bytes": 5243
+    }
+  },
+  "baseline_raw_js": {
+    "n_files": 30,
+    "seeds": [
+      "s1",
+      "s2",
+      "s3"
+    ],
+    "benches": [
+      "a1",
+      "a2",
+      "a3",
+      "a4",
+      "a5",
+      "b1",
+      "b2",
+      "b3",
+      "b4",
+      "b5"
+    ],
+    "frozen_v250_scorecard_sha256": "ec733fbecaba586f98e851aff0368f4fa6ea55a4d4d5f3b8264033e9bf73a8ea",
+    "files": {
+      "s1/a1.json": {
+        "arms": [
+          "janestreet",
+          "raw_opus"
+        ],
+        "has_pretest": true,
+        "sha256": "f6bd058526e84e3d8ac231f7559529f8c54d1fe96a3d2bcb735320151c1edb80",
+        "source_sha256": "d7a19878fce376e9f4d30fef10c3bacae0840158dcb7093ccba7cd75bcf05eeb"
+      },
+      "s1/a2.json": {
+        "arms": [
+          "janestreet",
+          "raw_opus"
+        ],
+        "has_pretest": true,
+        "sha256": "b5bd719df8fd8ecf390141377e71c9acf00152c5a66ff493c5b1e50c2e7c92b8",
+        "source_sha256": "fe1a6ed759b22a190901cc67254b5a3f1e75158ef697599551360e7fe4843b63"
+      },
+      "s1/a3.json": {
+        "arms": [
+          "janestreet",
+          "raw_opus"
+        ],
+        "has_pretest": true,
+        "sha256": "e572598cfbbb0bb45f64fb23b813b827c8aa050f5210ee5097699b402f391140",
+        "source_sha256": "f601983df1fd95ce683d109685cc7e2c9268be29b6c5cf886ad8b2cb4d88a39d"
+      },
+      "s1/a4.json": {
+        "arms": [
+          "janestreet",
+          "raw_opus"
+        ],
+        "has_pretest": false,
+        "sha256": "46ba52f3b78bbcd5f4e2123f4edc7910c903bd8b23b3db675c84db3ae740bc53",
+        "source_sha256": "e4b263478e78ee2646a1145f97b7529604b9d0df627b8d88af5121a0ed032b10"
+      },
+      "s1/a5.json": {
+        "arms": [
+          "janestreet",
+          "raw_opus"
+        ],
+        "has_pretest": false,
+        "sha256": "c0a6dfa857324904c321d44222cc80ba0817e72612acbce3a25fcb7d58a8e805",
+        "source_sha256": "4e496e61c1ceb993e78bbaa19a6ca91e99e7eb920d118af58c389bc81fb6c0c8"
+      },
+      "s1/b1.json": {
+        "arms": [
+          "janestreet",
+          "raw_opus"
+        ],
+        "has_pretest": true,
+        "sha256": "a14a819dcae84ecaa2d303416c1600724f1ac3f50d4afbece674524d12bbbef3",
+        "source_sha256": "744339512d4495f17c2afdbf34df083cf71aa1eed7f87a93b509bbe228406e23"
+      },
+      "s1/b2.json": {
+        "arms": [
+          "janestreet",
+          "raw_opus"
+        ],
+        "has_pretest": false,
+        "sha256": "0cac4fe10830a415b518a5e6909f5e548189d7744dee038c3ad2ee00824037eb",
+        "source_sha256": "f9347b2cf94815f87718de022d4f9ff55d409861e6e5488a81046c4478bf74fd"
+      },
+      "s1/b3.json": {
+        "arms": [
+          "janestreet",
+          "raw_opus"
+        ],
+        "has_pretest": false,
+        "sha256": "ac5b7ba9dc2abc5f954ab46ca7f542d0311cde2b0441c385ee497be0b0e1501e",
+        "source_sha256": "d198c2e8393f13549eea6bf8fdb24a20c0b14c940d2428df9bdc8121411f7160"
+      },
+      "s1/b4.json": {
+        "arms": [
+          "janestreet",
+          "janestreet_prefiltered",
+          "raw_opus"
+        ],
+        "has_pretest": false,
+        "sha256": "49d879adea7ab23abbf17fedd941bc2c44d92e768833b2c6227f6de046ec11e5",
+        "source_sha256": "1765d036765ea252f0ee8cdcbeb5c5cf8e86b8afb45267be4f46c4dee24ef24e"
+      },
+      "s1/b5.json": {
+        "arms": [
+          "janestreet",
+          "raw_opus"
+        ],
+        "has_pretest": false,
+        "sha256": "0bf6a0a4dcbca3a8b6bfedb83987f0f9465c4c049f4549f330f4dd77ef9fb220",
+        "source_sha256": "5fba80c48b139271bf176efd2a7d06e36b9443d5d09e6094178758c15950ab74"
+      },
+      "s2/a1.json": {
+        "arms": [
+          "janestreet",
+          "raw_opus"
+        ],
+        "has_pretest": true,
+        "sha256": "4fe71568477c21c5c9b8bd7e1edb01b63ef7992cae071c1ec693c65b7b7060f8",
+        "source_sha256": "edd5c461d1ea184782c125c0f7d8ebf7640f043c1055cf7fa2feba471a8515a4"
+      },
+      "s2/a2.json": {
+        "arms": [
+          "janestreet",
+          "raw_opus"
+        ],
+        "has_pretest": true,
+        "sha256": "e4a523f0e618559d72271bfb40ee673ad645ccb1a9530270c58a1b8741e41e17",
+        "source_sha256": "1f61a90678dd47301a3c5d534cc664ffefdc15a718de57209c6482f706e72232"
+      },
+      "s2/a3.json": {
+        "arms": [
+          "janestreet",
+          "raw_opus"
+        ],
+        "has_pretest": true,
+        "sha256": "698caf5fafb34ebb84767150aff10aa11f6e122c97108ad3595fbec58a450876",
+        "source_sha256": "6c0706a7fe3eda6f3076145000831b05da6a5ce6bb7abe5121c751363137f1c1"
+      },
+      "s2/a4.json": {
+        "arms": [
+          "janestreet",
+          "raw_opus"
+        ],
+        "has_pretest": false,
+        "sha256": "7216d7cdc45a5e0596dfeb219fe2d005ca7933930d80da7a6803c71bb73fd6fa",
+        "source_sha256": "85f498fb2af00af85287233d08721b5c7f10e4a68d9f1c69783bd657894d5f57"
+      },
+      "s2/a5.json": {
+        "arms": [
+          "janestreet",
+          "raw_opus"
+        ],
+        "has_pretest": false,
+        "sha256": "479d93505afd70368eaa9b79e640d719bc211cec603875bd619044fa0f0d3269",
+        "source_sha256": "9f97be7f879f5d76ccf07013dcf641989d728327fdf0bea9866ac7e77643c232"
+      },
+      "s2/b1.json": {
+        "arms": [
+          "janestreet",
+          "raw_opus"
+        ],
+        "has_pretest": true,
+        "sha256": "dc65d160fff4985352e7eaf4b76aa3695cd9cdfb70d756296eeeff28910c0db4",
+        "source_sha256": "50e5e656f28000d591dabd7ce24550314591aba61e3f76cb23357deb362934b0"
+      },
+      "s2/b2.json": {
+        "arms": [
+          "janestreet",
+          "raw_opus"
+        ],
+        "has_pretest": false,
+        "sha256": "ef7bd2ca9420578795ae223657fa3ba410aa9ad138343f9babe2bc7379248590",
+        "source_sha256": "ccf38688ecd3b3990c5566763bbdd5deb029fb18deea55bef8dae41792c212ce"
+      },
+      "s2/b3.json": {
+        "arms": [
+          "janestreet",
+          "raw_opus"
+        ],
+        "has_pretest": false,
+        "sha256": "e762cd88093a302399f1ee7c34c24d6f07ac40750fa14370b1c2234b77f70a3f",
+        "source_sha256": "185f967212fab3065ef30ff05d504e84f83a49f334e0336dd6dd4cc2ef82d333"
+      },
+      "s2/b4.json": {
+        "arms": [
+          "janestreet",
+          "janestreet_prefiltered",
+          "raw_opus"
+        ],
+        "has_pretest": false,
+        "sha256": "ea85e9adad85071f6c8ced25c2e11088c168675f86496f11fb38fac9f1abf2cb",
+        "source_sha256": "4780246be78686bef6e25298ee306b3f5666971728449cac7eb0187a53fa5bb5"
+      },
+      "s2/b5.json": {
+        "arms": [
+          "janestreet",
+          "raw_opus"
+        ],
+        "has_pretest": false,
+        "sha256": "8c31b9b563d7146ebd002e3a7ac758ae1eb13891a0cadf43074c6aff3fe1d34d",
+        "source_sha256": "d513a3cc5574224ae06ee5373fd64df8d0ae13250cfab39cd9a50677ea63b4e9"
+      },
+      "s3/a1.json": {
+        "arms": [
+          "janestreet",
+          "raw_opus"
+        ],
+        "has_pretest": true,
+        "sha256": "c680b5a1b060dc542430b47b7231fe790b31a2fd8ae36f225c1cec3919b43b1f",
+        "source_sha256": "ce6ce6882264a7080edda916d143dbaedb206734099a6d29ad9e1ddd172dfcd6"
+      },
+      "s3/a2.json": {
+        "arms": [
+          "janestreet",
+          "raw_opus"
+        ],
+        "has_pretest": true,
+        "sha256": "b15c51cf88931d0bbec93ba3e4175043909578af82c5ced35e091f031b6ab696",
+        "source_sha256": "2b81160cab462071a13976ea06a046d1b01a06afcd9b620e51ab7ed115622990"
+      },
+      "s3/a3.json": {
+        "arms": [
+          "janestreet",
+          "raw_opus"
+        ],
+        "has_pretest": true,
+        "sha256": "627a8b56d1dbf5c2cf88b11244de7cc74fa39dba1ddfff81248423db2d47545f",
+        "source_sha256": "1458b70b08c441c3bbcf0feb528addfe6d13b90b6bd96defcc0467b6f3fa8eeb"
+      },
+      "s3/a4.json": {
+        "arms": [
+          "janestreet",
+          "raw_opus"
+        ],
+        "has_pretest": false,
+        "sha256": "f03ad720e702b4a2f9c68bf7197ea0cf9e9dcb7ac337084dd494e718d4684cc6",
+        "source_sha256": "642a5411ea88c6ec5c14992b47aa54447fb4f5f9b92b12f0aa27bfa9d8cf6698"
+      },
+      "s3/a5.json": {
+        "arms": [
+          "janestreet",
+          "raw_opus"
+        ],
+        "has_pretest": false,
+        "sha256": "b4de80f3cf02b19f2ac39a0f1a3f66a362e652f4270517101f5ed38f72803f80",
+        "source_sha256": "c90b7de28cfea279e7ece6b97cd4d46d7a69d1b771e595f391a1df52191ba1a4"
+      },
+      "s3/b1.json": {
+        "arms": [
+          "janestreet",
+          "raw_opus"
+        ],
+        "has_pretest": true,
+        "sha256": "0ac950c25d7d9e7444aacc0dd7ab7cd41c3d1d7738da8083a3b828d80e55fa28",
+        "source_sha256": "16fad96887bfdcad72471365748e2438bbd27cef1b879e1467078791ee21ebfc"
+      },
+      "s3/b2.json": {
+        "arms": [
+          "janestreet",
+          "raw_opus"
+        ],
+        "has_pretest": false,
+        "sha256": "d4cce9e58e0968104056cf68012daab8476e345b192b2a6f4124e6d2ea342a83",
+        "source_sha256": "9f36946e4d4ce50db958f8311c1941ab9f3f282fa5f48b15d1ca597a8684909b"
+      },
+      "s3/b3.json": {
+        "arms": [
+          "janestreet",
+          "raw_opus"
+        ],
+        "has_pretest": false,
+        "sha256": "319300965770802d9c9416390dfcdd0d03534b6dd6d0d5d5d4e048a832df9982",
+        "source_sha256": "ee6f3b42ec344c80e0cde845dd5f2e1c55b12cbaeeeb06b895490bbe83e57da4"
+      },
+      "s3/b4.json": {
+        "arms": [
+          "janestreet",
+          "janestreet_prefiltered",
+          "raw_opus"
+        ],
+        "has_pretest": false,
+        "sha256": "f76d31a06db51800a9941febaea9c7a4392f05a0bfa1145c97289f73e101d28f",
+        "source_sha256": "67267c3c945858a865f1a2ed2ead94dc6f369fba2b5e261b030baaaee33c38e2"
+      },
+      "s3/b5.json": {
+        "arms": [
+          "janestreet",
+          "raw_opus"
+        ],
+        "has_pretest": false,
+        "sha256": "a8b4c95869059cc488925328c76ab24815dd75d1902d61c171a3e534ca765d3e",
+        "source_sha256": "8afffff026a600f85436c8259a7943c03c22d010f3f5ae0b700f4d0d05693b98"
+      }
+    }
+  }
+}

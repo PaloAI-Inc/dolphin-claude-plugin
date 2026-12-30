@@ -1,0 +1,289 @@
+{
+  "passed": 15,
+  "total": 47,
+  "verdict": "FAIL \u2014 NOT YET AT VICTORY CONTRACT",
+  "checks": [
+    {
+      "gate": "G1.2-v3",
+      "desc": "Frozen v3 vault SHA-256 unchanged",
+      "pass": true,
+      "detail": "mismatches=[]"
+    },
+    {
+      "gate": "G2.1a",
+      "desc": "v3 overall >=90.5% (400w & inf)",
+      "pass": false,
+      "detail": "400w=86.8, inf=86.7"
+    },
+    {
+      "gate": "G2.1b",
+      "desc": "v3 overall 95% CIs strictly > 0 vs BOTH Raw & JS",
+      "pass": true,
+      "detail": "DP-Raw=3.1\u00b11.8, DP-JS=6.2\u00b14.0"
+    },
+    {
+      "gate": "G2.2",
+      "desc": "v3 9-task non-B5 DP-Raw >= +4.0 & 95% CI > 0",
+      "pass": false,
+      "detail": "mean=-0.27 \u00b1 1.53"
+    },
+    {
+      "gate": "G2.A1",
+      "desc": "v3 A1 >= 84.0%",
+      "pass": false,
+      "detail": "actual=71.4%"
+    },
+    {
+      "gate": "G2.A2",
+      "desc": "v3 A2 >= 92.0%",
+      "pass": false,
+      "detail": "actual=84.9%"
+    },
+    {
+      "gate": "G2.A3",
+      "desc": "v3 A3 >= 95.0%",
+      "pass": true,
+      "detail": "actual=95.7%"
+    },
+    {
+      "gate": "G2.A4",
+      "desc": "v3 A4 >= 82.0%",
+      "pass": true,
+      "detail": "actual=85.3%"
+    },
+    {
+      "gate": "G2.A5",
+      "desc": "v3 A5 >= 91.0%",
+      "pass": false,
+      "detail": "actual=89.9%"
+    },
+    {
+      "gate": "G2.B1",
+      "desc": "v3 B1 >= 94.0%",
+      "pass": false,
+      "detail": "actual=89.4%"
+    },
+    {
+      "gate": "G2.B2",
+      "desc": "v3 B2 >= 93.5%",
+      "pass": false,
+      "detail": "actual=84.7%"
+    },
+    {
+      "gate": "G2.B3",
+      "desc": "v3 B3 >= 91.0%",
+      "pass": false,
+      "detail": "actual=85.2%"
+    },
+    {
+      "gate": "G2.B4",
+      "desc": "v3 B4 >= 98.0%",
+      "pass": false,
+      "detail": "actual=94.2%"
+    },
+    {
+      "gate": "G2.B2-sub",
+      "desc": "v3 B2 MAE <= 3.0 & Day-3 gain >= 43.0",
+      "pass": false,
+      "detail": "MAE=2.5, gain=28.1"
+    },
+    {
+      "gate": "G2.B3-qual",
+      "desc": "v3 B3 distractor quality >= 88.5% (> JS 87.0%)",
+      "pass": false,
+      "detail": "qual=83.0%"
+    },
+    {
+      "gate": "G2.B5-zp",
+      "desc": "v3 B5 zero-paste >= 82.0%",
+      "pass": true,
+      "detail": "zero_paste=87.0%"
+    },
+    {
+      "gate": "G2.cost-v3raw",
+      "desc": "v3 Untouched Cost <=$15.50/seed, B1<=$3.80, B3<=$2.10, TrackA<=1.10x Raw",
+      "pass": false,
+      "detail": "total=$21.1, B1=$4.76, B3=$4.68, TA_ratio=1.18x"
+    },
+    {
+      "gate": "G2.time",
+      "desc": "v3 Wall time <= 800s/seed",
+      "pass": false,
+      "detail": "elapsed=899.8s"
+    },
+    {
+      "gate": "G2.cost-true",
+      "desc": "v3 TRUE Dedup Cost <=1.15x Raw AND <=1.30x JS",
+      "pass": false,
+      "detail": "TRUE/seed DP=$2.991 Raw=$2.180 (1.37x) JS=$1.960 (1.53x)"
+    },
+    {
+      "gate": "G2.judge-raw_opus_vs_dolphin",
+      "desc": "v3 raw_opus_vs_dolphin >= 75.0% decided win on BOTH Claude & Codex",
+      "pass": true,
+      "detail": "Claude=100.0%, Codex=86.7%"
+    },
+    {
+      "gate": "G2.judge-janestreet_vs_dolphin",
+      "desc": "v3 janestreet_vs_dolphin >= 70.0% decided win on BOTH Claude & Codex",
+      "pass": true,
+      "detail": "Claude=75.0%, Codex=84.6%"
+    },
+    {
+      "gate": "G2.judge-TB",
+      "desc": "v3 DP vs JS Track B flipped to win (>=4 wins on BOTH)",
+      "pass": false,
+      "detail": "Claude TB={'dolphin_wins': 3, 'janestreet_wins': 2, 'ties': 1}, Codex TB={'dolphin_wins': 4, 'janestreet_wins': 1, 'ties': 1}"
+    },
+    {
+      "gate": "G2.judge-B2",
+      "desc": "v3 DP vs JS B2 flipped to win (wins > losses combined & >=1 win)",
+      "pass": false,
+      "detail": "Claude B2=1-2, Codex B2=1-1"
+    },
+    {
+      "gate": "G2.stable",
+      "desc": "v3 stable_repaired >= 75% (>=36/48)",
+      "pass": false,
+      "detail": "stable=35/48 (72.9%)"
+    },
+    {
+      "gate": "G2.ta-mcp",
+      "desc": "v3 Track A (A1-A5) wasted MCP calls == 0",
+      "pass": true,
+      "detail": "actual_A1_A5=0 (eval_v3_raw_incl_B3_slot_reuse=6)"
+    },
+    {
+      "gate": "G2.blinding-v3",
+      "desc": "v3 Blinding 0 brand/tool & 0 saved-memory leaks",
+      "pass": true,
+      "detail": "brand=0, mem=0"
+    },
+    {
+      "gate": "G2.word-eff",
+      "desc": "v3 Word efficiency beats Raw 4/4, >=1.0x JS >=2/4, posttest > JS 4/4",
+      "pass": true,
+      "detail": "vsRaw=4/4, geJS=2/4, pt>JS=4/4 (A1:30.3/22.6/29.9, A2:36.6/30.1/33.7, A3:37.2/29.5/44.3, B1:39.8/30.4/40.5)"
+    },
+    {
+      "gate": "G1.2-v4",
+      "desc": "Sealed v4 SHA-256 lock unchanged",
+      "pass": true,
+      "detail": "mismatches=[]"
+    },
+    {
+      "gate": "G1.4",
+      "desc": "v4 Zero verbatim post-test overlap",
+      "pass": true,
+      "detail": "leaks=0"
+    },
+    {
+      "gate": "G1.5",
+      "desc": "v4 Zero brand/tool/UX-tag & memory blinding leaks across all 3 matchups",
+      "pass": true,
+      "detail": "brand=0/18, mem=0/18, adv_acc=94.4% CI=[81.9, 98.5] (by_matchup={'janestreet_vs_dolphin': {'pairs': 6, 'brand_leaks': 0, 'adversary_acc_pct': 83.3}, 'raw_opus_vs_dolphin': {'pairs': 6, 'brand_leaks': 0, 'adversary_acc_pct': 100.0}, 'raw_opus_vs_janestreet': {'pairs': 6, 'brand_leaks': 0, 'adversary_acc_pct': 100.0}})"
+    },
+    {
+      "gate": "G4.1-raw_opus",
+      "desc": "v4 Primary >=+15 pts, domain CI>+8, Holm p<0.01, >=5/6 domains & 0 losses vs raw_opus",
+      "pass": false,
+      "detail": "mean=-1.26, CI=[-15.44, 12.91], Holm_p=1.0, W/L=2/4"
+    },
+    {
+      "gate": "G4.2-raw_opus",
+      "desc": "v4 Pure Single-Session Open >=+10 pts, CI>0 & p<0.02 vs raw_opus",
+      "pass": false,
+      "detail": "mean=4.68, CI=[-9.83, 19.18], p=0.47085"
+    },
+    {
+      "gate": "G4.3-raw_opus",
+      "desc": "v4 Standardized Effect Size Hedges' g >= 1.00 vs raw_opus",
+      "pass": false,
+      "detail": "g=-0.07, d_z=-0.07"
+    },
+    {
+      "gate": "G4.4-raw_opus",
+      "desc": "v4 Far Transfer >=+18 pts & CI>0 vs raw_opus",
+      "pass": false,
+      "detail": "mean=-3.12, CI=[-14.48, 8.23]"
+    },
+    {
+      "gate": "G4.5-raw_opus",
+      "desc": "v4 Perm Misconception Elim >=75% & >=+20 pts (>=1.5x) vs raw_opus",
+      "pass": false,
+      "detail": "DP=35.4%, raw_opus=33.3%"
+    },
+    {
+      "gate": "G4.6-raw_opus",
+      "desc": "v4 Observed Day-7 >=+18 pts & CI>0 vs raw_opus",
+      "pass": false,
+      "detail": "mean=1.04, CI=[-5.55, 7.63]"
+    },
+    {
+      "gate": "G4.1-janestreet",
+      "desc": "v4 Primary >=+15 pts, domain CI>+8, Holm p<0.01, >=5/6 domains & 0 losses vs janestreet",
+      "pass": false,
+      "detail": "mean=3.22, CI=[-9.05, 15.49], Holm_p=1.0, W/L=4/2"
+    },
+    {
+      "gate": "G4.2-janestreet",
+      "desc": "v4 Pure Single-Session Open >=+10 pts, CI>0 & p<0.02 vs janestreet",
+      "pass": false,
+      "detail": "mean=6.25, CI=[-8.04, 20.54], p=0.33545"
+    },
+    {
+      "gate": "G4.3-janestreet",
+      "desc": "v4 Standardized Effect Size Hedges' g >= 1.00 vs janestreet",
+      "pass": false,
+      "detail": "g=0.22, d_z=0.22"
+    },
+    {
+      "gate": "G4.4-janestreet",
+      "desc": "v4 Far Transfer >=+18 pts & CI>0 vs janestreet",
+      "pass": false,
+      "detail": "mean=7.29, CI=[-2.29, 16.88]"
+    },
+    {
+      "gate": "G4.5-janestreet",
+      "desc": "v4 Perm Misconception Elim >=75% & >=+20 pts (>=1.5x) vs janestreet",
+      "pass": false,
+      "detail": "DP=35.4%, janestreet=31.2%"
+    },
+    {
+      "gate": "G4.6-janestreet",
+      "desc": "v4 Observed Day-7 >=+18 pts & CI>0 vs janestreet",
+      "pass": false,
+      "detail": "mean=0.0, CI=[-8.24, 8.24]"
+    },
+    {
+      "gate": "G4.7-eff",
+      "desc": "v4 Pareto Efficiency: Gain/1kw >=1.25x Raw & >=1.0x JS; Gain/min > Raw & >=1.15x JS",
+      "pass": false,
+      "detail": "G/1kw DP=18.82 R=18.98 J=23.85 | G/min DP=20.45 R=30.71 J=24.47"
+    },
+    {
+      "gate": "G4.9-econ",
+      "desc": "v4 Cost <=1.10x Raw/1.20x JS (Open), <=1.25x Raw/1.35x JS (Course); #1 Gain/$; p50/p95 <=1.20x Raw",
+      "pass": false,
+      "detail": "OpenCost DP/R/J=6.98/4.26/5.2 CourseCost=3.1/2.13/1.98 G/$=117.08/189.34/153.39"
+    },
+    {
+      "gate": "G4.8-raw_opus",
+      "desc": "v4 Dual-Provider AB/BA >= 75.0% both providers, |r|<0.25, agree>=70% vs raw_opus",
+      "pass": true,
+      "detail": "Claude=100.0% (r=-0.024), OpenAI=95.5% (r=0.045), Agree=91.7%, track_ok=True"
+    },
+    {
+      "gate": "G4.8-janestreet",
+      "desc": "v4 Dual-Provider AB/BA >= 70.0% both providers, |r|<0.25, agree>=70% vs janestreet",
+      "pass": false,
+      "detail": "Claude=55.6% (r=-0.323), OpenAI=55.0% (r=-0.208), Agree=70.8%, track_ok=False"
+    },
+    {
+      "gate": "G4.10-ops",
+      "desc": "v4 OPS1>=90%, Holdout>=95%, Zero-Paste>=+25 vs both, MCQ qual > JS",
+      "pass": true,
+      "detail": "OPS1={'intent_guard_mean': 92.0, 'epistemic_stress_mean': 95.9, 'ops1_composite': 93.9}, DP_hold=96.0, DP_zp=94.7 vs R=58.7/J=55.7, MCQ_q=94.8 vs JS=91.7"
+    }
+  ]
+}

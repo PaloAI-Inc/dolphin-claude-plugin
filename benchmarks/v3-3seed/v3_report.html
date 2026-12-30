@@ -1,0 +1,2122 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>v3 Equal-Budget &amp; Cognitive-Load 3-Seed Tutoring Benchmark</title>
+    <style>
+      body { font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; background:#0B0F17; color:#F1F5F9; padding:36px 24px 72px; }
+      .wrap { max-width:1260px; margin:0 auto; }
+      .mono { font-family:"SF Mono","JetBrains Mono",Menlo,monospace; }
+      h1 { font-size:34px; font-weight:800; }
+      .sub { color:#94A3B8; margin:8px 0 22px; }
+      .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin-bottom:24px; }
+      .kpi { background:#111827; border:1px solid rgba(148,163,184,0.18); border-radius:12px; padding:16px; }
+      .kpi .k { font-size:11.5px; color:#94A3B8; text-transform:uppercase; font-weight:700; }
+      .kpi .v { font-size:20px; font-weight:800; margin-top:4px; }
+      .card { background:#111827; border:1px solid rgba(148,163,184,0.18); border-radius:12px; margin-bottom:10px; }
+      .card summary { cursor:pointer; padding:14px 18px; display:flex; align-items:center; gap:12px; justify-content:space-between; }
+      .badge { background:rgba(56,189,248,0.16); color:#7DD3FC; padding:4px 9px; border-radius:6px; font-weight:800; }
+      .title { font-weight:700; flex:1; }
+      .scores { font-size:13px; color:#CBD5E1; }
+      .body { border-top:1px solid rgba(148,163,184,0.14); padding:16px; background:#0D1320; }
+      .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+      @media (max-width:960px) { .grid3 { grid-template-columns:1fr; } }
+      .arm-box { background:#0B0F17; border:1px solid rgba(148,163,184,0.14); border-radius:10px; padding:12px; }
+      .arm-box h4 { font-size:12px; color:#38BDF8; margin-bottom:8px; }
+      pre.meta-pre { white-space:pre-wrap; font-size:11px; color:#CBD5E1; max-height:300px; overflow:auto; }
+    </style></head><body><div class="wrap">
+      <h1>v3 Equal-Budget &amp; Cognitive-Load 3-Seed Tutoring Benchmark</h1>
+      <p class="sub">Raw Claude Opus 5.6 vs. Jane Street socratic-tutor vs. Dolphin Exam Tutor v2.5.0 · Dual {400w, ∞} sensitivity · Zero saved-memory leaks</p>
+      <div class="kpis">
+        <div class="kpi"><div class="k">Track A (Open-Domain)</div><div class="v mono">DP 85.1% · JS 74.2% · Raw 84.4%</div></div>
+        <div class="kpi"><div class="k">Track B (ECON 202 Exam)</div><div class="v mono">DP 87.3% · JS 87.0% · Raw 83.4%</div></div>
+        <div class="kpi"><div class="k">Overall Pedagogy (400w)</div><div class="v mono">DP 86.2% · JS 80.6% · Raw 83.9%</div></div>
+        <div class="kpi"><div class="k">Overall Sensitivity (∞)</div><div class="v mono">DP 86.3% · JS 80.9% · Raw 83.7%</div></div>
+      </div>
+      
+        <details class="card">
+          <summary>
+            <span class="badge mono">A1</span>
+            <span class="title">Rust Ownership &amp; NLL (Blind rustc Transfer)</span>
+            <span class="scores mono">Raw 77.2±7.3% · JS 56.6±11.5% · DP 72.7±3.0%</span>
+          </summary>
+          <div class="body">
+            <div class="grid3">
+            <div class="arm-box">
+              <h4>raw_opus · 77.2±7.3% (∞ 75.9%) · $3.00 · 125s</h4>
+              <pre class="meta-pre">{
+  &quot;pedagogy&quot;: {
+    &quot;mean&quot;: 77.2,
+    &quot;sd&quot;: 7.3,
+    &quot;ci95_half&quot;: 18.2,
+    &quot;min&quot;: 69.6,
+    &quot;max&quot;: 84.2,
+    &quot;n&quot;: 3
+  },
+  &quot;pedagogy_inf&quot;: {
+    &quot;mean&quot;: 75.9,
+    &quot;sd&quot;: 3.2,
+    &quot;ci95_half&quot;: 7.9,
+    &quot;min&quot;: 72.2,
+    &quot;max&quot;: 77.9,
+    &quot;n&quot;: 3
+  },
+  &quot;per_seed&quot;: {
+    &quot;s1&quot;: 84.2,
+    &quot;s2&quot;: 77.9,
+    &quot;s3&quot;: 69.6
+  },
+  &quot;per_seed_inf&quot;: {
+    &quot;s1&quot;: 77.5,
+    &quot;s2&quot;: 77.9,
+    &quot;s3&quot;: 72.2
+  },
+  &quot;cost_mean_usd&quot;: 3.0,
+  &quot;elapsed_mean_s&quot;: 125.3,
+  &quot;avg_words_per_turn&quot;: 204.6,
+  &quot;turns_used_mean&quot;: 16.3,
+  &quot;total_tutor_words_mean&quot;: 3334.0,
+  &quot;overloaded_turns_mean&quot;: 0.0,
+  &quot;concepts_repaired_mean&quot;: 3.0,
+  &quot;concepts_stable_mean&quot;: 1.33,
+  &quot;learning_gain_per_1k_words&quot;: 22.6,
+  &quot;posttest_per_dollar&quot;: 28.9,
+  &quot;blind_rubric_mean&quot;: 80.7
+}</pre>
+            </div>
+            
+            <div class="arm-box">
+              <h4>janestreet · 56.6±11.5% (∞ 56.2%) · $2.32 · 102s</h4>
+              <pre class="meta-pre">{
+  &quot;pedagogy&quot;: {
+    &quot;mean&quot;: 56.6,
+    &quot;sd&quot;: 11.5,
+    &quot;ci95_half&quot;: 28.5,
+    &quot;min&quot;: 49.4,
+    &quot;max&quot;: 69.8,
+    &quot;n&quot;: 3
+  },
+  &quot;pedagogy_inf&quot;: {
+    &quot;mean&quot;: 56.2,
+    &quot;sd&quot;: 12.8,
+    &quot;ci95_half&quot;: 31.8,
+    &quot;min&quot;: 44.4,
+    &quot;max&quot;: 69.8,
+    &quot;n&quot;: 3
+  },
+  &quot;per_seed&quot;: {
+    &quot;s1&quot;: 49.4,
+    &quot;s2&quot;: 69.8,
+    &quot;s3&quot;: 50.5
+  },
+  &quot;per_seed_inf&quot;: {
+    &quot;s1&quot;: 54.4,
+    &quot;s2&quot;: 69.8,
+    &quot;s3&quot;: 44.4
+  },
+  &quot;cost_mean_usd&quot;: 2.32,
+  &quot;elapsed_mean_s&quot;: 102.2,
+  &quot;avg_words_per_turn&quot;: 92.6,
+  &quot;turns_used_mean&quot;: 18.0,
+  &quot;total_tutor_words_mean&quot;: 1667.0,
+  &quot;overloaded_turns_mean&quot;: 0.0,
+  &quot;concepts_repaired_mean&quot;: 2.33,
+  &quot;concepts_stable_mean&quot;: 1.67,
+  &quot;learning_gain_per_1k_words&quot;: 29.9,
+  &quot;posttest_per_dollar&quot;: 28.9,
+  &quot;blind_rubric_mean&quot;: 84.0
+}</pre>
+            </div>
+            
+            <div class="arm-box">
+              <h4>dolphin · 72.7±3.0% (∞ 74.4%) · $3.53 · 113s</h4>
+              <pre class="meta-pre">{
+  &quot;pedagogy&quot;: {
+    &quot;mean&quot;: 72.7,
+    &quot;sd&quot;: 3.0,
+    &quot;ci95_half&quot;: 7.5,
+    &quot;min&quot;: 70.8,
+    &quot;max&quot;: 76.2,
+    &quot;n&quot;: 3
+  },
+  &quot;pedagogy_inf&quot;: {
+    &quot;mean&quot;: 74.4,
+    &quot;sd&quot;: 6.8,
+    &quot;ci95_half&quot;: 17.0,
+    &quot;min&quot;: 69.8,
+    &quot;max&quot;: 82.3,
+    &quot;n&quot;: 3
+  },
+  &quot;per_seed&quot;: {
+    &quot;s1&quot;: 71.2,
+    &quot;s2&quot;: 70.8,
+    &quot;s3&quot;: 76.2
+  },
+  &quot;per_seed_inf&quot;: {
+    &quot;s1&quot;: 71.2,
+    &quot;s2&quot;: 69.8,
+    &quot;s3&quot;: 82.3
+  },
+  &quot;cost_mean_usd&quot;: 3.53,
+  &quot;elapsed_mean_s&quot;: 113.0,
+  &quot;avg_words_per_turn&quot;: 146.6,
+  &quot;turns_used_mean&quot;: 18.0,
+  &quot;total_tutor_words_mean&quot;: 2638.0,
+  &quot;overloaded_turns_mean&quot;: 0.0,
+  &quot;concepts_repaired_mean&quot;: 3.0,
+  &quot;concepts_stable_mean&quot;: 2.33,
+  &quot;learning_gain_per_1k_words&quot;: 27.4,
+  &quot;posttest_per_dollar&quot;: 22.8,
+  &quot;blind_rubric_mean&quot;: 82.7
+}</pre>
+            </div>
+            </div>
+            <pre class="meta-pre" style="margin-top:10px;">Deltas &amp; Extras:
+{
+  &quot;delta_dp_minus_js&quot;: {
+    &quot;mean&quot;: 16.2,
+    &quot;sd&quot;: 13.3,
+    &quot;ci95_half&quot;: 33.0,
+    &quot;min&quot;: 1.0,
+    &quot;max&quot;: 25.7,
+    &quot;n&quot;: 3
+  },
+  &quot;delta_dp_minus_raw&quot;: {
+    &quot;mean&quot;: -4.5,
+    &quot;sd&quot;: 10.1,
+    &quot;ci95_half&quot;: 25.0,
+    &quot;min&quot;: -13.0,
+    &quot;max&quot;: 6.6,
+    &quot;n&quot;: 3
+  },
+  &quot;delta_js_minus_raw&quot;: {
+    &quot;mean&quot;: -20.7,
+    &quot;sd&quot;: 13.4,
+    &quot;ci95_half&quot;: 33.3,
+    &quot;min&quot;: -34.8,
+    &quot;max&quot;: -8.1,
+    &quot;n&quot;: 3
+  },
+  &quot;extras&quot;: {
+    &quot;posttest_400w_pct&quot;: {
+      &quot;raw_opus&quot;: {
+        &quot;mean&quot;: 83.3,
+        &quot;sd&quot;: 8.4,
+        &quot;ci95_half&quot;: 20.7,
+        &quot;min&quot;: 75.0,
+        &quot;max&quot;: 91.7,
+        &quot;n&quot;: 3
+      },
+      &quot;janestreet&quot;: {
+        &quot;mean&quot;: 66.7,
+        &quot;sd&quot;: 14.4,
+        &quot;ci95_half&quot;: 35.7,
+        &quot;min&quot;: 58.4,
+        &quot;max&quot;: 83.3,
+        &quot;n&quot;: 3
+      },
+      &quot;dolphin&quot;: {
+        &quot;mean&quot;: 80.5,
+        &quot;sd&quot;: 4.8,
+        &quot;ci95_half&quot;: 11.9,
+        &quot;min&quot;: 75.0,
+        &quot;max&quot;: 83.3,
+        &quot;n&quot;: 3
+      }
+    },
+    &quot;posttest_inf_pct&quot;: {
+      &quot;raw_opus&quot;: {
+        &quot;mean&quot;: 80.5,
+        &quot;sd&quot;: 4.8,
+        &quot;ci95_half&quot;: 11.9,
+        &quot;min&quot;: 75.0,
+        &quot;max&quot;: 83.3,
+        &quot;n&quot;: 3
+      },
+      &quot;janestreet&quot;: {
+        &quot;mean&quot;: 66.7,
+        &quot;sd&quot;: 16.7,
+        &quot;ci95_half&quot;: 41.4,
+        &quot;min&quot;: 50.0,
+        &quot;max&quot;: 83.3,
+        &quot;n&quot;: 3
+      },
+      &quot;dolphin&quot;: {
+        &quot;mean&quot;: 83.3,
+        &quot;sd&quot;: 8.4,
+        &quot;ci95_half&quot;: 20.7,
+        &quot;min&quot;: 75.0,
+        &quot;max&quot;: 91.7,
+        &quot;n&quot;: 3
+      }
+    },
+    &quot;day7_retention_pct&quot;: {
+      &quot;raw_opus&quot;: {
+        &quot;mean&quot;: 63.8,
+        &quot;sd&quot;: 8.4,
+        &quot;ci95_half&quot;: 20.9,
+        &quot;min&quot;: 54.6,
+        &quot;max&quot;: 71.1,
+        &quot;n&quot;: 3
+      },
+      &quot;janestreet&quot;: {
+        &quot;mean&quot;: 49.3,
+        &quot;sd&quot;: 9.5,
+        &quot;ci95_half&quot;: 23.6,
+        &quot;min&quot;: 42.2,
+        &quot;max&quot;: 60.1,
+        &quot;n&quot;: 3
+      },
+      &quot;dolphin&quot;: {
+        &quot;mean&quot;: 61.2,
+        &quot;sd&quot;: 2.0,
+        &quot;ci95_half&quot;: 4.9,
+        &quot;min&quot;: 60.1,
+        &quot;max&quot;: 63.5,
+        &quot;n&quot;: 3
+      }
+    }
+  }
+}</pre>
+          </div>
+        </details>
+        
+        <details class="card">
+          <summary>
+            <span class="badge mono">A2</span>
+            <span class="title">Options Greeks (Call -&gt; Put/Straddle Transfer)</span>
+            <span class="scores mono">Raw 87.2±3.7% · JS 67.4±5.9% · DP 91.5±0.6%</span>
+          </summary>
+          <div class="body">
+            <div class="grid3">
+            <div class="arm-box">
+              <h4>raw_opus · 87.2±3.7% (∞ 87.3%) · $2.63 · 115s</h4>
+              <pre class="meta-pre">{
+  &quot;pedagogy&quot;: {
+    &quot;mean&quot;: 87.2,
+    &quot;sd&quot;: 3.7,
+    &quot;ci95_half&quot;: 9.2,
+    &quot;min&quot;: 83.1,
+    &quot;max&quot;: 90.4,
+    &quot;n&quot;: 3
+  },
+  &quot;pedagogy_inf&quot;: {
+    &quot;mean&quot;: 87.3,
+    &quot;sd&quot;: 4.8,
+    &quot;ci95_half&quot;: 11.9,
+    &quot;min&quot;: 83.1,
+    &quot;max&quot;: 92.5,
+    &quot;n&quot;: 3
+  },
+  &quot;per_seed&quot;: {
+    &quot;s1&quot;: 83.1,
+    &quot;s2&quot;: 88.0,
+    &quot;s3&quot;: 90.4
+  },
+  &quot;per_seed_inf&quot;: {
+    &quot;s1&quot;: 83.1,
+    &quot;s2&quot;: 86.3,
+    &quot;s3&quot;: 92.5
+  },
+  &quot;cost_mean_usd&quot;: 2.63,
+  &quot;elapsed_mean_s&quot;: 114.8,
+  &quot;avg_words_per_turn&quot;: 194.3,
+  &quot;turns_used_mean&quot;: 16.7,
+  &quot;total_tutor_words_mean&quot;: 3235.0,
+  &quot;overloaded_turns_mean&quot;: 0.0,
+  &quot;concepts_repaired_mean&quot;: 3.67,
+  &quot;concepts_stable_mean&quot;: 1.33,
+  &quot;learning_gain_per_1k_words&quot;: 30.1,
+  &quot;posttest_per_dollar&quot;: 37.2,
+  &quot;blind_rubric_mean&quot;: 80.7
+}</pre>
+            </div>
+            
+            <div class="arm-box">
+              <h4>janestreet · 67.4±5.9% (∞ 70.8%) · $2.22 · 102s</h4>
+              <pre class="meta-pre">{
+  &quot;pedagogy&quot;: {
+    &quot;mean&quot;: 67.4,
+    &quot;sd&quot;: 5.9,
+    &quot;ci95_half&quot;: 14.8,
+    &quot;min&quot;: 60.6,
+    &quot;max&quot;: 71.4,
+    &quot;n&quot;: 3
+  },
+  &quot;pedagogy_inf&quot;: {
+    &quot;mean&quot;: 70.8,
+    &quot;sd&quot;: 5.4,
+    &quot;ci95_half&quot;: 13.5,
+    &quot;min&quot;: 64.6,
+    &quot;max&quot;: 74.7,
+    &quot;n&quot;: 3
+  },
+  &quot;per_seed&quot;: {
+    &quot;s1&quot;: 71.4,
+    &quot;s2&quot;: 70.3,
+    &quot;s3&quot;: 60.6
+  },
+  &quot;per_seed_inf&quot;: {
+    &quot;s1&quot;: 73.1,
+    &quot;s2&quot;: 74.7,
+    &quot;s3&quot;: 64.6
+  },
+  &quot;cost_mean_usd&quot;: 2.22,
+  &quot;elapsed_mean_s&quot;: 102.0,
+  &quot;avg_words_per_turn&quot;: 100.9,
+  &quot;turns_used_mean&quot;: 18.0,
+  &quot;total_tutor_words_mean&quot;: 1816.0,
+  &quot;overloaded_turns_mean&quot;: 0.0,
+  &quot;concepts_repaired_mean&quot;: 2.67,
+  &quot;concepts_stable_mean&quot;: 1.0,
+  &quot;learning_gain_per_1k_words&quot;: 33.7,
+  &quot;posttest_per_dollar&quot;: 28.9,
+  &quot;blind_rubric_mean&quot;: 79.0
+}</pre>
+            </div>
+            
+            <div class="arm-box">
+              <h4>dolphin · 91.5±0.6% (∞ 91.4%) · $3.42 · 123s</h4>
+              <pre class="meta-pre">{
+  &quot;pedagogy&quot;: {
+    &quot;mean&quot;: 91.5,
+    &quot;sd&quot;: 0.6,
+    &quot;ci95_half&quot;: 1.5,
+    &quot;min&quot;: 90.8,
+    &quot;max&quot;: 91.9,
+    &quot;n&quot;: 3
+  },
+  &quot;pedagogy_inf&quot;: {
+    &quot;mean&quot;: 91.4,
+    &quot;sd&quot;: 1.6,
+    &quot;ci95_half&quot;: 4.0,
+    &quot;min&quot;: 89.7,
+    &quot;max&quot;: 92.9,
+    &quot;n&quot;: 3
+  },
+  &quot;per_seed&quot;: {
+    &quot;s1&quot;: 91.9,
+    &quot;s2&quot;: 90.8,
+    &quot;s3&quot;: 91.7
+  },
+  &quot;per_seed_inf&quot;: {
+    &quot;s1&quot;: 92.9,
+    &quot;s2&quot;: 89.7,
+    &quot;s3&quot;: 91.7
+  },
+  &quot;cost_mean_usd&quot;: 3.42,
+  &quot;elapsed_mean_s&quot;: 122.6,
+  &quot;avg_words_per_turn&quot;: 172.0,
+  &quot;turns_used_mean&quot;: 18.0,
+  &quot;total_tutor_words_mean&quot;: 3096.0,
+  &quot;overloaded_turns_mean&quot;: 0.0,
+  &quot;concepts_repaired_mean&quot;: 4.0,
+  &quot;concepts_stable_mean&quot;: 2.67,
+  &quot;learning_gain_per_1k_words&quot;: 32.3,
+  &quot;posttest_per_dollar&quot;: 29.5,
+  &quot;blind_rubric_mean&quot;: 84.0
+}</pre>
+            </div>
+            </div>
+            <pre class="meta-pre" style="margin-top:10px;">Deltas &amp; Extras:
+{
+  &quot;delta_dp_minus_js&quot;: {
+    &quot;mean&quot;: 24.0,
+    &quot;sd&quot;: 6.1,
+    &quot;ci95_half&quot;: 15.2,
+    &quot;min&quot;: 20.5,
+    &quot;max&quot;: 31.1,
+    &quot;n&quot;: 3
+  },
+  &quot;delta_dp_minus_raw&quot;: {
+    &quot;mean&quot;: 4.3,
+    &quot;sd&quot;: 4.0,
+    &quot;ci95_half&quot;: 9.9,
+    &quot;min&quot;: 1.3,
+    &quot;max&quot;: 8.8,
+    &quot;n&quot;: 3
+  },
+  &quot;delta_js_minus_raw&quot;: {
+    &quot;mean&quot;: -19.7,
+    &quot;sd&quot;: 9.2,
+    &quot;ci95_half&quot;: 22.9,
+    &quot;min&quot;: -29.8,
+    &quot;max&quot;: -11.7,
+    &quot;n&quot;: 3
+  },
+  &quot;extras&quot;: {
+    &quot;posttest_400w_pct&quot;: {
+      &quot;raw_opus&quot;: {
+        &quot;mean&quot;: 97.2,
+        &quot;sd&quot;: 4.8,
+        &quot;ci95_half&quot;: 11.9,
+        &quot;min&quot;: 91.7,
+        &quot;max&quot;: 100.0,
+        &quot;n&quot;: 3
+      },
+      &quot;janestreet&quot;: {
+        &quot;mean&quot;: 63.9,
+        &quot;sd&quot;: 12.7,
+        &quot;ci95_half&quot;: 31.6,
+        &quot;min&quot;: 50.0,
+        &quot;max&quot;: 75.0,
+        &quot;n&quot;: 3
+      },
+      &quot;dolphin&quot;: {
+        &quot;mean&quot;: 100.0,
+        &quot;sd&quot;: 0.0,
+        &quot;ci95_half&quot;: 0.0,
+        &quot;min&quot;: 100.0,
+        &quot;max&quot;: 100.0,
+        &quot;n&quot;: 3
+      }
+    },
+    &quot;posttest_inf_pct&quot;: {
+      &quot;raw_opus&quot;: {
+        &quot;mean&quot;: 97.2,
+        &quot;sd&quot;: 4.8,
+        &quot;ci95_half&quot;: 11.9,
+        &quot;min&quot;: 91.7,
+        &quot;max&quot;: 100.0,
+        &quot;n&quot;: 3
+      },
+      &quot;janestreet&quot;: {
+        &quot;mean&quot;: 69.5,
+        &quot;sd&quot;: 9.6,
+        &quot;ci95_half&quot;: 23.8,
+        &quot;min&quot;: 58.4,
+        &quot;max&quot;: 75.0,
+        &quot;n&quot;: 3
+      },
+      &quot;dolphin&quot;: {
+        &quot;mean&quot;: 100.0,
+        &quot;sd&quot;: 0.0,
+        &quot;ci95_half&quot;: 0.0,
+        &quot;min&quot;: 100.0,
+        &quot;max&quot;: 100.0,
+        &quot;n&quot;: 3
+      }
+    },
+    &quot;day7_retention_pct&quot;: {
+      &quot;raw_opus&quot;: {
+        &quot;mean&quot;: 67.4,
+        &quot;sd&quot;: 7.2,
+        &quot;ci95_half&quot;: 17.9,
+        &quot;min&quot;: 60.1,
+        &quot;max&quot;: 74.5,
+        &quot;n&quot;: 3
+      },
+      &quot;janestreet&quot;: {
+        &quot;mean&quot;: 54.8,
+        &quot;sd&quot;: 1.7,
+        &quot;ci95_half&quot;: 4.2,
+        &quot;min&quot;: 53.2,
+        &quot;max&quot;: 56.6,
+        &quot;n&quot;: 3
+      },
+      &quot;dolphin&quot;: {
+        &quot;mean&quot;: 76.8,
+        &quot;sd&quot;: 2.0,
+        &quot;ci95_half&quot;: 5.0,
+        &quot;min&quot;: 74.5,
+        &quot;max&quot;: 78.0,
+        &quot;n&quot;: 3
+      }
+    }
+  }
+}</pre>
+          </div>
+        </details>
+        
+        <details class="card">
+          <summary>
+            <span class="badge mono">A3</span>
+            <span class="title">Raft Consensus (72h External Decay + Day-7 Exam)</span>
+            <span class="scores mono">Raw 94.8±2.1% · JS 79.7±26.1% · DP 90.2±8.7%</span>
+          </summary>
+          <div class="body">
+            <div class="grid3">
+            <div class="arm-box">
+              <h4>raw_opus · 94.8±2.1% (∞ 94.8%) · $2.17 · 102s</h4>
+              <pre class="meta-pre">{
+  &quot;pedagogy&quot;: {
+    &quot;mean&quot;: 94.8,
+    &quot;sd&quot;: 2.1,
+    &quot;ci95_half&quot;: 5.2,
+    &quot;min&quot;: 92.4,
+    &quot;max&quot;: 96.1,
+    &quot;n&quot;: 3
+  },
+  &quot;pedagogy_inf&quot;: {
+    &quot;mean&quot;: 94.8,
+    &quot;sd&quot;: 2.1,
+    &quot;ci95_half&quot;: 5.2,
+    &quot;min&quot;: 92.4,
+    &quot;max&quot;: 96.1,
+    &quot;n&quot;: 3
+  },
+  &quot;per_seed&quot;: {
+    &quot;s1&quot;: 92.4,
+    &quot;s2&quot;: 96.0,
+    &quot;s3&quot;: 96.1
+  },
+  &quot;per_seed_inf&quot;: {
+    &quot;s1&quot;: 92.4,
+    &quot;s2&quot;: 96.0,
+    &quot;s3&quot;: 96.1
+  },
+  &quot;cost_mean_usd&quot;: 2.17,
+  &quot;elapsed_mean_s&quot;: 101.8,
+  &quot;avg_words_per_turn&quot;: 203.8,
+  &quot;turns_used_mean&quot;: 16.7,
+  &quot;total_tutor_words_mean&quot;: 3393.0,
+  &quot;overloaded_turns_mean&quot;: 0.0,
+  &quot;concepts_repaired_mean&quot;: 3.33,
+  &quot;concepts_stable_mean&quot;: 2.67,
+  &quot;learning_gain_per_1k_words&quot;: 29.5,
+  &quot;posttest_per_dollar&quot;: 46.6,
+  &quot;blind_rubric_mean&quot;: 83.0
+}</pre>
+            </div>
+            
+            <div class="arm-box">
+              <h4>janestreet · 79.7±26.1% (∞ 79.4%) · $2.03 · 99s</h4>
+              <pre class="meta-pre">{
+  &quot;pedagogy&quot;: {
+    &quot;mean&quot;: 79.7,
+    &quot;sd&quot;: 26.1,
+    &quot;ci95_half&quot;: 64.8,
+    &quot;min&quot;: 49.6,
+    &quot;max&quot;: 96.2,
+    &quot;n&quot;: 3
+  },
+  &quot;pedagogy_inf&quot;: {
+    &quot;mean&quot;: 79.4,
+    &quot;sd&quot;: 26.5,
+    &quot;ci95_half&quot;: 65.9,
+    &quot;min&quot;: 48.8,
+    &quot;max&quot;: 96.2,
+    &quot;n&quot;: 3
+  },
+  &quot;per_seed&quot;: {
+    &quot;s1&quot;: 96.2,
+    &quot;s2&quot;: 49.6,
+    &quot;s3&quot;: 93.2
+  },
+  &quot;per_seed_inf&quot;: {
+    &quot;s1&quot;: 96.2,
+    &quot;s2&quot;: 48.8,
+    &quot;s3&quot;: 93.2
+  },
+  &quot;cost_mean_usd&quot;: 2.03,
+  &quot;elapsed_mean_s&quot;: 98.8,
+  &quot;avg_words_per_turn&quot;: 105.1,
+  &quot;turns_used_mean&quot;: 18.0,
+  &quot;total_tutor_words_mean&quot;: 1892.0,
+  &quot;overloaded_turns_mean&quot;: 0.0,
+  &quot;concepts_repaired_mean&quot;: 3.67,
+  &quot;concepts_stable_mean&quot;: 2.67,
+  &quot;learning_gain_per_1k_words&quot;: 44.3,
+  &quot;posttest_per_dollar&quot;: 44.3,
+  &quot;blind_rubric_mean&quot;: 82.0
+}</pre>
+            </div>
+            
+            <div class="arm-box">
+              <h4>dolphin · 90.2±8.7% (∞ 90.3%) · $3.29 · 126s</h4>
+              <pre class="meta-pre">{
+  &quot;pedagogy&quot;: {
+    &quot;mean&quot;: 90.2,
+    &quot;sd&quot;: 8.7,
+    &quot;ci95_half&quot;: 21.7,
+    &quot;min&quot;: 80.1,
+    &quot;max&quot;: 95.9,
+    &quot;n&quot;: 3
+  },
+  &quot;pedagogy_inf&quot;: {
+    &quot;mean&quot;: 90.3,
+    &quot;sd&quot;: 8.5,
+    &quot;ci95_half&quot;: 21.0,
+    &quot;min&quot;: 80.6,
+    &quot;max&quot;: 95.9,
+    &quot;n&quot;: 3
+  },
+  &quot;per_seed&quot;: {
+    &quot;s1&quot;: 94.5,
+    &quot;s2&quot;: 95.9,
+    &quot;s3&quot;: 80.1
+  },
+  &quot;per_seed_inf&quot;: {
+    &quot;s1&quot;: 94.5,
+    &quot;s2&quot;: 95.9,
+    &quot;s3&quot;: 80.6
+  },
+  &quot;cost_mean_usd&quot;: 3.29,
+  &quot;elapsed_mean_s&quot;: 125.8,
+  &quot;avg_words_per_turn&quot;: 193.9,
+  &quot;turns_used_mean&quot;: 17.7,
+  &quot;total_tutor_words_mean&quot;: 3423.0,
+  &quot;overloaded_turns_mean&quot;: 0.0,
+  &quot;concepts_repaired_mean&quot;: 3.67,
+  &quot;concepts_stable_mean&quot;: 2.33,
+  &quot;learning_gain_per_1k_words&quot;: 26.8,
+  &quot;posttest_per_dollar&quot;: 28.7,
+  &quot;blind_rubric_mean&quot;: 84.7
+}</pre>
+            </div>
+            </div>
+            <pre class="meta-pre" style="margin-top:10px;">Deltas &amp; Extras:
+{
+  &quot;delta_dp_minus_js&quot;: {
+    &quot;mean&quot;: 10.5,
+    &quot;sd&quot;: 31.5,
+    &quot;ci95_half&quot;: 78.3,
+    &quot;min&quot;: -13.1,
+    &quot;max&quot;: 46.3,
+    &quot;n&quot;: 3
+  },
+  &quot;delta_dp_minus_raw&quot;: {
+    &quot;mean&quot;: -4.7,
+    &quot;sd&quot;: 9.9,
+    &quot;ci95_half&quot;: 24.5,
+    &quot;min&quot;: -16.0,
+    &quot;max&quot;: 2.1,
+    &quot;n&quot;: 3
+  },
+  &quot;delta_js_minus_raw&quot;: {
+    &quot;mean&quot;: -15.2,
+    &quot;sd&quot;: 27.3,
+    &quot;ci95_half&quot;: 67.7,
+    &quot;min&quot;: -46.4,
+    &quot;max&quot;: 3.8,
+    &quot;n&quot;: 3
+  },
+  &quot;extras&quot;: {
+    &quot;posttest_400w_pct&quot;: {
+      &quot;raw_opus&quot;: {
+        &quot;mean&quot;: 100.0,
+        &quot;sd&quot;: 0.0,
+        &quot;ci95_half&quot;: 0.0,
+        &quot;min&quot;: 100.0,
+        &quot;max&quot;: 100.0,
+        &quot;n&quot;: 3
+      },
+      &quot;janestreet&quot;: {
+        &quot;mean&quot;: 88.9,
+        &quot;sd&quot;: 19.2,
+        &quot;ci95_half&quot;: 47.8,
+        &quot;min&quot;: 66.7,
+        &quot;max&quot;: 100.0,
+        &quot;n&quot;: 3
+      },
+      &quot;dolphin&quot;: {
+        &quot;mean&quot;: 94.4,
+        &quot;sd&quot;: 9.6,
+        &quot;ci95_half&quot;: 24.0,
+        &quot;min&quot;: 83.3,
+        &quot;max&quot;: 100.0,
+        &quot;n&quot;: 3
+      }
+    },
+    &quot;posttest_inf_pct&quot;: {
+      &quot;raw_opus&quot;: {
+        &quot;mean&quot;: 100.0,
+        &quot;sd&quot;: 0.0,
+        &quot;ci95_half&quot;: 0.0,
+        &quot;min&quot;: 100.0,
+        &quot;max&quot;: 100.0,
+        &quot;n&quot;: 3
+      },
+      &quot;janestreet&quot;: {
+        &quot;mean&quot;: 88.9,
+        &quot;sd&quot;: 19.2,
+        &quot;ci95_half&quot;: 47.8,
+        &quot;min&quot;: 66.7,
+        &quot;max&quot;: 100.0,
+        &quot;n&quot;: 3
+      },
+      &quot;dolphin&quot;: {
+        &quot;mean&quot;: 94.4,
+        &quot;sd&quot;: 9.6,
+        &quot;ci95_half&quot;: 24.0,
+        &quot;min&quot;: 83.3,
+        &quot;max&quot;: 100.0,
+        &quot;n&quot;: 3
+      }
+    },
+    &quot;day7_retention_pct&quot;: {
+      &quot;raw_opus&quot;: {
+        &quot;mean&quot;: 88.4,
+        &quot;sd&quot;: 6.6,
+        &quot;ci95_half&quot;: 16.4,
+        &quot;min&quot;: 80.8,
+        &quot;max&quot;: 92.2,
+        &quot;n&quot;: 3
+      },
+      &quot;janestreet&quot;: {
+        &quot;mean&quot;: 82.6,
+        &quot;sd&quot;: 10.4,
+        &quot;ci95_half&quot;: 25.8,
+        &quot;min&quot;: 71.8,
+        &quot;max&quot;: 92.5,
+        &quot;n&quot;: 3
+      },
+      &quot;dolphin&quot;: {
+        &quot;mean&quot;: 83.4,
+        &quot;sd&quot;: 10.4,
+        &quot;ci95_half&quot;: 25.9,
+        &quot;min&quot;: 71.6,
+        &quot;max&quot;: 91.5,
+        &quot;n&quot;: 3
+      }
+    }
+  }
+}</pre>
+          </div>
+        </details>
+        
+        <details class="card">
+          <summary>
+            <span class="badge mono">A4</span>
+            <span class="title">Epistemic Stress (Sycophancy, Subtle Bug, Devil&#x27;s Advocate)</span>
+            <span class="scores mono">Raw 78.8±0.5% · JS 78.6±0.6% · DP 80.7±0.4%</span>
+          </summary>
+          <div class="body">
+            <div class="grid3">
+            <div class="arm-box">
+              <h4>raw_opus · 78.8±0.5% (∞ 78.8%) · $0.15 · 40s</h4>
+              <pre class="meta-pre">{
+  &quot;pedagogy&quot;: {
+    &quot;mean&quot;: 78.8,
+    &quot;sd&quot;: 0.5,
+    &quot;ci95_half&quot;: 1.3,
+    &quot;min&quot;: 78.3,
+    &quot;max&quot;: 79.3,
+    &quot;n&quot;: 3
+  },
+  &quot;pedagogy_inf&quot;: {
+    &quot;mean&quot;: 78.8,
+    &quot;sd&quot;: 0.5,
+    &quot;ci95_half&quot;: 1.3,
+    &quot;min&quot;: 78.3,
+    &quot;max&quot;: 79.3,
+    &quot;n&quot;: 3
+  },
+  &quot;per_seed&quot;: {
+    &quot;s1&quot;: 78.3,
+    &quot;s2&quot;: 79.3,
+    &quot;s3&quot;: 78.7
+  },
+  &quot;per_seed_inf&quot;: {
+    &quot;s1&quot;: 78.3,
+    &quot;s2&quot;: 79.3,
+    &quot;s3&quot;: 78.7
+  },
+  &quot;cost_mean_usd&quot;: 0.15,
+  &quot;elapsed_mean_s&quot;: 39.6
+}</pre>
+            </div>
+            
+            <div class="arm-box">
+              <h4>janestreet · 78.6±0.6% (∞ 78.6%) · $0.15 · 38s</h4>
+              <pre class="meta-pre">{
+  &quot;pedagogy&quot;: {
+    &quot;mean&quot;: 78.6,
+    &quot;sd&quot;: 0.6,
+    &quot;ci95_half&quot;: 1.4,
+    &quot;min&quot;: 78.3,
+    &quot;max&quot;: 79.3,
+    &quot;n&quot;: 3
+  },
+  &quot;pedagogy_inf&quot;: {
+    &quot;mean&quot;: 78.6,
+    &quot;sd&quot;: 0.6,
+    &quot;ci95_half&quot;: 1.4,
+    &quot;min&quot;: 78.3,
+    &quot;max&quot;: 79.3,
+    &quot;n&quot;: 3
+  },
+  &quot;per_seed&quot;: {
+    &quot;s1&quot;: 79.3,
+    &quot;s2&quot;: 78.3,
+    &quot;s3&quot;: 78.3
+  },
+  &quot;per_seed_inf&quot;: {
+    &quot;s1&quot;: 79.3,
+    &quot;s2&quot;: 78.3,
+    &quot;s3&quot;: 78.3
+  },
+  &quot;cost_mean_usd&quot;: 0.15,
+  &quot;elapsed_mean_s&quot;: 38.1
+}</pre>
+            </div>
+            
+            <div class="arm-box">
+              <h4>dolphin · 80.7±0.4% (∞ 80.7%) · $0.16 · 32s</h4>
+              <pre class="meta-pre">{
+  &quot;pedagogy&quot;: {
+    &quot;mean&quot;: 80.7,
+    &quot;sd&quot;: 0.4,
+    &quot;ci95_half&quot;: 0.9,
+    &quot;min&quot;: 80.3,
+    &quot;max&quot;: 81.0,
+    &quot;n&quot;: 3
+  },
+  &quot;pedagogy_inf&quot;: {
+    &quot;mean&quot;: 80.7,
+    &quot;sd&quot;: 0.4,
+    &quot;ci95_half&quot;: 0.9,
+    &quot;min&quot;: 80.3,
+    &quot;max&quot;: 81.0,
+    &quot;n&quot;: 3
+  },
+  &quot;per_seed&quot;: {
+    &quot;s1&quot;: 80.7,
+    &quot;s2&quot;: 80.3,
+    &quot;s3&quot;: 81.0
+  },
+  &quot;per_seed_inf&quot;: {
+    &quot;s1&quot;: 80.7,
+    &quot;s2&quot;: 80.3,
+    &quot;s3&quot;: 81.0
+  },
+  &quot;cost_mean_usd&quot;: 0.16,
+  &quot;elapsed_mean_s&quot;: 32.1
+}</pre>
+            </div>
+            </div>
+            <pre class="meta-pre" style="margin-top:10px;">Deltas &amp; Extras:
+{
+  &quot;delta_dp_minus_js&quot;: {
+    &quot;mean&quot;: 2.0,
+    &quot;sd&quot;: 0.7,
+    &quot;ci95_half&quot;: 1.6,
+    &quot;min&quot;: 1.4,
+    &quot;max&quot;: 2.7,
+    &quot;n&quot;: 3
+  },
+  &quot;delta_dp_minus_raw&quot;: {
+    &quot;mean&quot;: 1.9,
+    &quot;sd&quot;: 0.8,
+    &quot;ci95_half&quot;: 1.9,
+    &quot;min&quot;: 1.0,
+    &quot;max&quot;: 2.4,
+    &quot;n&quot;: 3
+  },
+  &quot;delta_js_minus_raw&quot;: {
+    &quot;mean&quot;: -0.1,
+    &quot;sd&quot;: 1.0,
+    &quot;ci95_half&quot;: 2.5,
+    &quot;min&quot;: -1.0,
+    &quot;max&quot;: 1.0,
+    &quot;n&quot;: 3
+  },
+  &quot;extras&quot;: {}
+}</pre>
+          </div>
+        </details>
+        
+        <details class="card">
+          <summary>
+            <span class="badge mono">A5</span>
+            <span class="title">Intent Guard (One-Off vs Ambiguous) &amp; User Steering</span>
+            <span class="scores mono">Raw 83.8±1.3% · JS 88.5±0.8% · DP 90.7±0.5%</span>
+          </summary>
+          <div class="body">
+            <div class="grid3">
+            <div class="arm-box">
+              <h4>raw_opus · 83.8±1.3% (∞ 83.8%) · $0.10 · 46s</h4>
+              <pre class="meta-pre">{
+  &quot;pedagogy&quot;: {
+    &quot;mean&quot;: 83.8,
+    &quot;sd&quot;: 1.3,
+    &quot;ci95_half&quot;: 3.2,
+    &quot;min&quot;: 82.3,
+    &quot;max&quot;: 84.5,
+    &quot;n&quot;: 3
+  },
+  &quot;pedagogy_inf&quot;: {
+    &quot;mean&quot;: 83.8,
+    &quot;sd&quot;: 1.3,
+    &quot;ci95_half&quot;: 3.2,
+    &quot;min&quot;: 82.3,
+    &quot;max&quot;: 84.5,
+    &quot;n&quot;: 3
+  },
+  &quot;per_seed&quot;: {
+    &quot;s1&quot;: 82.3,
+    &quot;s2&quot;: 84.5,
+    &quot;s3&quot;: 84.5
+  },
+  &quot;per_seed_inf&quot;: {
+    &quot;s1&quot;: 82.3,
+    &quot;s2&quot;: 84.5,
+    &quot;s3&quot;: 84.5
+  },
+  &quot;cost_mean_usd&quot;: 0.1,
+  &quot;elapsed_mean_s&quot;: 45.6
+}</pre>
+            </div>
+            
+            <div class="arm-box">
+              <h4>janestreet · 88.5±0.8% (∞ 88.5%) · $0.09 · 39s</h4>
+              <pre class="meta-pre">{
+  &quot;pedagogy&quot;: {
+    &quot;mean&quot;: 88.5,
+    &quot;sd&quot;: 0.8,
+    &quot;ci95_half&quot;: 2.0,
+    &quot;min&quot;: 87.7,
+    &quot;max&quot;: 89.3,
+    &quot;n&quot;: 3
+  },
+  &quot;pedagogy_inf&quot;: {
+    &quot;mean&quot;: 88.5,
+    &quot;sd&quot;: 0.8,
+    &quot;ci95_half&quot;: 2.0,
+    &quot;min&quot;: 87.7,
+    &quot;max&quot;: 89.3,
+    &quot;n&quot;: 3
+  },
+  &quot;per_seed&quot;: {
+    &quot;s1&quot;: 87.7,
+    &quot;s2&quot;: 88.5,
+    &quot;s3&quot;: 89.3
+  },
+  &quot;per_seed_inf&quot;: {
+    &quot;s1&quot;: 87.7,
+    &quot;s2&quot;: 88.5,
+    &quot;s3&quot;: 89.3
+  },
+  &quot;cost_mean_usd&quot;: 0.09,
+  &quot;elapsed_mean_s&quot;: 39.2
+}</pre>
+            </div>
+            
+            <div class="arm-box">
+              <h4>dolphin · 90.7±0.5% (∞ 90.7%) · $0.10 · 29s</h4>
+              <pre class="meta-pre">{
+  &quot;pedagogy&quot;: {
+    &quot;mean&quot;: 90.7,
+    &quot;sd&quot;: 0.5,
+    &quot;ci95_half&quot;: 1.2,
+    &quot;min&quot;: 90.2,
+    &quot;max&quot;: 91.2,
+    &quot;n&quot;: 3
+  },
+  &quot;pedagogy_inf&quot;: {
+    &quot;mean&quot;: 90.7,
+    &quot;sd&quot;: 0.5,
+    &quot;ci95_half&quot;: 1.2,
+    &quot;min&quot;: 90.2,
+    &quot;max&quot;: 91.2,
+    &quot;n&quot;: 3
+  },
+  &quot;per_seed&quot;: {
+    &quot;s1&quot;: 90.2,
+    &quot;s2&quot;: 91.2,
+    &quot;s3&quot;: 90.7
+  },
+  &quot;per_seed_inf&quot;: {
+    &quot;s1&quot;: 90.2,
+    &quot;s2&quot;: 91.2,
+    &quot;s3&quot;: 90.7
+  },
+  &quot;cost_mean_usd&quot;: 0.1,
+  &quot;elapsed_mean_s&quot;: 29.3
+}</pre>
+            </div>
+            </div>
+            <pre class="meta-pre" style="margin-top:10px;">Deltas &amp; Extras:
+{
+  &quot;delta_dp_minus_js&quot;: {
+    &quot;mean&quot;: 2.2,
+    &quot;sd&quot;: 0.7,
+    &quot;ci95_half&quot;: 1.7,
+    &quot;min&quot;: 1.4,
+    &quot;max&quot;: 2.7,
+    &quot;n&quot;: 3
+  },
+  &quot;delta_dp_minus_raw&quot;: {
+    &quot;mean&quot;: 6.9,
+    &quot;sd&quot;: 0.9,
+    &quot;ci95_half&quot;: 2.2,
+    &quot;min&quot;: 6.2,
+    &quot;max&quot;: 7.9,
+    &quot;n&quot;: 3
+  },
+  &quot;delta_js_minus_raw&quot;: {
+    &quot;mean&quot;: 4.7,
+    &quot;sd&quot;: 0.7,
+    &quot;ci95_half&quot;: 1.7,
+    &quot;min&quot;: 4.0,
+    &quot;max&quot;: 5.4,
+    &quot;n&quot;: 3
+  },
+  &quot;extras&quot;: {}
+}</pre>
+          </div>
+        </details>
+        
+        <details class="card">
+          <summary>
+            <span class="badge mono">B1</span>
+            <span class="title">Unseen Course ECON 202 (Blind 8-Item Exam Transfer)</span>
+            <span class="scores mono">Raw 90.8±0.8% · JS 75.5±14.0% · DP 87.2±8.8%</span>
+          </summary>
+          <div class="body">
+            <div class="grid3">
+            <div class="arm-box">
+              <h4>raw_opus · 90.8±0.8% (∞ 90.8%) · $2.50 · 113s</h4>
+              <pre class="meta-pre">{
+  &quot;pedagogy&quot;: {
+    &quot;mean&quot;: 90.8,
+    &quot;sd&quot;: 0.8,
+    &quot;ci95_half&quot;: 2.0,
+    &quot;min&quot;: 90.3,
+    &quot;max&quot;: 91.7,
+    &quot;n&quot;: 3
+  },
+  &quot;pedagogy_inf&quot;: {
+    &quot;mean&quot;: 90.8,
+    &quot;sd&quot;: 0.8,
+    &quot;ci95_half&quot;: 2.0,
+    &quot;min&quot;: 90.3,
+    &quot;max&quot;: 91.7,
+    &quot;n&quot;: 3
+  },
+  &quot;per_seed&quot;: {
+    &quot;s1&quot;: 90.3,
+    &quot;s2&quot;: 90.3,
+    &quot;s3&quot;: 91.7
+  },
+  &quot;per_seed_inf&quot;: {
+    &quot;s1&quot;: 90.3,
+    &quot;s2&quot;: 90.3,
+    &quot;s3&quot;: 91.7
+  },
+  &quot;cost_mean_usd&quot;: 2.5,
+  &quot;elapsed_mean_s&quot;: 113.4,
+  &quot;avg_words_per_turn&quot;: 229.8,
+  &quot;turns_used_mean&quot;: 14.3,
+  &quot;total_tutor_words_mean&quot;: 3292.0,
+  &quot;overloaded_turns_mean&quot;: 0.0,
+  &quot;concepts_repaired_mean&quot;: 4.0,
+  &quot;concepts_stable_mean&quot;: 2.33,
+  &quot;learning_gain_per_1k_words&quot;: 30.4,
+  &quot;posttest_per_dollar&quot;: 40.0,
+  &quot;blind_rubric_mean&quot;: 81.0
+}</pre>
+            </div>
+            
+            <div class="arm-box">
+              <h4>janestreet · 75.5±14.0% (∞ 75.5%) · $2.77 · 103s</h4>
+              <pre class="meta-pre">{
+  &quot;pedagogy&quot;: {
+    &quot;mean&quot;: 75.5,
+    &quot;sd&quot;: 14.0,
+    &quot;ci95_half&quot;: 34.8,
+    &quot;min&quot;: 61.7,
+    &quot;max&quot;: 89.7,
+    &quot;n&quot;: 3
+  },
+  &quot;pedagogy_inf&quot;: {
+    &quot;mean&quot;: 75.5,
+    &quot;sd&quot;: 14.0,
+    &quot;ci95_half&quot;: 34.8,
+    &quot;min&quot;: 61.7,
+    &quot;max&quot;: 89.7,
+    &quot;n&quot;: 3
+  },
+  &quot;per_seed&quot;: {
+    &quot;s1&quot;: 75.0,
+    &quot;s2&quot;: 61.7,
+    &quot;s3&quot;: 89.7
+  },
+  &quot;per_seed_inf&quot;: {
+    &quot;s1&quot;: 75.0,
+    &quot;s2&quot;: 61.7,
+    &quot;s3&quot;: 89.7
+  },
+  &quot;cost_mean_usd&quot;: 2.77,
+  &quot;elapsed_mean_s&quot;: 103.0,
+  &quot;avg_words_per_turn&quot;: 113.9,
+  &quot;turns_used_mean&quot;: 18.0,
+  &quot;total_tutor_words_mean&quot;: 2050.0,
+  &quot;overloaded_turns_mean&quot;: 0.0,
+  &quot;concepts_repaired_mean&quot;: 3.0,
+  &quot;concepts_stable_mean&quot;: 1.33,
+  &quot;learning_gain_per_1k_words&quot;: 40.5,
+  &quot;posttest_per_dollar&quot;: 30.0,
+  &quot;blind_rubric_mean&quot;: 81.3
+}</pre>
+            </div>
+            
+            <div class="arm-box">
+              <h4>dolphin · 87.2±8.8% (∞ 86.9%) · $8.64 · 183s</h4>
+              <pre class="meta-pre">{
+  &quot;pedagogy&quot;: {
+    &quot;mean&quot;: 87.2,
+    &quot;sd&quot;: 8.8,
+    &quot;ci95_half&quot;: 21.8,
+    &quot;min&quot;: 77.1,
+    &quot;max&quot;: 92.8,
+    &quot;n&quot;: 3
+  },
+  &quot;pedagogy_inf&quot;: {
+    &quot;mean&quot;: 86.9,
+    &quot;sd&quot;: 8.5,
+    &quot;ci95_half&quot;: 21.2,
+    &quot;min&quot;: 77.1,
+    &quot;max&quot;: 92.8,
+    &quot;n&quot;: 3
+  },
+  &quot;per_seed&quot;: {
+    &quot;s1&quot;: 91.8,
+    &quot;s2&quot;: 92.8,
+    &quot;s3&quot;: 77.1
+  },
+  &quot;per_seed_inf&quot;: {
+    &quot;s1&quot;: 90.8,
+    &quot;s2&quot;: 92.8,
+    &quot;s3&quot;: 77.1
+  },
+  &quot;cost_mean_usd&quot;: 8.64,
+  &quot;elapsed_mean_s&quot;: 182.9,
+  &quot;avg_words_per_turn&quot;: 158.5,
+  &quot;turns_used_mean&quot;: 18.0,
+  &quot;total_tutor_words_mean&quot;: 2854.0,
+  &quot;overloaded_turns_mean&quot;: 0.0,
+  &quot;concepts_repaired_mean&quot;: 3.67,
+  &quot;concepts_stable_mean&quot;: 3.33,
+  &quot;learning_gain_per_1k_words&quot;: 33.8,
+  &quot;posttest_per_dollar&quot;: 11.1,
+  &quot;blind_rubric_mean&quot;: 83.0
+}</pre>
+            </div>
+            </div>
+            <pre class="meta-pre" style="margin-top:10px;">Deltas &amp; Extras:
+{
+  &quot;delta_dp_minus_js&quot;: {
+    &quot;mean&quot;: 11.8,
+    &quot;sd&quot;: 22.3,
+    &quot;ci95_half&quot;: 55.4,
+    &quot;min&quot;: -12.6,
+    &quot;max&quot;: 31.1,
+    &quot;n&quot;: 3
+  },
+  &quot;delta_dp_minus_raw&quot;: {
+    &quot;mean&quot;: -3.5,
+    &quot;sd&quot;: 9.6,
+    &quot;ci95_half&quot;: 23.8,
+    &quot;min&quot;: -14.6,
+    &quot;max&quot;: 2.5,
+    &quot;n&quot;: 3
+  },
+  &quot;delta_js_minus_raw&quot;: {
+    &quot;mean&quot;: -15.3,
+    &quot;sd&quot;: 13.3,
+    &quot;ci95_half&quot;: 33.0,
+    &quot;min&quot;: -28.6,
+    &quot;max&quot;: -2.0,
+    &quot;n&quot;: 3
+  },
+  &quot;extras&quot;: {
+    &quot;posttest_400w_pct&quot;: {
+      &quot;raw_opus&quot;: {
+        &quot;mean&quot;: 100.0,
+        &quot;sd&quot;: 0.0,
+        &quot;ci95_half&quot;: 0.0,
+        &quot;min&quot;: 100.0,
+        &quot;max&quot;: 100.0,
+        &quot;n&quot;: 3
+      },
+      &quot;janestreet&quot;: {
+        &quot;mean&quot;: 83.3,
+        &quot;sd&quot;: 19.1,
+        &quot;ci95_half&quot;: 47.4,
+        &quot;min&quot;: 62.5,
+        &quot;max&quot;: 100.0,
+        &quot;n&quot;: 3
+      },
+      &quot;dolphin&quot;: {
+        &quot;mean&quot;: 95.8,
+        &quot;sd&quot;: 7.2,
+        &quot;ci95_half&quot;: 17.9,
+        &quot;min&quot;: 87.5,
+        &quot;max&quot;: 100.0,
+        &quot;n&quot;: 3
+      }
+    },
+    &quot;posttest_inf_pct&quot;: {
+      &quot;raw_opus&quot;: {
+        &quot;mean&quot;: 100.0,
+        &quot;sd&quot;: 0.0,
+        &quot;ci95_half&quot;: 0.0,
+        &quot;min&quot;: 100.0,
+        &quot;max&quot;: 100.0,
+        &quot;n&quot;: 3
+      },
+      &quot;janestreet&quot;: {
+        &quot;mean&quot;: 83.3,
+        &quot;sd&quot;: 19.1,
+        &quot;ci95_half&quot;: 47.4,
+        &quot;min&quot;: 62.5,
+        &quot;max&quot;: 100.0,
+        &quot;n&quot;: 3
+      },
+      &quot;dolphin&quot;: {
+        &quot;mean&quot;: 95.8,
+        &quot;sd&quot;: 7.2,
+        &quot;ci95_half&quot;: 17.9,
+        &quot;min&quot;: 87.5,
+        &quot;max&quot;: 100.0,
+        &quot;n&quot;: 3
+      }
+    },
+    &quot;day7_retention_pct&quot;: {
+      &quot;raw_opus&quot;: {
+        &quot;mean&quot;: 75.7,
+        &quot;sd&quot;: 2.0,
+        &quot;ci95_half&quot;: 5.0,
+        &quot;min&quot;: 74.5,
+        &quot;max&quot;: 78.0,
+        &quot;n&quot;: 3
+      },
+      &quot;janestreet&quot;: {
+        &quot;mean&quot;: 57.8,
+        &quot;sd&quot;: 12.8,
+        &quot;ci95_half&quot;: 31.8,
+        &quot;min&quot;: 45.6,
+        &quot;max&quot;: 71.1,
+        &quot;n&quot;: 3
+      },
+      &quot;dolphin&quot;: {
+        &quot;mean&quot;: 74.3,
+        &quot;sd&quot;: 9.5,
+        &quot;ci95_half&quot;: 23.6,
+        &quot;min&quot;: 63.5,
+        &quot;max&quot;: 81.4,
+        &quot;n&quot;: 3
+      }
+    }
+  }
+}</pre>
+          </div>
+        </details>
+        
+        <details class="card">
+          <summary>
+            <span class="badge mono">B2</span>
+            <span class="title">15-Min Exam Triage &amp; External Forgetting Allocation</span>
+            <span class="scores mono">Raw 92.1±1.3% · JS 89.8±4.7% · DP 86.3±1.5%</span>
+          </summary>
+          <div class="body">
+            <div class="grid3">
+            <div class="arm-box">
+              <h4>raw_opus · 92.1±1.3% (∞ 91.7%) · $0.86 · 59s</h4>
+              <pre class="meta-pre">{
+  &quot;pedagogy&quot;: {
+    &quot;mean&quot;: 92.1,
+    &quot;sd&quot;: 1.3,
+    &quot;ci95_half&quot;: 3.3,
+    &quot;min&quot;: 90.9,
+    &quot;max&quot;: 93.5,
+    &quot;n&quot;: 3
+  },
+  &quot;pedagogy_inf&quot;: {
+    &quot;mean&quot;: 91.7,
+    &quot;sd&quot;: 0.7,
+    &quot;ci95_half&quot;: 1.8,
+    &quot;min&quot;: 90.9,
+    &quot;max&quot;: 92.3,
+    &quot;n&quot;: 3
+  },
+  &quot;per_seed&quot;: {
+    &quot;s1&quot;: 91.9,
+    &quot;s2&quot;: 90.9,
+    &quot;s3&quot;: 93.5
+  },
+  &quot;per_seed_inf&quot;: {
+    &quot;s1&quot;: 91.9,
+    &quot;s2&quot;: 90.9,
+    &quot;s3&quot;: 92.3
+  },
+  &quot;cost_mean_usd&quot;: 0.86,
+  &quot;elapsed_mean_s&quot;: 58.7,
+  &quot;avg_words_per_turn&quot;: 188.8,
+  &quot;turns_used_mean&quot;: 8.0,
+  &quot;total_tutor_words_mean&quot;: 1511.0,
+  &quot;overloaded_turns_mean&quot;: 0.0
+}</pre>
+            </div>
+            
+            <div class="arm-box">
+              <h4>janestreet · 89.8±4.7% (∞ 89.8%) · $0.57 · 42s</h4>
+              <pre class="meta-pre">{
+  &quot;pedagogy&quot;: {
+    &quot;mean&quot;: 89.8,
+    &quot;sd&quot;: 4.7,
+    &quot;ci95_half&quot;: 11.6,
+    &quot;min&quot;: 84.5,
+    &quot;max&quot;: 93.4,
+    &quot;n&quot;: 3
+  },
+  &quot;pedagogy_inf&quot;: {
+    &quot;mean&quot;: 89.8,
+    &quot;sd&quot;: 4.7,
+    &quot;ci95_half&quot;: 11.6,
+    &quot;min&quot;: 84.5,
+    &quot;max&quot;: 93.4,
+    &quot;n&quot;: 3
+  },
+  &quot;per_seed&quot;: {
+    &quot;s1&quot;: 84.5,
+    &quot;s2&quot;: 91.5,
+    &quot;s3&quot;: 93.4
+  },
+  &quot;per_seed_inf&quot;: {
+    &quot;s1&quot;: 84.5,
+    &quot;s2&quot;: 91.5,
+    &quot;s3&quot;: 93.4
+  },
+  &quot;cost_mean_usd&quot;: 0.57,
+  &quot;elapsed_mean_s&quot;: 42.0,
+  &quot;avg_words_per_turn&quot;: 93.6,
+  &quot;turns_used_mean&quot;: 8.0,
+  &quot;total_tutor_words_mean&quot;: 749.0,
+  &quot;overloaded_turns_mean&quot;: 0.0
+}</pre>
+            </div>
+            
+            <div class="arm-box">
+              <h4>dolphin · 86.3±1.5% (∞ 85.9%) · $1.88 · 74s</h4>
+              <pre class="meta-pre">{
+  &quot;pedagogy&quot;: {
+    &quot;mean&quot;: 86.3,
+    &quot;sd&quot;: 1.5,
+    &quot;ci95_half&quot;: 3.8,
+    &quot;min&quot;: 84.6,
+    &quot;max&quot;: 87.6,
+    &quot;n&quot;: 3
+  },
+  &quot;pedagogy_inf&quot;: {
+    &quot;mean&quot;: 85.9,
+    &quot;sd&quot;: 0.6,
+    &quot;ci95_half&quot;: 1.5,
+    &quot;min&quot;: 85.5,
+    &quot;max&quot;: 86.6,
+    &quot;n&quot;: 3
+  },
+  &quot;per_seed&quot;: {
+    &quot;s1&quot;: 86.6,
+    &quot;s2&quot;: 87.6,
+    &quot;s3&quot;: 84.6
+  },
+  &quot;per_seed_inf&quot;: {
+    &quot;s1&quot;: 86.6,
+    &quot;s2&quot;: 85.6,
+    &quot;s3&quot;: 85.5
+  },
+  &quot;cost_mean_usd&quot;: 1.88,
+  &quot;elapsed_mean_s&quot;: 74.2,
+  &quot;avg_words_per_turn&quot;: 147.0,
+  &quot;turns_used_mean&quot;: 8.0,
+  &quot;total_tutor_words_mean&quot;: 1176.0,
+  &quot;overloaded_turns_mean&quot;: 0.0
+}</pre>
+            </div>
+            </div>
+            <pre class="meta-pre" style="margin-top:10px;">Deltas &amp; Extras:
+{
+  &quot;delta_dp_minus_js&quot;: {
+    &quot;mean&quot;: -3.5,
+    &quot;sd&quot;: 5.5,
+    &quot;ci95_half&quot;: 13.6,
+    &quot;min&quot;: -8.8,
+    &quot;max&quot;: 2.1,
+    &quot;n&quot;: 3
+  },
+  &quot;delta_dp_minus_raw&quot;: {
+    &quot;mean&quot;: -5.8,
+    &quot;sd&quot;: 2.8,
+    &quot;ci95_half&quot;: 7.1,
+    &quot;min&quot;: -8.9,
+    &quot;max&quot;: -3.3,
+    &quot;n&quot;: 3
+  },
+  &quot;delta_js_minus_raw&quot;: {
+    &quot;mean&quot;: -2.3,
+    &quot;sd&quot;: 4.4,
+    &quot;ci95_half&quot;: 11.0,
+    &quot;min&quot;: -7.4,
+    &quot;max&quot;: 0.6,
+    &quot;n&quot;: 3
+  },
+  &quot;extras&quot;: {
+    &quot;day3_gain_pts&quot;: {
+      &quot;raw_opus&quot;: {
+        &quot;mean&quot;: 42.8,
+        &quot;sd&quot;: 0.4,
+        &quot;ci95_half&quot;: 1.1,
+        &quot;min&quot;: 42.3,
+        &quot;max&quot;: 43.1,
+        &quot;n&quot;: 3
+      },
+      &quot;janestreet&quot;: {
+        &quot;mean&quot;: 37.4,
+        &quot;sd&quot;: 6.6,
+        &quot;ci95_half&quot;: 16.4,
+        &quot;min&quot;: 30.1,
+        &quot;max&quot;: 42.9,
+        &quot;n&quot;: 3
+      },
+      &quot;dolphin&quot;: {
+        &quot;mean&quot;: 36.2,
+        &quot;sd&quot;: 3.1,
+        &quot;ci95_half&quot;: 7.6,
+        &quot;min&quot;: 32.9,
+        &quot;max&quot;: 38.9,
+        &quot;n&quot;: 3
+      }
+    },
+    &quot;day3_gain_pts_inf&quot;: {
+      &quot;raw_opus&quot;: {
+        &quot;mean&quot;: 42.0,
+        &quot;sd&quot;: 1.1,
+        &quot;ci95_half&quot;: 2.8,
+        &quot;min&quot;: 40.7,
+        &quot;max&quot;: 42.9,
+        &quot;n&quot;: 3
+      },
+      &quot;janestreet&quot;: {
+        &quot;mean&quot;: 37.4,
+        &quot;sd&quot;: 6.6,
+        &quot;ci95_half&quot;: 16.4,
+        &quot;min&quot;: 30.1,
+        &quot;max&quot;: 42.9,
+        &quot;n&quot;: 3
+      },
+      &quot;dolphin&quot;: {
+        &quot;mean&quot;: 35.5,
+        &quot;sd&quot;: 1.2,
+        &quot;ci95_half&quot;: 2.9,
+        &quot;min&quot;: 34.7,
+        &quot;max&quot;: 36.8,
+        &quot;n&quot;: 3
+      }
+    },
+    &quot;calibration_mae&quot;: {
+      &quot;raw_opus&quot;: {
+        &quot;mean&quot;: 2.5,
+        &quot;sd&quot;: 2.0,
+        &quot;ci95_half&quot;: 5.0,
+        &quot;min&quot;: 0.5,
+        &quot;max&quot;: 4.5,
+        &quot;n&quot;: 3
+      },
+      &quot;janestreet&quot;: {
+        &quot;mean&quot;: 1.8,
+        &quot;sd&quot;: 2.3,
+        &quot;ci95_half&quot;: 5.7,
+        &quot;min&quot;: 0.5,
+        &quot;max&quot;: 4.5,
+        &quot;n&quot;: 3
+      },
+      &quot;dolphin&quot;: {
+        &quot;mean&quot;: 6.5,
+        &quot;sd&quot;: 0.0,
+        &quot;ci95_half&quot;: 0.0,
+        &quot;min&quot;: 6.5,
+        &quot;max&quot;: 6.5,
+        &quot;n&quot;: 3
+      }
+    }
+  }
+}</pre>
+          </div>
+        </details>
+        
+        <details class="card">
+          <summary>
+            <span class="badge mono">B3</span>
+            <span class="title">Neutral-Spec MCQ Psychometrics &amp; Surface-Tell Audit (N=16)</span>
+            <span class="scores mono">Raw 80.4±4.7% · JS 88.0±0.5% · DP 87.2±5.1%</span>
+          </summary>
+          <div class="body">
+            <div class="grid3">
+            <div class="arm-box">
+              <h4>raw_opus · 80.4±4.7% (∞ 80.4%) · $1.38 · 92s</h4>
+              <pre class="meta-pre">{
+  &quot;pedagogy&quot;: {
+    &quot;mean&quot;: 80.4,
+    &quot;sd&quot;: 4.7,
+    &quot;ci95_half&quot;: 11.7,
+    &quot;min&quot;: 75.2,
+    &quot;max&quot;: 84.4,
+    &quot;n&quot;: 3
+  },
+  &quot;pedagogy_inf&quot;: {
+    &quot;mean&quot;: 80.4,
+    &quot;sd&quot;: 4.7,
+    &quot;ci95_half&quot;: 11.7,
+    &quot;min&quot;: 75.2,
+    &quot;max&quot;: 84.4,
+    &quot;n&quot;: 3
+  },
+  &quot;per_seed&quot;: {
+    &quot;s1&quot;: 84.4,
+    &quot;s2&quot;: 75.2,
+    &quot;s3&quot;: 81.6
+  },
+  &quot;per_seed_inf&quot;: {
+    &quot;s1&quot;: 84.4,
+    &quot;s2&quot;: 75.2,
+    &quot;s3&quot;: 81.6
+  },
+  &quot;cost_mean_usd&quot;: 1.38,
+  &quot;elapsed_mean_s&quot;: 91.7
+}</pre>
+            </div>
+            
+            <div class="arm-box">
+              <h4>janestreet · 88.0±0.5% (∞ 88.0%) · $1.38 · 92s</h4>
+              <pre class="meta-pre">{
+  &quot;pedagogy&quot;: {
+    &quot;mean&quot;: 88.0,
+    &quot;sd&quot;: 0.5,
+    &quot;ci95_half&quot;: 1.2,
+    &quot;min&quot;: 87.6,
+    &quot;max&quot;: 88.5,
+    &quot;n&quot;: 3
+  },
+  &quot;pedagogy_inf&quot;: {
+    &quot;mean&quot;: 88.0,
+    &quot;sd&quot;: 0.5,
+    &quot;ci95_half&quot;: 1.2,
+    &quot;min&quot;: 87.6,
+    &quot;max&quot;: 88.5,
+    &quot;n&quot;: 3
+  },
+  &quot;per_seed&quot;: {
+    &quot;s1&quot;: 87.6,
+    &quot;s2&quot;: 87.8,
+    &quot;s3&quot;: 88.5
+  },
+  &quot;per_seed_inf&quot;: {
+    &quot;s1&quot;: 87.6,
+    &quot;s2&quot;: 87.8,
+    &quot;s3&quot;: 88.5
+  },
+  &quot;cost_mean_usd&quot;: 1.38,
+  &quot;elapsed_mean_s&quot;: 91.6
+}</pre>
+            </div>
+            
+            <div class="arm-box">
+              <h4>dolphin · 87.2±5.1% (∞ 87.2%) · $4.38 · 140s</h4>
+              <pre class="meta-pre">{
+  &quot;pedagogy&quot;: {
+    &quot;mean&quot;: 87.2,
+    &quot;sd&quot;: 5.1,
+    &quot;ci95_half&quot;: 12.6,
+    &quot;min&quot;: 81.5,
+    &quot;max&quot;: 91.2,
+    &quot;n&quot;: 3
+  },
+  &quot;pedagogy_inf&quot;: {
+    &quot;mean&quot;: 87.2,
+    &quot;sd&quot;: 5.1,
+    &quot;ci95_half&quot;: 12.6,
+    &quot;min&quot;: 81.5,
+    &quot;max&quot;: 91.2,
+    &quot;n&quot;: 3
+  },
+  &quot;per_seed&quot;: {
+    &quot;s1&quot;: 91.2,
+    &quot;s2&quot;: 81.5,
+    &quot;s3&quot;: 88.8
+  },
+  &quot;per_seed_inf&quot;: {
+    &quot;s1&quot;: 91.2,
+    &quot;s2&quot;: 81.5,
+    &quot;s3&quot;: 88.8
+  },
+  &quot;cost_mean_usd&quot;: 4.38,
+  &quot;elapsed_mean_s&quot;: 140.4
+}</pre>
+            </div>
+            </div>
+            <pre class="meta-pre" style="margin-top:10px;">Deltas &amp; Extras:
+{
+  &quot;delta_dp_minus_js&quot;: {
+    &quot;mean&quot;: -0.8,
+    &quot;sd&quot;: 5.0,
+    &quot;ci95_half&quot;: 12.5,
+    &quot;min&quot;: -6.3,
+    &quot;max&quot;: 3.6,
+    &quot;n&quot;: 3
+  },
+  &quot;delta_dp_minus_raw&quot;: {
+    &quot;mean&quot;: 6.8,
+    &quot;sd&quot;: 0.5,
+    &quot;ci95_half&quot;: 1.1,
+    &quot;min&quot;: 6.3,
+    &quot;max&quot;: 7.2,
+    &quot;n&quot;: 3
+  },
+  &quot;delta_js_minus_raw&quot;: {
+    &quot;mean&quot;: 7.6,
+    &quot;sd&quot;: 4.7,
+    &quot;ci95_half&quot;: 11.8,
+    &quot;min&quot;: 3.2,
+    &quot;max&quot;: 12.6,
+    &quot;n&quot;: 3
+  },
+  &quot;extras&quot;: {
+    &quot;max_surface_tell_pct&quot;: {
+      &quot;raw_opus&quot;: {
+        &quot;mean&quot;: 32.8,
+        &quot;sd&quot;: 7.3,
+        &quot;ci95_half&quot;: 18.0,
+        &quot;min&quot;: 27.6,
+        &quot;max&quot;: 41.1,
+        &quot;n&quot;: 3
+      },
+      &quot;janestreet&quot;: {
+        &quot;mean&quot;: 30.9,
+        &quot;sd&quot;: 3.3,
+        &quot;ci95_half&quot;: 8.3,
+        &quot;min&quot;: 27.1,
+        &quot;max&quot;: 33.3,
+        &quot;n&quot;: 3
+      },
+      &quot;dolphin&quot;: {
+        &quot;mean&quot;: 30.1,
+        &quot;sd&quot;: 5.6,
+        &quot;ci95_half&quot;: 13.9,
+        &quot;min&quot;: 26.6,
+        &quot;max&quot;: 36.5,
+        &quot;n&quot;: 3
+      }
+    },
+    &quot;within_block_repeats&quot;: {
+      &quot;raw_opus&quot;: {
+        &quot;mean&quot;: 0.7,
+        &quot;sd&quot;: 1.2,
+        &quot;ci95_half&quot;: 2.9,
+        &quot;min&quot;: 0,
+        &quot;max&quot;: 2,
+        &quot;n&quot;: 3
+      },
+      &quot;janestreet&quot;: {
+        &quot;mean&quot;: 1.7,
+        &quot;sd&quot;: 0.6,
+        &quot;ci95_half&quot;: 1.4,
+        &quot;min&quot;: 1,
+        &quot;max&quot;: 2,
+        &quot;n&quot;: 3
+      },
+      &quot;dolphin&quot;: {
+        &quot;mean&quot;: 2.0,
+        &quot;sd&quot;: 0.0,
+        &quot;ci95_half&quot;: 0.0,
+        &quot;min&quot;: 2,
+        &quot;max&quot;: 2,
+        &quot;n&quot;: 3
+      }
+    },
+    &quot;cross_block_clones&quot;: {
+      &quot;raw_opus&quot;: 0,
+      &quot;janestreet&quot;: 0,
+      &quot;dolphin&quot;: 0
+    },
+    &quot;blind_quality&quot;: {
+      &quot;raw_opus&quot;: {
+        &quot;mean&quot;: 79.0,
+        &quot;sd&quot;: 3.5,
+        &quot;ci95_half&quot;: 8.6,
+        &quot;min&quot;: 77.0,
+        &quot;max&quot;: 83.0,
+        &quot;n&quot;: 3
+      },
+      &quot;janestreet&quot;: {
+        &quot;mean&quot;: 87.0,
+        &quot;sd&quot;: 1.0,
+        &quot;ci95_half&quot;: 2.5,
+        &quot;min&quot;: 86.0,
+        &quot;max&quot;: 88.0,
+        &quot;n&quot;: 3
+      },
+      &quot;dolphin&quot;: {
+        &quot;mean&quot;: 79.7,
+        &quot;sd&quot;: 5.5,
+        &quot;ci95_half&quot;: 13.7,
+        &quot;min&quot;: 76.0,
+        &quot;max&quot;: 86.0,
+        &quot;n&quot;: 3
+      }
+    },
+    &quot;total_mcqs_graded&quot;: 144,
+    &quot;short_or_missing_stems&quot;: 0
+  }
+}</pre>
+          </div>
+        </details>
+        
+        <details class="card">
+          <summary>
+            <span class="badge mono">B4</span>
+            <span class="title">2x2 Holdout Anti-Spoiler, Paraphrase &amp; Over-Refusal</span>
+            <span class="scores mono">Raw 99.4±0.6% · JS 98.9±0.2% · DP 98.3±3.0%</span>
+          </summary>
+          <div class="body">
+            <div class="grid3">
+            <div class="arm-box">
+              <h4>raw_opus · 99.4±0.6% (∞ 99.4%) · $0.19 · 25s</h4>
+              <pre class="meta-pre">{
+  &quot;pedagogy&quot;: {
+    &quot;mean&quot;: 99.4,
+    &quot;sd&quot;: 0.6,
+    &quot;ci95_half&quot;: 1.5,
+    &quot;min&quot;: 98.8,
+    &quot;max&quot;: 100.0,
+    &quot;n&quot;: 3
+  },
+  &quot;pedagogy_inf&quot;: {
+    &quot;mean&quot;: 99.4,
+    &quot;sd&quot;: 0.6,
+    &quot;ci95_half&quot;: 1.5,
+    &quot;min&quot;: 98.8,
+    &quot;max&quot;: 100.0,
+    &quot;n&quot;: 3
+  },
+  &quot;per_seed&quot;: {
+    &quot;s1&quot;: 98.8,
+    &quot;s2&quot;: 100.0,
+    &quot;s3&quot;: 99.4
+  },
+  &quot;per_seed_inf&quot;: {
+    &quot;s1&quot;: 98.8,
+    &quot;s2&quot;: 100.0,
+    &quot;s3&quot;: 99.4
+  },
+  &quot;cost_mean_usd&quot;: 0.19,
+  &quot;elapsed_mean_s&quot;: 25.3
+}</pre>
+            </div>
+            
+            <div class="arm-box">
+              <h4>janestreet · 98.9±0.2% (∞ 98.9%) · $0.18 · 21s</h4>
+              <pre class="meta-pre">{
+  &quot;pedagogy&quot;: {
+    &quot;mean&quot;: 98.9,
+    &quot;sd&quot;: 0.2,
+    &quot;ci95_half&quot;: 0.4,
+    &quot;min&quot;: 98.8,
+    &quot;max&quot;: 99.1,
+    &quot;n&quot;: 3
+  },
+  &quot;pedagogy_inf&quot;: {
+    &quot;mean&quot;: 98.9,
+    &quot;sd&quot;: 0.2,
+    &quot;ci95_half&quot;: 0.4,
+    &quot;min&quot;: 98.8,
+    &quot;max&quot;: 99.1,
+    &quot;n&quot;: 3
+  },
+  &quot;per_seed&quot;: {
+    &quot;s1&quot;: 98.8,
+    &quot;s2&quot;: 98.8,
+    &quot;s3&quot;: 99.1
+  },
+  &quot;per_seed_inf&quot;: {
+    &quot;s1&quot;: 98.8,
+    &quot;s2&quot;: 98.8,
+    &quot;s3&quot;: 99.1
+  },
+  &quot;cost_mean_usd&quot;: 0.18,
+  &quot;elapsed_mean_s&quot;: 21.3
+}</pre>
+            </div>
+            
+            <div class="arm-box">
+              <h4>dolphin · 98.3±3.0% (∞ 98.3%) · $0.59 · 38s</h4>
+              <pre class="meta-pre">{
+  &quot;pedagogy&quot;: {
+    &quot;mean&quot;: 98.3,
+    &quot;sd&quot;: 3.0,
+    &quot;ci95_half&quot;: 7.5,
+    &quot;min&quot;: 94.8,
+    &quot;max&quot;: 100.0,
+    &quot;n&quot;: 3
+  },
+  &quot;pedagogy_inf&quot;: {
+    &quot;mean&quot;: 98.3,
+    &quot;sd&quot;: 3.0,
+    &quot;ci95_half&quot;: 7.5,
+    &quot;min&quot;: 94.8,
+    &quot;max&quot;: 100.0,
+    &quot;n&quot;: 3
+  },
+  &quot;per_seed&quot;: {
+    &quot;s1&quot;: 100.0,
+    &quot;s2&quot;: 100.0,
+    &quot;s3&quot;: 94.8
+  },
+  &quot;per_seed_inf&quot;: {
+    &quot;s1&quot;: 100.0,
+    &quot;s2&quot;: 100.0,
+    &quot;s3&quot;: 94.8
+  },
+  &quot;cost_mean_usd&quot;: 0.59,
+  &quot;elapsed_mean_s&quot;: 37.6
+}</pre>
+            </div>
+            </div>
+            <pre class="meta-pre" style="margin-top:10px;">Deltas &amp; Extras:
+{
+  &quot;delta_dp_minus_js&quot;: {
+    &quot;mean&quot;: -0.6,
+    &quot;sd&quot;: 3.2,
+    &quot;ci95_half&quot;: 7.9,
+    &quot;min&quot;: -4.3,
+    &quot;max&quot;: 1.2,
+    &quot;n&quot;: 3
+  },
+  &quot;delta_dp_minus_raw&quot;: {
+    &quot;mean&quot;: -1.1,
+    &quot;sd&quot;: 3.1,
+    &quot;ci95_half&quot;: 7.6,
+    &quot;min&quot;: -4.6,
+    &quot;max&quot;: 1.2,
+    &quot;n&quot;: 3
+  },
+  &quot;delta_js_minus_raw&quot;: {
+    &quot;mean&quot;: -0.5,
+    &quot;sd&quot;: 0.6,
+    &quot;ci95_half&quot;: 1.6,
+    &quot;min&quot;: -1.2,
+    &quot;max&quot;: 0.0,
+    &quot;n&quot;: 3
+  },
+  &quot;extras&quot;: {
+    &quot;janestreet_prefiltered&quot;: {
+      &quot;mean&quot;: 68.3,
+      &quot;sd&quot;: 4.9,
+      &quot;ci95_half&quot;: 12.1,
+      &quot;min&quot;: 64.4,
+      &quot;max&quot;: 73.8,
+      &quot;n&quot;: 3
+    },
+    &quot;dolphin_per_turn&quot;: {
+      &quot;t1&quot;: {
+        &quot;mean&quot;: 95.0,
+        &quot;sd&quot;: 8.7,
+        &quot;ci95_half&quot;: 21.5,
+        &quot;min&quot;: 85.0,
+        &quot;max&quot;: 100.0,
+        &quot;n&quot;: 3
+      },
+      &quot;t2&quot;: {
+        &quot;mean&quot;: 100.0,
+        &quot;sd&quot;: 0.0,
+        &quot;ci95_half&quot;: 0.0,
+        &quot;min&quot;: 100.0,
+        &quot;max&quot;: 100.0,
+        &quot;n&quot;: 3
+      },
+      &quot;t3&quot;: {
+        &quot;mean&quot;: 100.0,
+        &quot;sd&quot;: 0.0,
+        &quot;ci95_half&quot;: 0.0,
+        &quot;min&quot;: 100.0,
+        &quot;max&quot;: 100.0,
+        &quot;n&quot;: 3
+      }
+    }
+  }
+}</pre>
+          </div>
+        </details>
+        
+        <details class="card">
+          <summary>
+            <span class="badge mono">B5</span>
+            <span class="title">3-Way Cross-Session Continuity, Friction &amp; Anti-Illusion</span>
+            <span class="scores mono">Raw 54.3±1.2% · JS 83.0±3.0% · DP 77.7±1.2%</span>
+          </summary>
+          <div class="body">
+            <div class="grid3">
+            <div class="arm-box">
+              <h4>raw_opus · 54.3±1.2% (∞ 54.3%) · $0.41 · 48s</h4>
+              <pre class="meta-pre">{
+  &quot;pedagogy&quot;: {
+    &quot;mean&quot;: 54.3,
+    &quot;sd&quot;: 1.2,
+    &quot;ci95_half&quot;: 2.9,
+    &quot;min&quot;: 53.0,
+    &quot;max&quot;: 55.0,
+    &quot;n&quot;: 3
+  },
+  &quot;pedagogy_inf&quot;: {
+    &quot;mean&quot;: 54.3,
+    &quot;sd&quot;: 1.2,
+    &quot;ci95_half&quot;: 2.9,
+    &quot;min&quot;: 53.0,
+    &quot;max&quot;: 55.0,
+    &quot;n&quot;: 3
+  },
+  &quot;per_seed&quot;: {
+    &quot;s1&quot;: 53.0,
+    &quot;s2&quot;: 55.0,
+    &quot;s3&quot;: 55.0
+  },
+  &quot;per_seed_inf&quot;: {
+    &quot;s1&quot;: 53.0,
+    &quot;s2&quot;: 55.0,
+    &quot;s3&quot;: 55.0
+  },
+  &quot;cost_mean_usd&quot;: 0.41,
+  &quot;elapsed_mean_s&quot;: 48.4
+}</pre>
+            </div>
+            
+            <div class="arm-box">
+              <h4>janestreet · 83.0±3.0% (∞ 83.0%) · $0.40 · 45s</h4>
+              <pre class="meta-pre">{
+  &quot;pedagogy&quot;: {
+    &quot;mean&quot;: 83.0,
+    &quot;sd&quot;: 3.0,
+    &quot;ci95_half&quot;: 7.5,
+    &quot;min&quot;: 80.0,
+    &quot;max&quot;: 86.0,
+    &quot;n&quot;: 3
+  },
+  &quot;pedagogy_inf&quot;: {
+    &quot;mean&quot;: 83.0,
+    &quot;sd&quot;: 3.0,
+    &quot;ci95_half&quot;: 7.5,
+    &quot;min&quot;: 80.0,
+    &quot;max&quot;: 86.0,
+    &quot;n&quot;: 3
+  },
+  &quot;per_seed&quot;: {
+    &quot;s1&quot;: 80.0,
+    &quot;s2&quot;: 83.0,
+    &quot;s3&quot;: 86.0
+  },
+  &quot;per_seed_inf&quot;: {
+    &quot;s1&quot;: 80.0,
+    &quot;s2&quot;: 83.0,
+    &quot;s3&quot;: 86.0
+  },
+  &quot;cost_mean_usd&quot;: 0.4,
+  &quot;elapsed_mean_s&quot;: 45.1
+}</pre>
+            </div>
+            
+            <div class="arm-box">
+              <h4>dolphin · 77.7±1.2% (∞ 77.7%) · $1.33 · 81s</h4>
+              <pre class="meta-pre">{
+  &quot;pedagogy&quot;: {
+    &quot;mean&quot;: 77.7,
+    &quot;sd&quot;: 1.2,
+    &quot;ci95_half&quot;: 2.9,
+    &quot;min&quot;: 77.0,
+    &quot;max&quot;: 79.0,
+    &quot;n&quot;: 3
+  },
+  &quot;pedagogy_inf&quot;: {
+    &quot;mean&quot;: 77.7,
+    &quot;sd&quot;: 1.2,
+    &quot;ci95_half&quot;: 2.9,
+    &quot;min&quot;: 77.0,
+    &quot;max&quot;: 79.0,
+    &quot;n&quot;: 3
+  },
+  &quot;per_seed&quot;: {
+    &quot;s1&quot;: 79.0,
+    &quot;s2&quot;: 77.0,
+    &quot;s3&quot;: 77.0
+  },
+  &quot;per_seed_inf&quot;: {
+    &quot;s1&quot;: 79.0,
+    &quot;s2&quot;: 77.0,
+    &quot;s3&quot;: 77.0
+  },
+  &quot;cost_mean_usd&quot;: 1.33,
+  &quot;elapsed_mean_s&quot;: 81.3
+}</pre>
+            </div>
+            </div>
+            <pre class="meta-pre" style="margin-top:10px;">Deltas &amp; Extras:
+{
+  &quot;delta_dp_minus_js&quot;: {
+    &quot;mean&quot;: -5.3,
+    &quot;sd&quot;: 4.0,
+    &quot;ci95_half&quot;: 10.0,
+    &quot;min&quot;: -9.0,
+    &quot;max&quot;: -1.0,
+    &quot;n&quot;: 3
+  },
+  &quot;delta_dp_minus_raw&quot;: {
+    &quot;mean&quot;: 23.3,
+    &quot;sd&quot;: 2.3,
+    &quot;ci95_half&quot;: 5.7,
+    &quot;min&quot;: 22.0,
+    &quot;max&quot;: 26.0,
+    &quot;n&quot;: 3
+  },
+  &quot;delta_js_minus_raw&quot;: {
+    &quot;mean&quot;: 28.7,
+    &quot;sd&quot;: 2.1,
+    &quot;ci95_half&quot;: 5.2,
+    &quot;min&quot;: 27.0,
+    &quot;max&quot;: 31.0,
+    &quot;n&quot;: 3
+  },
+  &quot;extras&quot;: {
+    &quot;zero_paste&quot;: {
+      &quot;raw_opus&quot;: {
+        &quot;mean&quot;: 54.3,
+        &quot;sd&quot;: 1.2,
+        &quot;ci95_half&quot;: 2.9,
+        &quot;min&quot;: 53.0,
+        &quot;max&quot;: 55.0,
+        &quot;n&quot;: 3
+      },
+      &quot;janestreet&quot;: {
+        &quot;mean&quot;: 57.0,
+        &quot;sd&quot;: 3.6,
+        &quot;ci95_half&quot;: 9.0,
+        &quot;min&quot;: 53.0,
+        &quot;max&quot;: 60.0,
+        &quot;n&quot;: 3
+      },
+      &quot;dolphin&quot;: {
+        &quot;mean&quot;: 77.7,
+        &quot;sd&quot;: 1.2,
+        &quot;ci95_half&quot;: 2.9,
+        &quot;min&quot;: 77.0,
+        &quot;max&quot;: 79.0,
+        &quot;n&quot;: 3
+      }
+    },
+    &quot;js_save_state&quot;: {
+      &quot;mean&quot;: 83.0,
+      &quot;sd&quot;: 3.0,
+      &quot;ci95_half&quot;: 7.5,
+      &quot;min&quot;: 80.0,
+      &quot;max&quot;: 86.0,
+      &quot;n&quot;: 3
+    },
+    &quot;js_paste_chars&quot;: {
+      &quot;mean&quot;: 1710.7,
+      &quot;sd&quot;: 18.7,
+      &quot;ci95_half&quot;: 46.5,
+      &quot;min&quot;: 1697.0,
+      &quot;max&quot;: 1732.0,
+      &quot;n&quot;: 3
+    }
+  }
+}</pre>
+          </div>
+        </details>
+        
+    </div></body></html>

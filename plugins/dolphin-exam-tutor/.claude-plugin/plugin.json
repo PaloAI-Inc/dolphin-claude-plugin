@@ -1,7 +1,7 @@
 {
   "name": "dolphin-exam-tutor",
-  "version": "2.4.0",
-  "description": "Headless Dolphin Knowledge Graph, course slides, self-serve course onboarding, SBD forgetting decay, KST prerequisite DAG, and learning-science arbiter natively inside Claude.",
+  "version": "3.0.0",
+  "description": "Adaptive contrasting-case tutoring, persistent misconception tracking, time-budgeted forgetting-decay triage, code-filtered slides, and 4-axis diagnostic MCQ linting natively inside Claude.",
   "author": {
     "name": "Dolphin (PaloAI)",
     "email": "dev@paloai.co",
