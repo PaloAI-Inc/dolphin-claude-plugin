@@ -1,13 +1,14 @@
 {
   "name": "dolphin-exam-tutor",
-  "version": "2.2.0",
-  "description": "Headless Dolphin Knowledge Graph, course slides, SBD forgetting decay, KST prerequisite DAG, and learning-science arbiter for native studying inside Claude.",
+  "version": "2.4.0",
+  "description": "Headless Dolphin Knowledge Graph, course slides, self-serve course onboarding, SBD forgetting decay, KST prerequisite DAG, and learning-science arbiter natively inside Claude.",
   "author": {
     "name": "Dolphin (PaloAI)",
     "email": "dev@paloai.co",
     "url": "https://dolphinlearn.app"
   },
-  "homepage": "https://dolphinlearn.app",
+  "homepage": "https://dolphinlearn.app/connect/claude",
+  "privacyPolicyUrl": "https://dolphin.study/privacy",
   "license": "MIT",
   "keywords": [
     "education",
