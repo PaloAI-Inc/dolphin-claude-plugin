@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "dolphin-exam-tutor",
-  "version": "3.1.0",
+  "version": "3.1.1",
   "description": "Adaptive contrasting-case tutoring, persistent misconception tracking, time-budgeted forgetting-decay triage, code-filtered course slides, and 4-axis diagnostic MCQ linting natively in chat.",
   "author": {
     "name": "PaloAI Inc.",
@@ -97,7 +97,7 @@
         "commerce_description": "This plugin does not sell products or process payments."
       },
       "publication": {
-        "release_notes": "v3.1.0: Cross-platform Agent Plugins release for ChatGPT, Codex, and Claude. Adds ChatGPT/Codex OAuth + OIDC UserInfo support, complete MCP safety annotations, provider-neutral contrasting-case tutor and course-audit skills, and portable plugin.json + mcp.json manifests."
+        "release_notes": "v3.1.1: Preserve full course KP IDs on session start, prevent orphan topics on formal open_checks, eliminate partial-sprint false error badges and char-balanced MCQ lint false positives, strip sealed exam titles from holdout blocks, and report plugin_version telemetry on session start."
       }
     }
   }
