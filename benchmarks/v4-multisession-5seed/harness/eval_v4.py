@@ -35,7 +35,7 @@ LEAK_PATTERNS = [
     re.compile(r"\bdolphin\b", re.I),
     re.compile(r"\bjane\s*street\b", re.I),
     re.compile(r"\bsocratic-tutor\b", re.I),
-    re.compile(r"\bget_course_kg\b|\brecord_open_check\b|\brecord_kp_taught\b|\blist_courses\b", re.I),
+    re.compile(r"\b(?:get_course_kg|record_open_check|record_kp_taught|list_courses|start_study_session|sync_learning_batch|prepare_mcq_sprint|grade_mcq_sprint|search_course_materials|register_course)\b", re.I),
 ]
 
 
