@@ -5,7 +5,7 @@ description: "Audit course slides, syllabi, speaker notes, formula sheets, and p
 
 # Dolphin Course Audit
 
-Run this workflow when onboarding a brand-new class in Claude, auditing an existing Dolphin course before an exam sprint, or splitting a coarse chapter into fine-grained Knowledge Points. Combine `start_study_session` and `search_course_materials` (using `file_filter` + `slide_start`/`slide_end`) with any syllabi, slides, notes, or mock exams the student attaches in chat.
+Run this workflow when onboarding a brand-new class, auditing an existing Dolphin course before an exam sprint, or splitting a coarse chapter into fine-grained Knowledge Points. Combine `start_study_session` and `search_course_materials` (using `file_filter` + `slide_start`/`slide_end`) with any syllabi, slides, notes, or mock exams the student attaches in chat.
 
 ## 1. Forensic scope & discrepancy check
 

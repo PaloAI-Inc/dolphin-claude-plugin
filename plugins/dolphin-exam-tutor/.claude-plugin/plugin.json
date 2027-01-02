@@ -1,7 +1,7 @@
 {
   "name": "dolphin-exam-tutor",
-  "version": "3.0.0",
-  "description": "Adaptive contrasting-case tutoring, persistent misconception tracking, time-budgeted forgetting-decay triage, code-filtered slides, and 4-axis diagnostic MCQ linting natively inside Claude.",
+  "version": "3.1.0",
+  "description": "Adaptive contrasting-case tutoring, persistent misconception tracking, time-budgeted forgetting-decay triage, code-filtered slides, and 4-axis diagnostic MCQ linting natively in chat.",
   "author": {
     "name": "Dolphin (PaloAI)",
     "email": "dev@paloai.co",
